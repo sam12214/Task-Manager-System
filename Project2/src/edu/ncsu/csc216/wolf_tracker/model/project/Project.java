@@ -2,6 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.project;
 
 import java.io.File;
 
+import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 
 public class Project {
@@ -18,7 +19,7 @@ public class Project {
 		
 	}
 	
-	public void addCategory(String categoryName) {
+	public void addCategoryLog(String categoryName) {
 		
 	}
 	
@@ -42,7 +43,7 @@ public class Project {
 		
 	}
 	
-	public void editTask(int index, String taskName) {
+	public void editTask(int index, String taskName, int duration, String description) {
 		
 	}
 	
@@ -53,4 +54,20 @@ public class Project {
 	public String[][] getMostRecentTasks() {
 		return null;
 	}
+
+	public boolean isChanged() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	public String getProjectName() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public AllTasksLog getCurrentLog() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
