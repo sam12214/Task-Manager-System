@@ -2,7 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.project;
 
 import java.io.File;
 
-import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
+import edu.ncsu.csc216.wolf_tracker.model.log.AbstractTaskLog;
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 
 public class Project {
@@ -65,7 +65,7 @@ public class Project {
 		return null;
 	}
 
-	public AllTasksLog getCurrentLog() {
+	public AbstractTaskLog getCurrentLog() {
 		// TODO Auto-generated method stub
 		return null;
 	}

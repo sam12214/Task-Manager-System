@@ -1,6 +1,11 @@
 package edu.ncsu.csc216.wolf_tracker.model.util;
 
 public class LogList<E> implements ILogList<E> {
+	
+	private static final int INIT_CAP = 10;
+	private E[] list;
+	private int size;
+
 
 	@Override
 	public void addLog(E element) {
