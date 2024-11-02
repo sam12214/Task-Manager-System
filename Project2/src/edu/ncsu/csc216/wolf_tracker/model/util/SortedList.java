@@ -1,12 +1,19 @@
 package edu.ncsu.csc216.wolf_tracker.model.util;
-
+/**
+ * TODO: javadoc
+ * @param <E>
+ */
 public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 
+	
 	//////////////////////
 	// instance fields //
 	////////////////////
 	
+	
+	/** the current size of the list (the number of elements/nodes contained within the list) */
 	private int size;
+	/** the ListNode that represents the front of the list (the 0th index) */
 	private ListNode front;
 	
 	
@@ -14,6 +21,11 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	// constructor: //
 	/////////////////
 	
+	
+	/**
+	 * Constructor for the sorted list class. Sets the size to 0 and the front node
+	 * to null. 
+	 */
 	public SortedList() {
 		
 	}
@@ -24,30 +36,62 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	/////////////
 	
 	
+	
+	/**
+	 * TODO: javadoc
+	 * @param element (E) the element to be added to the list in sorted order
+	 * @throws NullPointerException if the parameter element is null
+	 * @throws IllegalArgumentException 
+	 */
 	@Override
 	public void add(E element) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	
+	/**
+	 * TODO: javadoc
+	 * @param idx (int) 
+	 * @return (E) 
+	 * @throws IndexOutOfBoundsException
+	 */
 	@Override
 	public E remove(int idx) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	
+	/**
+	 * TODO: javadoc
+	 * @param element (E)
+	 * @return (boolean)
+	 */
 	@Override
 	public boolean contains(E element) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	
+	/**
+	 * TODO: javadoc
+	 * @param idx (int)
+	 * @return (E)
+	 * @throws IndexOutOfBoundsException
+	 */
 	@Override
 	public E get(int idx) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	
+	/**
+	 * Getter for the size instance field, returns the number of elements in the list (the number of nodes in this linked list).
+	 * @return number of elements in the list
+	 */
 	@Override
 	public int size() {
 		// TODO Auto-generated method stub
@@ -64,13 +108,24 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	
 	
 	
-	
+	/**
+	 * TODO: javadoc
+	 */
 	private class ListNode {
+		/** the element stored in this node */
 		public E data;
+		/** the ListNode that comes next in this linked list */
 		public ListNode next;
 		
+		
+		/**
+		 * TODO: javadoc
+		 * @param data (E)
+		 * @param next (ListNode)
+		 */
 		ListNode(E data, ListNode next){
-			
+			this.data = data;
+			this.next = next;
 		}
 	}
 
