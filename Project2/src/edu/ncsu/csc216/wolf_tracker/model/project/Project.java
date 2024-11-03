@@ -41,7 +41,7 @@ public class Project {
 	/**
 	 * TODO: javadoc
 	 * 
-	 * @param name (String)
+	 * @param projectName (String)
 	 * 
 	 * @throws IllegalArgumentException with message ("[TODO unsure of message].") if the projectName is null, an
 	 *                                  empty string, or is equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"). [TODO thrown from setProjectName()]
@@ -179,7 +179,7 @@ public class Project {
 	 * @param index (int)
 	 * @param taskName (String)
 	 * @param taskDuration (int)
-	 * @param taskDescription (String)
+	 * @param taskDetails (String)
 	 * 
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter is negative or greater than/ equal to the size of the list
 	 * 								     [TODO: thrown from ILogList]
