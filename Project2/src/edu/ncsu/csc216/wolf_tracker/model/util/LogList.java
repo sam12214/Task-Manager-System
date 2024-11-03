@@ -26,9 +26,11 @@ public class LogList<E> implements ILogList<E> {
 
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param element (E)
-	 * @throws NullPointerException 
-	 * @throws IllegalArgumentException
+	 * 
+	 * @throws NullPointerException with message ("Cannot add null element.") if the element parameter is null.
+	 * @throws IllegalArgumentException [TODO Do we remove the @throws tag here? :"can throw IllegalArgumentExceptions, our implementation doesn’t have a situation where an element would be rejected."]
 	 */
 	@Override
 	public void addLog(E element) {
@@ -38,12 +40,15 @@ public class LogList<E> implements ILogList<E> {
 
 	
 	/**
-	 * TODO: javadoc	 
+	 * TODO: javadoc
+	 * 	 
 	 * @param idx (int)
 	 * @param element (E)
-	 * @throws NullPointerException
-	 * @throws IllegalArgumentException
-	 * @throws IndexOutOfBoundsException
+	 * 
+	 * @throws NullPointerException with message ("Cannot add null element.") if the element parameter is null.
+	 * @throws IllegalArgumentException [TODO Do we remove the @throws tag here? :"can throw IllegalArgumentExceptions, our implementation doesn’t have a situation where an element would be rejected."]
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index is less than zero or greater than/equal to
+	 *                                   the current size instance field. 
 	 */
 	@Override
 	public void setLog(int idx, E element) {
@@ -54,9 +59,12 @@ public class LogList<E> implements ILogList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param idx (int)
 	 * @return element (E)
-	 * @throws IndexOutOfBoundsException
+	 * 
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index is less than zero or greater than/equal to
+	 *                                   the current size instance field. 
 	 */
 	@Override
 	public E removeLog(int idx) {
@@ -67,9 +75,12 @@ public class LogList<E> implements ILogList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param idx (int)
 	 * @return element (E)
-	 * @throws IndexOutOfBoundsException
+	 * 
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index is less than zero or greater than/equal to
+	 *                                   the current size instance field. 
 	 */
 	@Override
 	public E getLog(int idx) {
@@ -80,6 +91,7 @@ public class LogList<E> implements ILogList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (int)
 	 */
 	@Override
@@ -91,6 +103,7 @@ public class LogList<E> implements ILogList<E> {
 	
 	/**
 	 * TODO: javadoc - not sure on the parameter name 
+	 * 
 	 * @param listLength (int)
 	 */
 	private void ensureCapacity(int listLength) {

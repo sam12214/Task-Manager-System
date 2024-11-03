@@ -43,9 +43,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param element (E) the element to be added to the list in sorted order
-	 * @throws NullPointerException if the parameter element is null
-	 * @throws IllegalArgumentException 
+	 * 
+	 * @throws NullPointerException with message ("Cannot add null element.") if the element parameter is null.
+	 * @throws IllegalArgumentException with message ("Cannot add duplicate duplicate element") if the element parameter's compareTo()
+	 *                                  method returns 0. 
 	 */
 	@Override
 	public void add(E element) {
@@ -56,9 +59,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param idx (int) 
 	 * @return (E) 
-	 * @throws IndexOutOfBoundsException
+	 * 
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index is less than zero or greater than/equal to
+	 *                                   the current size instance field. 
 	 */
 	@Override
 	public E remove(int idx) {
@@ -69,6 +75,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param element (E)
 	 * @return (boolean)
 	 */
@@ -81,9 +88,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param idx (int)
 	 * @return (E)
-	 * @throws IndexOutOfBoundsException
+	 * 
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index is less than zero or greater than/equal to
+	 *                                   the current size instance field. 
 	 */
 	@Override
 	public E get(int idx) {
@@ -124,6 +134,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		
 		/**
 		 * TODO: javadoc
+		 * 
 		 * @param data (E)
 		 * @param next (ListNode)
 		 */
