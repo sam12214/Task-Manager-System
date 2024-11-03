@@ -2,7 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.util;
 /**
  * TODO: javadoc
  * 
- * @param <E>
+ * @param <E> (E)
  * 
  * @author Daniel Lightfoot
  * @author Sam Brown
