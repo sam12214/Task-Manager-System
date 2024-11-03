@@ -39,67 +39,206 @@ public class Project {
 	
 	
 	/**
+	 * TODO: javadoc
 	 * 
-	 * @param name
+	 * @param name (String)
+	 * 
+	 * @throws IllegalArgumentException with message ("[TODO unsure of message].") if the projectName is null, an
+	 *                                  empty string, or is equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"). 
 	 */
-	public Project(String name) {
+	public Project(String projectName) {
 		
 	}
 	
+	
+	///////////////////////////
+	// File saving methods: //
+	/////////////////////////
+	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param projectFile (File)
+	 * 
+	 * @throws IllegalArgumentException with message ("Unable to save file.") if there are any errors or exceptions
+	 * 									encountered while saving. [TODO thrown from ProjectWriter.writeProjectFile()]
+	 */
 	public void saveProject(File projectFile) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param statsFile (File)
+	 * 
+	 * @throws IllegalArgumentException with message ("Unable to save file.") if there are any errors or exceptions
+	 * 									encountered while saving. [TODO thrown from ProjectWriter.writeStatsFile()]
+	 */
 	public void saveStats(File statsFile) {
 		
 	}
 	
+	
+
+	/////////////////////////////
+	/// Setters and getters: ///
+	///////////////////////////
+	
+	
+	////////////////////////
+	// category related: //
+	//////////////////////
+	
+	
+	/**
+	 * TODO: javadoc
+	 * @param categoryName (String)
+	 */
 	public void addCategoryLog(String categoryName) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * @return (String[])
+	 */
 	public String[] getCategoryNames() {
 		return null;
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param logName (String)
+	 */
 	public void setCurrentTaskLog(String logName) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param categoryName (String)
+	 */
 	public void editCategoryLogName(String categoryName) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 */
 	public void removeCategoryLog() {
 		
 	}
 	
+	
+	////////////////////
+	// Task related: //
+	//////////////////
+	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param t (Task)
+	 */
 	public void addTask(Task t) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param index (int)
+	 * @param taskName (String)
+	 * @param duration (int)
+	 * @param description (String)
+	 */
 	public void editTask(int index, String taskName, int duration, String description) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param index (int)
+	 */
 	public void removeTask(int index) {
 		
 	}
 	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @return (String[][])
+	 */
 	public String[][] getMostRecentTasks() {
 		return null;
 	}
 
+	
+	///////////////////////
+	// instance fields: //
+	/////////////////////
+	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @return (boolean)
+	 */
 	public boolean isChanged() {
 		// TODO Auto-generated method stub
 		return false;
 	}
+	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param isChanged (boolean)
+	 */
+	public void setChanged(boolean isChanged) {
+		
+	}
 
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @return (String)
+	 */
 	public String getProjectName() {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @param projectName (String)
+	 */
+	private void setProjectName(String projectName) {
+		
+	}
 
+	
+	/**
+	 * TODO: javadoc
+	 * 
+	 * @return (AbstractTaskLog)
+	 */
 	public AbstractTaskLog getCurrentLog() {
 		// TODO Auto-generated method stub
 		return null;

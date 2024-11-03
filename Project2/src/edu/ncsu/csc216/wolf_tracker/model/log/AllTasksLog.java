@@ -14,7 +14,7 @@ public class AllTasksLog extends AbstractTaskLog {
 	
 	
 	/** the name that the AllTasksLog will be constructed with and have */
-	private static final String ALL_TASKS_NAME = "All Tasks";
+	public static final String ALL_TASKS_NAME = "All Tasks";
 	
 	
 	///////////////////
