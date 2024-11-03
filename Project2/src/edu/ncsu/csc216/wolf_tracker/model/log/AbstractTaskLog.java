@@ -2,7 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.log;
 
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 import edu.ncsu.csc216.wolf_tracker.model.util.ILogList;
-import edu.ncsu.csc216.wolf_tracker.model.util.LogList;
+
 /**
  * TODO: javadoc
  * 
@@ -20,7 +20,7 @@ public abstract class AbstractTaskLog {
 	/** the name of this task log */
 	private String taskLogName;
 	/** the list of tasks within this category/task log */
-	private LogList<Task> tasks;
+	private ILogList<Task> tasks;
 	
 	
 	///////////////////
