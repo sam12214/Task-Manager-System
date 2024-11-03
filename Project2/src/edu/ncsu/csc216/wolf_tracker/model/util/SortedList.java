@@ -1,7 +1,11 @@
 package edu.ncsu.csc216.wolf_tracker.model.util;
 /**
  * TODO: javadoc
+ * 
  * @param <E>
+ * 
+ * @author Daniel Lightfoot
+ * @author Sam Brown
  */
 public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 
