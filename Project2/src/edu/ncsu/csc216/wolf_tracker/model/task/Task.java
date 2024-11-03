@@ -32,6 +32,7 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param taskTitle (String)
 	 * @param taskDuration (int)
 	 * @param taskDetails (String)
@@ -54,7 +55,9 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (String)
+	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskTitle parameter is
 	 * 									null or an empty String. [TODO or "AllTasks"?]
 	 */
@@ -65,9 +68,11 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param taskTitle (String)
+	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskTitle parameter is
-	 * 									null or an empty String. [TODO or "AllTasks"?]
+	 * 									null or an empty String. [TODO or "All Tasks"?]
 	 */
 	public void setTaskTitle(String taskTitle) {
 		
@@ -76,6 +81,7 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (int)
 	 */
 	public int getTaskDuration() {
@@ -85,7 +91,9 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param duration (int)
+	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskDuration parameter is
 	 *                                  negative or 0. 
 	 */
@@ -96,6 +104,7 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (String)
 	 */
 	public String getTaskDetails() {
@@ -105,7 +114,11 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param taskDetails (String)
+	 * 
+	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskDetails parameter is null
+	 * 									or an empty String. 
 	 */
 	public void setTaskDetails(String taskDetails) {
 		
@@ -114,7 +127,9 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param category (CategoryLog)
+	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the category parameter is null
 	 *                                  or this task already has a category. 
 	 */
@@ -125,6 +140,7 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (String)
 	 */
 	public String getCategoryName() {
@@ -134,6 +150,7 @@ public class Task {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (String)
 	 */
 	public String toString() {

@@ -44,7 +44,7 @@ public class Project {
 	 * @param name (String)
 	 * 
 	 * @throws IllegalArgumentException with message ("[TODO unsure of message].") if the projectName is null, an
-	 *                                  empty string, or is equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"). 
+	 *                                  empty string, or is equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"). [TODO thrown from setProjectName()]
 	 */
 	public Project(String projectName) {
 		
@@ -95,7 +95,13 @@ public class Project {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @param categoryName (String)
+	 * 
+	 * @throws IllegalArgumentException with message ("Invalid name.") if the categoryName parameter is null, an 
+	 *                                  an empty String, equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"), or
+	 *                                  equal to the categoryName instance field of another category in the categories list
+	 *                                  instance field. The comparisons are case insensitive.
 	 */
 	public void addCategoryLog(String categoryName) {
 		
@@ -104,6 +110,7 @@ public class Project {
 	
 	/**
 	 * TODO: javadoc
+	 * 
 	 * @return (String[])
 	 */
 	public String[] getCategoryNames() {
@@ -125,6 +132,13 @@ public class Project {
 	 * TODO: javadoc
 	 * 
 	 * @param categoryName (String)
+	 * 
+	 * @throws IllegalArgumentException with message ("Invalid name.") if the categoryName parameter is null, an 
+	 *                                  an empty String, equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"), or
+	 *                                  equal to the categoryName instance field of another category in the categories list
+	 *                                  instance field. The comparisons are case insensitive.
+	 * @throws IllegalArgumentException with message ("The All Tasks log my not be edited.") if the currentLog instance field
+	 *                                  is the allTasksLog. 
 	 */
 	public void editCategoryLogName(String categoryName) {
 		
@@ -133,6 +147,9 @@ public class Project {
 	
 	/**
 	 * TODO: javadoc
+	 * 
+	 * @throws IllegalArgumentException with message ("The All Tasks log may not be deleted.") if the currentLog instance field
+	 * 									is the allTasksLog.
 	 */
 	public void removeCategoryLog() {
 		
@@ -148,6 +165,8 @@ public class Project {
 	 * TODO: javadoc
 	 * 
 	 * @param t (Task)
+	 * 
+	 * @throws NullPointerException with message (TODO) if the t parameter is null [TODO: thrown from CategoryLog which throws from ILogList]
 	 */
 	public void addTask(Task t) {
 		
@@ -159,10 +178,20 @@ public class Project {
 	 * 
 	 * @param index (int)
 	 * @param taskName (String)
-	 * @param duration (int)
-	 * @param description (String)
+	 * @param taskDuration (int)
+	 * @param taskDescription (String)
+	 * 
+	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter is negative or greater than/ equal to the size of the list
+	 * 								     [TODO: thrown from ILogList]
+	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskName parameter is
+	 * 									null or an empty String. [TODO or "All Tasks"?] [TODO Thrown from Task.setTaskTitle()]
+	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskDuration parameter is
+	 *                                  negative or 0. [TODO thrown from Task.setTaskDuration()]
+	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskDetails parameter is null
+	 * 									or an empty String. [TODO thrown from Task.setTaskDetails()]
+	 *                                  
 	 */
-	public void editTask(int index, String taskName, int duration, String description) {
+	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
 		
 	}
 	
@@ -171,6 +200,9 @@ public class Project {
 	 * TODO: javadoc
 	 * 
 	 * @param index (int)
+	 * 
+	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter is negative or greater than/ equal to the size of the categories list
+	 * 								     [TODO: thrown from ISortedList]
 	 */
 	public void removeTask(int index) {
 		
@@ -228,6 +260,9 @@ public class Project {
 	 * TODO: javadoc
 	 * 
 	 * @param projectName (String)
+	 * 
+	 * @throws IllegalArgumentException with message ("[TODO unsure of message].") if the projectName is null, an
+	 *                                  empty string, or is equal to AllTasksLog.ALL_TASKS_NAME (currently "All Tasks"). 
 	 */
 	private void setProjectName(String projectName) {
 		
