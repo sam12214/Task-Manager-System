@@ -37,7 +37,7 @@ public class Task {
 	 * @param taskDetails (String)
 	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskTitle parameter is
-	 * 									null or an empty String. [TODO or "AllTasks"?] TODO thrown from setTaskTitle()
+	 * 									null or an empty String. TODO thrown from setTaskTitle()
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") if the taskDuration parameter is
 	 *                                  negative or 0. TODO thrown from setTaskDuration()
 	 * @throws IllegalArgumentException with message ("Incomplete task information.") TODO thrown from setTaskDetails()
