@@ -3,7 +3,7 @@
  */
 package edu.ncsu.csc216.wolf_tracker.model.io;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.fail;
 
 import org.junit.jupiter.api.Test;
 
