@@ -30,7 +30,7 @@ public class LogList<E> implements ILogList<E> {
 	 * @param element (E)
 	 * 
 	 * @throws NullPointerException with message ("Cannot add null element.") if the element parameter is null.
-	 * @throws IllegalArgumentException [TODO Do we remove the @throws tag here? :"can throw IllegalArgumentExceptions, our implementation doesn’t have a situation where an element would be rejected."]
+	 * @throws IllegalArgumentException [TODO Do we remove the @throws tag here? :"can throw IllegalArgumentExceptions, our implementation doesn't have a situation where an element would be rejected."]
 	 */
 	@Override
 	public void addLog(E element) {
@@ -51,7 +51,7 @@ public class LogList<E> implements ILogList<E> {
 	 *                                   the current size instance field. 
 	 */
 	@Override
-	public void setLog(int idx, E element) {
+	public void setLog(int idx, E element) { // TODO should we be able to set at idx = size? seems like it -- MAYBE? - maybe call add method to do so? -- eh probrably not supposed to be able to set at size
 		// TODO Auto-generated method stub
 		
 	}
