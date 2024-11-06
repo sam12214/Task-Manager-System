@@ -19,13 +19,13 @@ public class Task {
 
 	/** the title of this task */
 	private String taskTitle;
-	
+
 	/** the duration this task took to complete in minutes */
 	private int taskDuration;
-	
+
 	/** details about the completion of this task */
 	private String taskDetails;
-	
+
 	/** the category that this task belongs to */
 	private CategoryLog category;
 
@@ -34,26 +34,29 @@ public class Task {
 	//////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Constructs a Task object with values for the title, duration, and details.
+	 * The category of the Task is by default set to null. Uses setter methods to
+	 * set the private fields. If any fields are invalid an IllegalArgumentException
+	 * is thrown.
 	 * 
-	 * @param taskTitle    (String)
-	 * @param taskDuration (int)
-	 * @param taskDetails  (String)
+	 * @param taskTitle    the title of the task
+	 * @param taskDuration duration the task took to complete in minutes
+	 * @param taskDetails  details about the completion of the task
 	 * 
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the taskTitle parameter is
-	 *                                  null or an empty String. TODO thrown from
+	 *                                  null or an empty String. Thrown from
 	 *                                  setTaskTitle()
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the taskDuration parameter
-	 *                                  is negative or 0. TODO thrown from
+	 *                                  is less than 1. Thrown from
 	 *                                  setTaskDuration()
 	 * @throws IllegalArgumentException with message ("Incomplete task
-	 *                                  information.") TODO thrown from
+	 *                                  information."). Thrown from
 	 *                                  setTaskDetails()
 	 */
 	public Task(String taskTitle, int taskDuration, String taskDetails) {
-
+		
 	}
 
 	///////////////////////////
@@ -61,69 +64,63 @@ public class Task {
 	/////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Returns Tasks's title
 	 * 
-	 * @return (String)
-	 * 
-	 * @throws IllegalArgumentException with message ("Incomplete task
-	 *                                  information.") if the taskTitle parameter is
-	 *                                  null or an empty String. [TODO or
-	 *                                  "AllTasks"?]
+	 * @return String representing the title of the Task
 	 */
 	public String getTaskTitle() {
 		return taskTitle;
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the Task's title. If the specified title is null or empty an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param taskTitle (String)
-	 * 
+	 * @param taskTitle title to set for the Task
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the taskTitle parameter is
-	 *                                  null or an empty String. [TODO or "All
-	 *                                  Tasks"?]
+	 *                                  null or an empty String.
 	 */
 	public void setTaskTitle(String taskTitle) {
 
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the Task's duration
 	 * 
-	 * @return (int)
+	 * @return integer duration the Task took to complete in minutes
 	 */
 	public int getTaskDuration() {
 		return taskDuration;
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the Task's duration. If the specified duration is less than 1 an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param duration (int)
-	 * 
+	 * @param taskDuration duration to set for the Task
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the taskDuration parameter
-	 *                                  is negative or 0.
+	 *                                  is less than 1.
 	 */
-	public void setTaskDuration(int duration) {
+	public void setTaskDuration(int taskDuration) {
 
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the Tasks' details.
 	 * 
-	 * @return (String)
+	 * @return String representing the details about completing the Task
 	 */
 	public String getTaskDetails() {
 		return taskDetails;
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the details for the Task. If specified details are null or empty an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param taskDetails (String)
-	 * 
+	 * @param taskDetails the details to set for the Task
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the taskDetails parameter
 	 *                                  is null or an empty String.
@@ -133,10 +130,11 @@ public class Task {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the category for the Task. If the specified category is null or there is
+	 * already an assigned category for the Task an IllegalArgumentException is
+	 * thrown.
 	 * 
-	 * @param category (CategoryLog)
-	 * 
+	 * @param category the category to set for the Task
 	 * @throws IllegalArgumentException with message ("Incomplete task
 	 *                                  information.") if the category parameter is
 	 *                                  null or this task already has a category.
@@ -146,18 +144,21 @@ public class Task {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the Task's category. If there is no category assigned, null is
+	 * returned.
 	 * 
-	 * @return (String)
+	 * @return String representing the Task's category or null if there is no
+	 *         category assigned.
 	 */
 	public String getCategoryName() {
 		return null; // returns empty string if category is null
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns a String representation of the Task in the correct format
+	 * (title,duration,category/n details). Used for printing to files.
 	 * 
-	 * @return (String)
+	 * @return String representation of a Task
 	 */
 	public String toString() {
 		return null;
