@@ -43,7 +43,7 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 
 	//////////////////////////
 	// Overridden methods: // TODO: for both of these overridden methods the throws
-	////////////////////////        come from calls to the supers version of the methods
+	////////////////////////        come from calls to the super's version of the methods?
 
 
 	/**

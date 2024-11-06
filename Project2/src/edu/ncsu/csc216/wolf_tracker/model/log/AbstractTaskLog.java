@@ -91,14 +91,15 @@ public abstract class AbstractTaskLog {
 	/**
 	 * Adds the parameter task to the end of the tasks instance field's ILogList. If the 
 	 * parameter is null, a NullPointerException is thrown from the ILogList's add() method.
+	 * Delegates to LogList.
 	 * 
 	 * @param t (Task) the task to be added to the end of the collection of tasks that TaskLog contains.
 	 * 
 	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO: thrown from ILogList]
+	 *                              [TODO thrown from ILogList]
 	 */
 	public void addTask(Task t) {
-
+		tasks.addLog(t);
 	}
 
 	/**
@@ -106,19 +107,20 @@ public abstract class AbstractTaskLog {
 	 * to the parameter Task t. If the index is less than 0 or greater than/equal to the size of the 
 	 * collection of Tasks, an IndexOutOfBounds exception is thrown from the ILogList.set() method. 
 	 * If the Task t parameter is null a NullPointerException is thrown from the ILogList.set() method. 
+	 * Delegates to LogList.
 	 * 
 	 * @param index (int) the index of the task that should be set to the parameter Task t
 	 * @param t     (Task) the Task t that the element at index of LogList should be set to. 
 	 * 
 	 * @throws NullPointerException      with message (TODO) if the t parameter is
-	 *                                   null [TODO: thrown from ILogList]
+	 *                                   null [TODO thrown from ILogList]
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO: thrown from
+	 *                                   size of the list [TODO thrown from
 	 *                                   ILogList]
 	 */
 	public void setTask(int index, Task t) {
-
+		tasks.setLog(index, t);
 	}
 
 	/**
@@ -127,6 +129,7 @@ public abstract class AbstractTaskLog {
 	 * The index parameter must be between 0 and size of ILogList - 1 (inclusive), otherwise an
 	 * IndexOutOfBoundsException is thrown. The removed task is then returned, and the other tasks in the
 	 * ILogList are shifted left to fill the "gap". 
+	 * Delegates to LogList.
 	 * 
 	 * @param index (int) the index to remove the task from, cannot be negative or greater than/equal to
 	 *                    the size of the ITaskLog (number of tasks in this TaskLog)
@@ -135,11 +138,11 @@ public abstract class AbstractTaskLog {
 	 *
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO: thrown from
+	 *                                   size of the list [TODO thrown from
 	 *                                   ILogList]
 	 */
 	public Task removeTask(int index) {
-		return null;
+		return tasks.removeLog(index);
 	}
 
 	/**
@@ -147,6 +150,7 @@ public abstract class AbstractTaskLog {
 	 * LogList. Lower indexes represent tasks that were created earlier than those in higher indexes.
 	 * The index parameter must be between 0 and size of ILogList - 1 (inclusive), otherwise an
 	 * IndexOutOfBoundsException is thrown. The gotten task is returned.
+	 * Delegates to LogList.
 	 * 
 	 * @param index (int) the index to get the task from, cannot be negative, or less than 
 	 *                    the size of the ILogList that stores the tasks within this TaskLog
@@ -156,11 +160,11 @@ public abstract class AbstractTaskLog {
 	 * 
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO: thrown from
+	 *                                   size of the list [TODO thrown from
 	 *                                   ILogList]
 	 */
 	public Task getTask(int index) {
-		return null;
+		return tasks.getLog(index);
 	}
 
 	/**
@@ -248,9 +252,13 @@ public abstract class AbstractTaskLog {
 	
 	
 	/**
-	 * TODO: javadoc
+	 * Returns a string representation of the summary statistics of the Tasks contained in this TaskLog, 
+	 * in a csv of the form: "Category,Count,Min,Max,Average"
+	 * "%s,%d,%d,%d,%.1f" formatted with:
+	 * taskLogName, getTaskCount(), getMinDuration(), getMaxDuration(), getAverageDuration()"
 	 * 
-	 * @return (String)
+	 * @return (String) a comma separated string of this TaskLogs summary statistics regarding the Tasks it contains
+	 * 					in the order: Category,Count,Min,Max,Average.
 	 */
 	public String toString() {
 		return null;
