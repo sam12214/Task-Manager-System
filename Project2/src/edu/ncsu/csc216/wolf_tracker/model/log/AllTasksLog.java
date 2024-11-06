@@ -23,21 +23,25 @@ public class AllTasksLog extends AbstractTaskLog {
 	/////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Constructor for the AllTasksLog class, calls the AbstractTaskLog constructor with the 
+	 * ALL_TASKS_LOG (currently "All Tasks") as the parameter. 
 	 */
 	public AllTasksLog() {
 		super(ALL_TASKS_NAME);
-		// TODO Auto-generated constructor stub
 	}
 
+	
 	//////////////////////////
 	// Overridden Methods: //
 	////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Overrides the setTaskLogName() method of AbstractTaskLog to restrict the name to
+	 * just "All Tasks". If the taskLogName parameter is a null or empty String, or not
+	 * equal to ALL_TASKS_NAME (currently "All Tasks") and IllegalArgumentException is 
+	 * thrown.
 	 * 
-	 * @param taskLogName (String)
+	 * @param taskLogName (String) the name to set this task Log to. Must be "All Tasks".
 	 * 
 	 * @throws IllegalArgumentException with message ("The All Tasks list may not be
 	 *                                  edited.") if the taskLogName parameter does
@@ -46,7 +50,11 @@ public class AllTasksLog extends AbstractTaskLog {
 	 */
 	@Override
 	public void setTaskLogName(String taskLogName) {
-
+		if (taskLogName == null || !taskLogName.equals(ALL_TASKS_NAME)) {
+			throw new IllegalArgumentException("The All Tasks list may not be edited.");
+		}
+		
+		super.setTaskLogName(taskLogName);
 	}
 
 }

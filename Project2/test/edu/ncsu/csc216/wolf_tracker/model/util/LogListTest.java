@@ -632,9 +632,68 @@ class LogListTest {
 				() -> assertEquals(LOG7, logs.getLog(4)),
 				() -> assertEquals(LOG8, logs.getLog(5)),
 				() -> assertEquals(LOG9, logs.getLog(6)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(7)),
+				
+				// remove to 6
+				() -> assertEquals(LOG9, logs.removeLog(6)),
+				() -> assertEquals(6, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertEquals(LOG5, logs.getLog(3)),
+				() -> assertEquals(LOG7, logs.getLog(4)),
+				() -> assertEquals(LOG8, logs.getLog(5)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(6)),
+				
+				// remove to 5
+				() -> assertEquals(LOG8, logs.removeLog(5)),
+				() -> assertEquals(5, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertEquals(LOG5, logs.getLog(3)),
+				() -> assertEquals(LOG7, logs.getLog(4)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(5)),
+				
+				// remove to 4
+				() -> assertEquals(LOG7, logs.removeLog(4)),
+				() -> assertEquals(4, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertEquals(LOG5, logs.getLog(3)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(4)),
+				
+				// remove to 3
+				() -> assertEquals(LOG5, logs.removeLog(3)),
+				() -> assertEquals(3, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(3)),
+				
+				// remove to 2
+				() -> assertEquals(LOG4, logs.removeLog(2)),
+				() -> assertEquals(2, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(2)),
+				
+				// remove to 1
+				() -> assertEquals(LOG3, logs.removeLog(1)),
+				() -> assertEquals(1, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(1)),
+				
+				// remove to 0
+				() -> assertEquals(LOG2, logs.removeLog(0)),
+				() -> assertEquals(0, logs.size()),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(0)),
+
+				
 				
 				// removing again
-
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.removeLog(0))
 				);
 		
 		

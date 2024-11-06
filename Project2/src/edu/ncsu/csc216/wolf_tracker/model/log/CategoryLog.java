@@ -19,62 +19,95 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 	/////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Constructor for CategoryLogClass. Delegates to the AbstractTaskLog class's constructor,
+	 * as such it will throw an IllegalArgumentException if the taskListName parameter is null or
+	 * an empty String. 
 	 * 
-	 * @param taskListName (String)
+	 * @param taskListName (String) the name to set this CategoryLogs name to on construction, cannot
+	 * 					   be null or an empty string. 
 	 */
 	public CategoryLog(String taskListName) {
 		super(taskListName);
 	}
 
+	
+	
 	//////////////////////////
 	// Implemented Method: //
 	////////////////////////
 
+	
 	/**
-	 * TODO: javadoc
+	 * Implements the compareTo() method from the Comparable interface. If this CategoryLogs 
+	 * taskLogName instance field (inherited from AbstractTaskLog) comes before the CategoryLog s
+	 * parameter alpha-numerically (case insensitive) -1 is returned to indicate that this 
+	 * CatagoryLog should come before the parameter CategoryLog s in an alpha-numerically sorted list.
+	 * 1 is returned if this CategoryLog comes after the parameter CategoryLog s (alpha-numerically, based
+	 * on the taskLogName instance fields) a 1 is returned. If 0 is returned it indicates that the taskLogName
+	 * instance field of this and the parameter CategoryLog s are equal (indicating duplicate categories). 
 	 * 
-	 * @param s (CategoryLog)
-	 * @return (int)
+	 * @param s (CategoryLog) the CategoryLog to compare this CategoryLog's taskLogName instance field to,
+	 *                        alpha-numerically. 
+	 * @return (int) returns a -1 if this CategoryLog should come before the parameter CategoryLog alpha-numerically,
+	 *               a positive 1 if this CategoryLog comes after the parameter CategoryLog alpha-numerically, and
+	 *               a 0 if this CategoryLog and the parameter CategoryLog have equal taskNameInstance fields. 
 	 */
 	public int compareTo(CategoryLog s) {
 		return 0;
 	}
 
+	
+	
 	//////////////////////////
-	// Overridden methods: // TODO: for both of these overridden methods the throws
-	////////////////////////        come from calls to the super's version of the methods?
+	// Overridden methods: // 
+	////////////////////////        
 
 
 	/**
-	 * TODO: javadoc
+	 * Delegates to the super - AbstractLogList method addTask() which:
+	 * Adds the parameter task to the end of the tasks instance field's ILogList. If the 
+	 * parameter is null, a NullPointerException is thrown from the ILogList's add() method.
+	 * Delegates to LogList.
+	 * Then delegates to the parameter Task t setCategory() method to set the category instance
+	 * field of the Task to be this CategoryLog. 
 	 * 
-	 * @param t (Task)
+	 * @param t (Task) the task to be added to the end this CategoryLog's collection of Tasks.
 	 * 
 	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO: thrown from ILogList]
+	 *                              [TODO thrown from ILogList]
 	 */
 	@Override
 	public void addTask(Task t) {
-
+		super.addTask(t);
+		t.addCategory(this); // order doesn't matter since objects are passed to methods by reference
 	}
 
+	
 	/**
-	 * TODO: javadoc
+	 * Delegates to the super - AbstractLogList method setTask() which:
+	 * Sets the task at the specified index of the collection of tasks the TaskLog contains (ILogList)
+	 * to the parameter Task t. If the index is less than 0 or greater than/equal to the size of the 
+	 * collection of Tasks, an IndexOutOfBounds exception is thrown from the ILogList.set() method. 
+	 * If the Task t parameter is null a NullPointerException is thrown from the ILogList.set() method. 
+	 * Delegates to LogList.
+	 * Then delegates to the parameter Task t setCategory() method to set the category instance field
+	 * of the Task to be this CategoryLog. 
 	 * 
-	 * @param index (int)
-	 * @param t     (Task)
+	 * @param index (int) the index of the task that should be set to the parameter Task t
+	 * @param t     (Task) the Task t that the element at index of LogList should be set to, and have this
+	 * 					   CategoryLog added to its category instance field.  
 	 * 
 	 * @throws NullPointerException      with message (TODO) if the t parameter is
-	 *                                   null [TODO: thrown from ILogList]
+	 *                                   null [TODO thrown from ILogList]
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO: thrown from
+	 *                                   size of the list [TODO thrown from
 	 *                                   ILogList]
 	 */
 	@Override
 	public void setTask(int index, Task t) {
-
+		super.setTask(index, t);
+		t.addCategory(this); // order doesn't matter since objects are passed to methods by reference
 	}
 
 }
