@@ -606,6 +606,37 @@ class LogListTest {
 				);
 		
 		// removing from middle:
+		assertAll(
+				() -> assertEquals(LOG6, logs.removeLog(4)),
+				() -> assertEquals(8, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertEquals(LOG5, logs.getLog(3)),
+				() -> assertEquals(LOG7, logs.getLog(4)),
+				() -> assertEquals(LOG8, logs.getLog(5)),
+				() -> assertEquals(LOG9, logs.getLog(6)),
+				() -> assertEquals(LOG10, logs.getLog(7)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(8))
+
+				);
+		
+		// removing to empty:
+		assertAll(
+				() -> assertEquals(LOG10, logs.removeLog(7)),
+				() -> assertEquals(7, logs.size()),
+				() -> assertEquals(LOG2, logs.getLog(0)),
+				() -> assertEquals(LOG3, logs.getLog(1)),
+				() -> assertEquals(LOG4, logs.getLog(2)),
+				() -> assertEquals(LOG5, logs.getLog(3)),
+				() -> assertEquals(LOG7, logs.getLog(4)),
+				() -> assertEquals(LOG8, logs.getLog(5)),
+				() -> assertEquals(LOG9, logs.getLog(6)),
+				
+				// removing again
+
+				);
+		
 		
 		
 		
