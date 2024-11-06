@@ -21,15 +21,19 @@ public class ProjectReader {
 	////////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Reads in a specified text file and creates a Project object based on file
+	 * contents. Creates CategoryLog objects based on file and fills them with the
+	 * corresponding Tasks in the file. Categories are added in sorted order
+	 * alphabetically. The text file many have 0 to many categories and 0 to many
+	 * tasks. If there are any errors loading the file an IllegalArgumentException
+	 * will be thrown. Any invalid categories or tasks are ignored.
 	 * 
-	 * @param projectFile (File)
-	 * @return (Project)
-	 * 
+	 * @param projectFile the specified text file to read from
+	 * @return Project object based on the contents specified in text file
 	 * @throws IllegalArgumentExeption with message ("Unable to load file.") if the
-	 *                                 projectFile parameter cannot be loaded
-	 *                                 because it doesn't exist, or the first
-	 *                                 character in the first line is not '!'.
+	 *                                 file cannot be loaded because it doesn't
+	 *                                 exist, or the first character in the first
+	 *                                 line is not '!'.
 	 */
 	public static Project readProjectFile(File projectFile) {
 		return null;
@@ -40,10 +44,14 @@ public class ProjectReader {
 	///////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Processes input file lines and creates Task objects based on specification in
+	 * file. Tasks are then added to the Project in the appropriate categories. If
+	 * any fields for Tasks are invalid an IllegalArgumentException is thrown.
 	 * 
-	 * @param project (Project)
-	 * @param line    (String)
+	 * @param project Project the Tasks are going to be added to
+	 * @param line    String representing a line of file input that represents a
+	 *                Task to be added
+	 * @throws IllegalArgumentException if any fields for Task are invalid
 	 */
 	private static void processTask(Project project, String line) {
 
