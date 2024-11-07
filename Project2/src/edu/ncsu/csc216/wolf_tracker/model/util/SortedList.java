@@ -38,7 +38,8 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 * Creates a SortedList object. Initializes size to zero and front to null.
 	 */
 	public SortedList() {
-
+		front = null;
+		size = 0;
 	}
 
 	///////////////
@@ -61,6 +62,51 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	@Override
 	public void add(E element) {
 		// TODO Auto-generated method stub
+		if (element == null) {
+			throw new NullPointerException("Cannot add null element.");
+		}
+		
+		if (front == null || element.compareTo(front.data) < 0) { // if the element should be added to the front.
+			front = new ListNode(element, front);
+//		} else if (element.compareTo(front.data) == 0) {
+//			throw new IllegalArgumentException();
+		} else {
+			ListNode currentNode = front;
+			while (currentNode.next != null && element.compareTo(currentNode.next.data) > 0) {
+				// while there are more nodes and our element compared to the current nodes is greater
+				// than or equal to 0
+//				if (element.compareTo(currentNode.next.data) == 0) {
+//					throw new IllegalArgumentException("Cannot add duplicate element");
+//				} // moving this outside to prevent the comparison from occuring each loop
+				currentNode = currentNode.next; // advance the node until the element should go before the next node
+			}
+			// need to check for null .next first:
+//			if (currentNode.next == null) { // reached end of linked list (add new node with the element)
+//				currentNode.next = new ListNode(element, currentNode.next);
+//			} else if (element.compareTo(currentNode.next.data) == 0) { // did not reach the end of the list
+//				throw new IllegalArgumentException("Cannot add duplicate element");
+//			} else {
+//				currentNode.next = new ListNode(element, currentNode.next);
+//			}
+			// combined else and the if since have the same line of code
+//			if (currentNode.next == null || element.compareTo(currentNode.next.data) < 0) {
+//				// reached end of linked list (add new node with the element)
+//				// or exited while loop with compareTo being less than 0
+//				currentNode.next = new ListNode(element, currentNode.next);
+//			} else if (element.compareTo(currentNode.next.data) == 0) { 
+//				// did not reach the end of the list and exited because 
+//				// because compareTo == 0
+//				throw new IllegalArgumentException("Cannot add duplicate element");
+//			}
+			
+			if (element.compareTo(currentNode.data) == 0 || (currentNode.next != null && element.compareTo(currentNode.next.data) == 0)) {
+				throw new IllegalArgumentException("Cannot add duplicate element");
+			} else {
+				currentNode.next = new ListNode(element, currentNode.next);
+			}
+		}
+		// iterate size
+		size++;
 
 	}
 
@@ -78,8 +124,24 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 */
 	@Override
 	public E remove(int idx) {
-		// TODO Auto-generated method stub
-		return null;
+		if (idx < 0 || idx >= size) { // can get from max of size - 1 and min of 0
+			throw new IndexOutOfBoundsException();
+		}
+		E removed = null;
+		if (idx == 0) { // special case of removing at the front
+			removed = front.data;
+			front = front.next;
+		} else { // all other cases:
+			ListNode currentNode = front;
+			for (int i = 0; i < idx - 1; i++) {
+				currentNode = currentNode.next;
+			}
+			removed = currentNode.next.data; // get the data from the node before removing it
+			currentNode.next = currentNode.next.next; // set the next to next's next (bypassing/trimming the current .next node)
+				
+		}
+		size--; // decrement size
+		return removed; // return the removed element.
 	}
 
 	/**
@@ -88,10 +150,21 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 * 
 	 * @param element (E) the element to search for
 	 * @return (boolean) true if the element is in the list, otherwise false
+	 * @throws NullPointerException if the element parameter is null.
 	 */
 	@Override
 	public boolean contains(E element) {
-		// TODO Auto-generated method stub
+		// If null NPE? TODO ?
+		if (element == null) {
+			throw new NullPointerException();
+		}
+		ListNode currentNode = front;
+		while (currentNode != null) { // while the currentNode has data, do the compareTo
+			if (element.compareTo(currentNode.data) == 0) {
+				return true; // compareTo is 0, duplicate.
+			}
+			currentNode = currentNode.next;
+		}
 		return false;
 	}
 
@@ -108,8 +181,15 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 */
 	@Override
 	public E get(int idx) {
-		// TODO Auto-generated method stub
-		return null;
+		if (idx < 0 || idx >= size) { // can get from max of size - 1 and min of 0
+			throw new IndexOutOfBoundsException();
+		}
+		
+		ListNode currentNode = front;
+		for (int i = 0; i < idx; i++) {
+			currentNode = currentNode.next;
+		}
+		return currentNode.data;
 	}
 
 	/**
@@ -120,8 +200,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 */
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		return 0;
+		return size;
 	}
 
 	////////////////////////////////
