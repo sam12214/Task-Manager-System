@@ -966,8 +966,10 @@ class AbstractTaskLogTest {
 		all.addTask(t5);
 		String catActual = cat.toString();
 		String allActual = all.toString();
-		String catExpected = "Category1,5,5,25,15.0";
+		String catExpected = "Design,5,5,25,15.0";
 		String allExpected = "All Tasks,5,5,25,15.0";
+		assertEquals(catExpected, catActual);
+		assertEquals(allExpected, allActual);
 	}
 
 }
