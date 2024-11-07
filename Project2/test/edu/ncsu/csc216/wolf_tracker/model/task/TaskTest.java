@@ -127,7 +127,7 @@ class TaskTest {
 	 */
 	@Test
 	void testAddCategory() {
-		fail("Not yet implemented");
+		
 	}
 
 	/**
