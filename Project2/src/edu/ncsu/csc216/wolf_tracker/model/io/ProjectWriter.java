@@ -19,11 +19,13 @@ public class ProjectWriter {
 	/////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Writes a specified Project to a file output. The file for output is specified
+	 * by user. Utilizes the necessary toString methods to translate Projects and
+	 * their associated Tasks to strings. If there are any errors writing to the
+	 * file or any other exceptions an IllegalArgumentException is thrown.
 	 * 
-	 * @param projectFile (File)
-	 * @param project     (Project)
-	 * 
+	 * @param projectFile the specified file to write the Project to
+	 * @param project     the specified Project to write
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving.
@@ -37,13 +39,14 @@ public class ProjectWriter {
 	//////////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Writes statistic information for a Project's Tasks by category. The file for
+	 * output is specified by user. Utilizes the necessary toString methods to print
+	 * each category line. If there are any errors writing to the file or any other
+	 * exceptions an IllegalArgumentException is thrown.
 	 * 
-	 * @param statsFile (File)
-	 * @param project   (Project)
-	 * 
-	 *                  [TODO: should this throw IAE like writeProjectFile() -
-	 *                  saveStats() method description mentions throwing an IAE ?]
+	 * @param statsFile the specified file to write the stats information to
+	 * @param project   the specified Project for which stats information should be
+	 *                  written
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving.
