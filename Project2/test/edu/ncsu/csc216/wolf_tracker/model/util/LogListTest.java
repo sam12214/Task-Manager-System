@@ -277,9 +277,9 @@ class LogListTest {
 	void testSetLog() {
 		LogList<String> logs = new LogList<String>();
 		String yetToBeSet = "yet to be set";
-		assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(-1)); // negative index
-		assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(0)); // set at size
-		assertThrows(IndexOutOfBoundsException.class, () -> logs.getLog(1)); // set above size
+		assertThrows(IndexOutOfBoundsException.class, () -> logs.setLog(-1, LOG1)); // negative index
+		assertThrows(IndexOutOfBoundsException.class, () -> logs.setLog(0, LOG1)); // set at size
+		assertThrows(IndexOutOfBoundsException.class, () -> logs.setLog(1, LOG1)); // set above size
 		logs.addLog(LOG1); // 1
 		// testing set at size = 1
 		assertDoesNotThrow(() -> logs.setLog(0, yetToBeSet));

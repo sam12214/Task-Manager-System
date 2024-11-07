@@ -53,7 +53,7 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 	 *               a 0 if this CategoryLog and the parameter CategoryLog have equal taskNameInstance fields. 
 	 */
 	public int compareTo(CategoryLog s) {
-		return 0;
+		return (int) Math.signum(getName().compareToIgnoreCase(s.getName())); // TODO ask if we can use the string.compareTo() method
 	}
 
 	
