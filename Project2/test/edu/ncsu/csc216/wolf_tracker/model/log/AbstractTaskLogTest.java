@@ -637,7 +637,66 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetTasksAsArray() {
-		fail("Not yet implemented");
+		String[][] expectedArrayPreCat = {
+										  {"Task1", "5", ""},
+										  {"Task2", "10", ""},
+										  {"Task3", "15", ""},
+										  {"Task4", "20", ""},
+										  {"Task5", "25", ""}
+               							 };
+		String[][] expectedArray = {
+								  {"Task1", "5", "Design"},
+								  {"Task2", "10", "Design"},
+								  {"Task3", "15", "Design"},
+								  {"Task4", "20", "Design"},
+								  {"Task5", "25", "Design"}
+		                         };
+		
+		AbstractTaskLog all = new AllTasksLog();
+		all.addTask(t1);
+		all.addTask(t2);
+		all.addTask(t3);
+		all.addTask(t4);
+		all.addTask(t5);
+		String[][] allArray = all.getTasksAsArray();
+		assertAll(
+				// row 0
+				() -> assertEquals(expectedArrayPreCat[0][0], allArray[0][0]),
+				() -> assertEquals(expectedArrayPreCat[0][1], allArray[0][1]),
+				() -> assertEquals(expectedArrayPreCat[0][2], allArray[0][2]),
+				// row 1
+				() -> assertEquals(expectedArrayPreCat[1][0], allArray[1][0]),
+				() -> assertEquals(expectedArrayPreCat[1][1], allArray[1][1]),
+				() -> assertEquals(expectedArrayPreCat[1][2], allArray[1][2]),
+				// row 2
+				() -> assertEquals(expectedArrayPreCat[2][0], allArray[2][0]),
+				() -> assertEquals(expectedArrayPreCat[2][1], allArray[2][1]),
+				() -> assertEquals(expectedArrayPreCat[2][2], allArray[2][2]),
+				// row 3
+				() -> assertEquals(expectedArrayPreCat[3][0], allArray[3][0]),
+				() -> assertEquals(expectedArrayPreCat[3][1], allArray[3][1]),
+				() -> assertEquals(expectedArrayPreCat[3][2], allArray[3][2]),
+				// row 4
+				() -> assertEquals(expectedArrayPreCat[4][0], allArray[4][0]),
+				() -> assertEquals(expectedArrayPreCat[4][1], allArray[4][1]),
+				() -> assertEquals(expectedArrayPreCat[4][2], allArray[4][2])
+				);
+		
+		
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		
+		
+		
+		
+		// getting allArray again and retesting:
+//		String[][] allArrayPostCat = all.getTasksAsArray();
+		
+		
 	}
 
 	/**
