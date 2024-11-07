@@ -7,7 +7,8 @@ package edu.ncsu.csc216.wolf_tracker.model.util;
  * Provides functionality for adding an element in sorted order, removing an
  * element, checking if an element is in the list, retrieving an element, and
  * retrieving the size of the list. Maintains the size of the list. Implements
- * ISortedList and requires that any clients extend Comparable.
+ * ISortedList and requires that any clients extend Comparable. Holds the
+ * ListNode inner class.
  * 
  * @param <E> type of the SortedList, must implement Comparable
  * 
@@ -25,7 +26,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 * the list)
 	 */
 	private int size;
-	
+
 	/** the ListNode that represents the front of the list (the 0th index) */
 	private ListNode front;
 
@@ -34,8 +35,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	/////////////////
 
 	/**
-	 * Constructor for the sorted list class. Sets the size to 0 and the front node
-	 * to null.
+	 * Creates a SortedList object. Initializes size to zero and front to null.
 	 */
 	public SortedList() {
 
@@ -46,10 +46,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	/////////////
 
 	/**
-	 * TODO: javadoc
+	 * Adds a specified element to the list in sorted order based off the clients
+	 * implementation of Comparable. If the specified element is null a
+	 * NullPointerException is thrown. If the specified element is a duplicate of an
+	 * element already in the list an IllegalArgumentException is thrown.
 	 * 
 	 * @param element (E) the element to be added to the list in sorted order
-	 * 
 	 * @throws NullPointerException     with message ("Cannot add null element.") if
 	 *                                  the element parameter is null.
 	 * @throws IllegalArgumentException with message ("Cannot add duplicate
@@ -63,11 +65,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Removes an element from the list based on a specified index. The removed
+	 * element is returned. If the specified index is out of bounds for the list an
+	 * IndexOutOfBoundsException is thrown.
 	 * 
-	 * @param idx (int)
-	 * @return (E)
-	 * 
+	 * @param idx (int) the specified index to remove an element from
+	 * @return (E) the element removed from the list
 	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the
 	 *                                   index is less than zero or greater
 	 *                                   than/equal to the current size instance
@@ -80,10 +83,11 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Determines whether or not the list contains a specified element. If the list
+	 * does contain specified element true is returned, otherwise false.
 	 * 
-	 * @param element (E)
-	 * @return (boolean)
+	 * @param element (E) the element to search for
+	 * @return (boolean) true if the element is in the list, otherwise false
 	 */
 	@Override
 	public boolean contains(E element) {
@@ -92,11 +96,11 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the element at a specified index. If the specified index is out of
+	 * bounds for the list an IndexOutOfBoundsException is thrown.
 	 * 
-	 * @param idx (int)
-	 * @return (E)
-	 * 
+	 * @param idx (int) the specified index of the element to retrieve
+	 * @return (E) the element at the specified index
 	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the
 	 *                                   index is less than zero or greater
 	 *                                   than/equal to the current size instance
@@ -125,19 +129,23 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	//////////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Represent the linked nodes that make up the SortedList. Holds information for
+	 * each node's data and reference for the node coming after it. Inner class of
+	 * SortedList.
 	 */
 	private class ListNode {
+
 		/** the element stored in this node */
 		public E data;
+
 		/** the ListNode that comes next in this linked list */
 		public ListNode next;
 
 		/**
-		 * TODO: javadoc
+		 * Creates a ListNode object to serve as an element in the SortedList.
 		 * 
-		 * @param data (E)
-		 * @param next (ListNode)
+		 * @param data (E) the data for the node
+		 * @param next (ListNode) the reference for the succeeding node
 		 */
 		ListNode(E data, ListNode next) {
 			this.data = data;
