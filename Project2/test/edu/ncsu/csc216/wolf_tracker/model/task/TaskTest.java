@@ -7,11 +7,12 @@ package edu.ncsu.csc216.wolf_tracker.model.task;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import org.junit.jupiter.api.Test;
+
+import edu.ncsu.csc216.wolf_tracker.model.log.CategoryLog;
 
 /**
  * Test class for the Task class.
@@ -127,7 +128,12 @@ class TaskTest {
 	 */
 	@Test
 	void testAddCategory() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		CategoryLog c1 = new CategoryLog("Category1");
+		CategoryLog c2 = new CategoryLog("Category2");
+		assertThrows(IllegalArgumentException.class, () -> t.addCategory(null));
+		assertDoesNotThrow(() -> t.addCategory(c1));
+		assertThrows(IllegalArgumentException.class, () -> t.addCategory(c2));
 	}
 
 	/**
@@ -135,7 +141,14 @@ class TaskTest {
 	 */
 	@Test
 	void testGetCategoryName() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		CategoryLog c1 = new CategoryLog("Category1");
+		CategoryLog c2 = new CategoryLog("Category2");
+		assertEquals("", t.getCategoryName());
+		assertDoesNotThrow(() -> t.addCategory(c1));
+		assertEquals("Category1", t.getCategoryName());
+		assertThrows(IllegalArgumentException.class, () -> t.addCategory(c2));
+		assertEquals("Category1", t.getCategoryName()); // testing that it was not changed.
 	}
 
 	/**
@@ -143,7 +156,19 @@ class TaskTest {
 	 */
 	@Test
 	void testToString() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		// without a category (this should not be the case at any point during the GUI)
+		String noCat = "* Task1,10,\n" +
+					   "details";
+		assertEquals(noCat, t.toString());
+		
+		// with a category
+		CategoryLog c1 = new CategoryLog("Category1");
+		t.addCategory(c1);
+		String withCat = "* Task1,10,Category1\n" +
+				         "details";
+		
+		assertEquals(withCat, t.toString());
 	}
 
 }
