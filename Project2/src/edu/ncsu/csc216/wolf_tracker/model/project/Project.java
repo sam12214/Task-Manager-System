@@ -38,8 +38,10 @@ public class Project {
 
 	/** the current log being examined/modified (also for use by the GUI) */
 	private AbstractTaskLog currentLog;
+
 	/** the list of all tasks within this project, across all categories */
 	private AllTasksLog allTasksLog;
+
 	/** keeps track of whether or not this project has been modified */
 	private boolean isChanged;
 
@@ -48,15 +50,16 @@ public class Project {
 	/////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Constructs a Project object with a value for the name of the Project.
+	 * Categories field is constructed as a SortedList and allTasksLog is
+	 * constructed. The currentLog field is set to allTasksLog. isChanged is set to
+	 * true. If the project name is null, empty, or matches "All Tasks" an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param projectName (String)
-	 * 
-	 * @throws IllegalArgumentException with message ("[TODO unsure of message].")
-	 *                                  if the projectName is null, an empty string,
+	 * @param projectName (String) the name of the Project to set
+	 * @throws IllegalArgumentException if the projectName is null, an empty string,
 	 *                                  or is equal to AllTasksLog.ALL_TASKS_NAME
-	 *                                  (currently "All Tasks"). [TODO thrown from
-	 *                                  setProjectName()]
+	 *                                  (currently "All Tasks").
 	 */
 	public Project(String projectName) {
 
@@ -67,10 +70,12 @@ public class Project {
 	/////////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Saves the current Project to a specified File. Updates isChanged to false.
+	 * Uses the ProjectWriter functionality to handle the actual writing. If there
+	 * are any errors writing to the file or any other exceptions an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param projectFile (File)
-	 * 
+	 * @param projectFile (File) the specified file to write the Project to
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving. [TODO thrown from
@@ -81,10 +86,12 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Saves the stats for the current Project to a specified File. Uses
+	 * ProjectWriter functionality to handle the actual writing. If there are any
+	 * errors writing to the file or any other exceptions an
+	 * IllegalArgumentException is thrown.
 	 * 
-	 * @param statsFile (File)
-	 * 
+	 * @param statsFile (File) the specified file to write the Project stats to
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving. [TODO thrown from
@@ -103,10 +110,15 @@ public class Project {
 	//////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Creates a CategoryLog with a specified name using the CategoryLog
+	 * constructor. Adds the constructed CategoryLog to categories in sorted order.
+	 * The currentLog is updated to the new CategoryLog and the Project is marked as
+	 * changed. If the specified category name is null, empty, or "All Tasks" an
+	 * IllegalArgumentException is thrown. If the specified name is a duplicate of
+	 * an existing name in categories an IllegalArgumentException is thrown.
 	 * 
-	 * @param categoryName (String)
-	 * 
+	 * @param categoryName (String) the specified name of to set the category's name
+	 *                     to
 	 * @throws IllegalArgumentException with message ("Invalid name.") if the
 	 *                                  categoryName parameter is null, an an empty
 	 *                                  String, equal to AllTasksLog.ALL_TASKS_NAME
@@ -120,28 +132,36 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns a String representation of the categories for the Project. "All
+	 * Tasks" log is always listed first.
 	 * 
-	 * @return (String[])
+	 * @return (String[]) a String array that contains the names of all the
+	 *         categories in Project
 	 */
 	public String[] getCategoryNames() {
 		return null;
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the currentLog to the AbstractTaskLog specified by a name. If a
+	 * CategoryLog is not found with the specified name the currentLog is set to
+	 * allTasksLog.
 	 * 
-	 * @param logName (String)
+	 * @param logName (String) the name of the AbstractTaskLog to set to currentLog
 	 */
 	public void setCurrentTaskLog(String logName) {
 
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Edits the name of a CategoryLog to a specified name. The CategoryLog is
+	 * removed from categories, updated, and then added back to categories in sorted
+	 * order. If the specified name is null, empty, matches "All Tasks, or is a
+	 * duplicate of the name of another CategoryLog an IllegalArgumentException is
+	 * thrown. If the currentLog is allTasksLog an IllegalArgumentException is
+	 * thrown because that name cannot be changed. The Project is marked as changed.
 	 * 
-	 * @param categoryName (String)
-	 * 
+	 * @param categoryName (String) the name to change to CategoryLog name to
 	 * @throws IllegalArgumentException with message ("Invalid name.") if the
 	 *                                  categoryName parameter is null, an an empty
 	 *                                  String, equal to AllTasksLog.ALL_TASKS_NAME
@@ -158,7 +178,10 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Removes the CategoryLog currently assigned to currentLog. Once removed the
+	 * currentLog is set to allTasksLog. Any Tasks in allTasksLog that belonged to
+	 * the removed CategoryLog are also removed. If the currentLog is allTaskLog an
+	 * IllegalArgumentException is thrown. The Project is marked as changed.
 	 * 
 	 * @throws IllegalArgumentException with message ("The All Tasks log may not be
 	 *                                  deleted.") if the currentLog instance field
@@ -173,10 +196,12 @@ public class Project {
 	//////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Adds a specified Task to the end of a CategoryLog. If the currentLog is not a
+	 * CategoryLog nothing is done with the Task. The Task is also added to the end
+	 * of the allTasksLog. The Project is marked as changed. If the specified Task
+	 * is null a NullPointerException is thrown.
 	 * 
-	 * @param t (Task)
-	 * 
+	 * @param t (Task) the Task to add
 	 * @throws NullPointerException with message (TODO) if the t parameter is null
 	 *                              [TODO: thrown from CategoryLog which throws from
 	 *                              ILogList]
@@ -186,12 +211,17 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Edits a Task at a specified index using the set functionality of LogList that
+	 * the AbstractTaskLog uses to hold its Tasks and the Task constructor. If any
+	 * fields are invalid an IllegalArgumentException is thrown. If the index is out
+	 * of bounds for the LogList an IndexOutOfBoundsException is thrown. The Project
+	 * is marked as changed. The edits are updated through both the allTasksLog and
+	 * CategoryLog for the Task.
 	 * 
-	 * @param index        (int)
-	 * @param taskName     (String)
-	 * @param taskDuration (int)
-	 * @param taskDetails  (String)
+	 * @param index        (int) the index of the Task to edit
+	 * @param taskName     (String) the new name of the Task
+	 * @param taskDuration (int) the new duration of the Task
+	 * @param taskDetails  (String) the new details of the Task
 	 * 
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
@@ -217,10 +247,11 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Removes a Task from both the associated CategoryLog and from allTasksLog
+	 * using a specified index. If the index is out of bounds for the LogList an
+	 * IndexOutOfBoundsException is thrown. The Project is marked as changed.
 	 * 
-	 * @param index (int)
-	 * 
+	 * @param index (int) the index of the Task to remove
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
 	 *                                   size of the categories list [TODO: thrown
@@ -231,9 +262,14 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns a 2D String array that represents the most recently logged tasks for
+	 * the Project. Each row is the most recently logged Task for a different
+	 * category. The columns represent the Task's title, duration, and category
+	 * name. If a CategoryLog has no logged Tasks the title is "None" and the
+	 * duration is empty.
 	 * 
-	 * @return (String[][])
+	 * @return (String[][]) a 2D String array that represents the most recently
+	 *         logged tasks for the Project.
 	 */
 	public String[][] getMostRecentTasks() {
 		return null;
@@ -244,9 +280,10 @@ public class Project {
 	/////////////////////
 
 	/**
-	 * TODO: javadoc
+	 * Determines whether or not the Project has been changed. Returns true if it
+	 * has, otherwise false.
 	 * 
-	 * @return (boolean)
+	 * @return (boolean) true is the Project has been changed, otherwise false.
 	 */
 	public boolean isChanged() {
 		// TODO Auto-generated method stub
@@ -254,18 +291,18 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets whether or not the Project has been changed.
 	 * 
-	 * @param isChanged (boolean)
+	 * @param isChanged (boolean) whether or not the Project has been changed
 	 */
 	public void setChanged(boolean isChanged) {
 
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the name of the Project.
 	 * 
-	 * @return (String)
+	 * @return (String) the name of the Project.
 	 */
 	public String getProjectName() {
 		// TODO Auto-generated method stub
@@ -273,10 +310,10 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets the name of the Project. If the specified name is null, empty, or
+	 * matches "All Tasks" an IllegalArgumentException is thrown.
 	 * 
-	 * @param projectName (String)
-	 * 
+	 * @param projectName (String) the name of the Project to set
 	 * @throws IllegalArgumentException with message ("[TODO unsure of message].")
 	 *                                  if the projectName is null, an empty string,
 	 *                                  or is equal to AllTasksLog.ALL_TASKS_NAME
@@ -287,9 +324,9 @@ public class Project {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the current category selected for the Project.
 	 * 
-	 * @return (AbstractTaskLog)
+	 * @return (AbstractTaskLog) the current category selected for the Project.
 	 */
 	public AbstractTaskLog getCurrentLog() {
 		// TODO Auto-generated method stub
