@@ -8,6 +8,7 @@ package edu.ncsu.csc216.wolf_tracker.model.util;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -263,6 +264,45 @@ class SortedListTest {
 	void testContains() {
 		SortedList<String> sorted = new SortedList<String>();
 		// adding several to the list:
+		assertFalse(sorted.contains(A));
+		sorted.add(A);
+		assertTrue(sorted.contains(A));
+		sorted.add(B);
+		sorted.add(C);
+		
+		
+		assertTrue(sorted.contains(A));
+		assertTrue(sorted.contains(B));
+		assertTrue(sorted.contains(C));
+		assertFalse(sorted.contains(D));
+		assertFalse(sorted.contains(E));
+		assertFalse(sorted.contains(F));
+		assertFalse(sorted.contains(G));
+		assertFalse(sorted.contains(H));
+		assertFalse(sorted.contains(I));
+		assertFalse(sorted.contains(J));
+		
+		sorted.remove(0);
+		assertFalse(sorted.contains(A));
+		assertTrue(sorted.contains(B));
+		assertTrue(sorted.contains(C));
+		
+		sorted.remove(1);
+		assertFalse(sorted.contains(A));
+		assertTrue(sorted.contains(B));
+		assertFalse(sorted.contains(C));
+		
+		sorted.remove(0);
+		assertFalse(sorted.contains(A));
+		assertFalse(sorted.contains(B));
+		assertFalse(sorted.contains(C));
+		
+		
+		sorted.add(A);
+		sorted.add(B);
+		sorted.add(C);
+		assertThrows(NullPointerException.class, () -> sorted.contains(null));
+		
 		
 	}
 

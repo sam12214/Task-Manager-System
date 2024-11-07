@@ -147,19 +147,20 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		return removed; // return the removed element.
 	}
 
+	// @throws NullPointerException if the element parameter is null. TODO add back if the we throw
 	/**
 	 * Determines whether or not the list contains a specified element. If the list
 	 * does contain specified element true is returned, otherwise false.
 	 * 
 	 * @param element (E) the element to search for
 	 * @return (boolean) true if the element is in the list, otherwise false
-	 * @throws NullPointerException if the element parameter is null.
 	 */
 	@Override
 	public boolean contains(E element) {
 		// If null NPE? TODO ?
 		if (element == null) {
-			throw new NullPointerException();
+			return false;
+//			throw new NullPointerException();
 		}
 		ListNode currentNode = front;
 		while (currentNode != null) { // while the currentNode has data, do the compareTo
