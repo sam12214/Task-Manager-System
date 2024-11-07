@@ -36,6 +36,17 @@ class AbstractTaskLogTest {
 	private static Task t4 = new Task("Task4", 20, "Description4");
 	/** Tasks to test the add/get/set task methods with: Task5 */
 	private static Task t5 = new Task("Task5", 25, "Description5");
+	
+	/** Tasks to test the add/get/set task methods with: Task1 duplicate */
+	private static Task t1Dupe = new Task("Task1", 5, "Description1");
+	/** Tasks to test the add/get/set task methods with: Task2 duplicate */
+	private static Task t2Dupe = new Task("Task2", 10, "Description2");
+	/** Tasks to test the add/get/set task methods with: Task3 duplicate */
+	private static Task t3Dupe = new Task("Task3", 15, "Description3");
+	/** Tasks to test the add/get/set task methods with: Task4 duplicate */
+	private static Task t4Dupe = new Task("Task4", 20, "Description4");
+	/** Tasks to test the add/get/set task methods with: Task5 duplicate */
+	private static Task t5Dupe = new Task("Task5", 25, "Description5");
 
 	
 	
@@ -134,18 +145,24 @@ class AbstractTaskLogTest {
 				() -> assertDoesNotThrow(() -> cat.addTask(t5)),
 				() -> assertEquals(5, cat.getTasks().size()),
 				// testing that a dupe can be added:
-				() -> assertDoesNotThrow(() -> cat.addTask(t1)),
+				() -> assertDoesNotThrow(() -> cat.addTask(t1Dupe)),
 				() -> assertEquals(6, cat.getTasks().size()),
-				() -> assertDoesNotThrow(() -> cat.addTask(t2)),
+				() -> assertDoesNotThrow(() -> cat.addTask(t2Dupe)),
 				() -> assertEquals(7, cat.getTasks().size()),
-				() -> assertDoesNotThrow(() -> cat.addTask(t3)),
+				() -> assertDoesNotThrow(() -> cat.addTask(t3Dupe)),
 				() -> assertEquals(8, cat.getTasks().size()),
-				() -> assertDoesNotThrow(() -> cat.addTask(t4)),
+				() -> assertDoesNotThrow(() -> cat.addTask(t4Dupe)),
 				() -> assertEquals(9, cat.getTasks().size()),
-				() -> assertDoesNotThrow(() -> cat.addTask(t5)),
+				() -> assertDoesNotThrow(() -> cat.addTask(t5Dupe)),
 				() -> assertEquals(10, cat.getTasks().size()),
 				// testing error cases:
-				() -> assertThrows(NullPointerException.class, () -> cat.addTask(null))
+				() -> assertThrows(NullPointerException.class, () -> cat.addTask(null)),
+				// that a task with a category already cannot be added:
+				() -> assertThrows(IllegalArgumentException.class, () -> cat.addTask(t1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> cat.addTask(t2)),
+				() -> assertThrows(IllegalArgumentException.class, () -> cat.addTask(t3)),
+				() -> assertThrows(IllegalArgumentException.class, () -> cat.addTask(t4)),
+				() -> assertThrows(IllegalArgumentException.class, () -> cat.addTask(t5))
 				);
 		
 	}
