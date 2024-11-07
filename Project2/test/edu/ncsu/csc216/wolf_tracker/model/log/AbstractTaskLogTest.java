@@ -952,7 +952,11 @@ class AbstractTaskLogTest {
 	void testToString() {
 		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
 		AbstractTaskLog all = new AllTasksLog();
-		// adding to cate
+		String emptyCatExpected = "Design,0,,,";
+		String emptyAllExpected = "All Tasks,0,,,";
+		assertEquals(emptyCatExpected, cat.toString());
+		assertEquals(emptyAllExpected, all.toString());
+		// adding to cat
 		cat.addTask(t1);
 		cat.addTask(t2);
 		cat.addTask(t3);
@@ -970,6 +974,8 @@ class AbstractTaskLogTest {
 		String allExpected = "All Tasks,5,5,25,15.0";
 		assertEquals(catExpected, catActual);
 		assertEquals(allExpected, allActual);
+		
+
 	}
 
 }
