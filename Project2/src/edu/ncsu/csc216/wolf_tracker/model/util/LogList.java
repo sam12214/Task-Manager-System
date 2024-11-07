@@ -29,8 +29,10 @@ public class LogList<E> implements ILogList<E> {
 	 * underlying data structure for the LogList. The initial capacity is set to 10
 	 * and size is set to 0.
 	 */
+	@SuppressWarnings("unchecked")
 	public LogList() {
-
+		list = (E[]) new Object[INIT_CAP];
+		size = 0;
 	}
 
 	/**
@@ -44,8 +46,14 @@ public class LogList<E> implements ILogList<E> {
 	 */
 	@Override
 	public void addLog(E element) {
-		// TODO Auto-generated method stub
-
+		if(element == null) {
+			throw new NullPointerException("Cannot add null element.");
+		}
+		
+		ensureCapacity(list.length);
+		
+		list[size] = element;
+		size++;
 	}
 
 	/**
@@ -63,11 +71,16 @@ public class LogList<E> implements ILogList<E> {
 	 *                                   field.
 	 */
 	@Override
-	public void setLog(int idx, E element) { // TODO should we be able to set at idx = size? seems like it -- MAYBE? -
-												// maybe call add method to do so? -- eh probrably not supposed to be
-												// able to set at size
-		// TODO Auto-generated method stub
-
+	public void setLog(int idx, E element) {
+		if (element == null) {
+			throw new NullPointerException("Cannot add null element.");
+		}
+		if (idx < 0 || idx >= size) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		
+		list[idx] =  element;
+		
 	}
 
 	/**
@@ -84,8 +97,19 @@ public class LogList<E> implements ILogList<E> {
 	 */
 	@Override
 	public E removeLog(int idx) {
-		// TODO Auto-generated method stub
-		return null;
+		if (idx < 0 || idx >= size) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		
+		E removedElement = list[idx];
+		
+		for (int i = idx; i < size; i++) {
+			list[i] = list[i + 1];
+		}
+
+		size--;
+		
+		return removedElement;
 	}
 
 	/**
@@ -101,8 +125,10 @@ public class LogList<E> implements ILogList<E> {
 	 */
 	@Override
 	public E getLog(int idx) {
-		// TODO Auto-generated method stub
-		return null;
+		if (idx < 0 || idx >= size) {
+			throw new IndexOutOfBoundsException("Invalid index.");
+		}
+		return list[idx];
 	}
 
 	/**
@@ -112,8 +138,7 @@ public class LogList<E> implements ILogList<E> {
 	 */
 	@Override
 	public int size() {
-		// TODO Auto-generated method stub
-		return 0;
+		return size;
 	}
 
 	/**
@@ -122,10 +147,20 @@ public class LogList<E> implements ILogList<E> {
 	 * new list is created that is double the capacity of the initial one. All
 	 * elements in the previous list are copied in the order added.
 	 * 
-	 * @param newCapacity (int) the capacity of the new list
+	 * @param capacity (int) the capacity of the new list
 	 */
-	private void ensureCapacity(int newCapacity) {
+	@SuppressWarnings("unchecked")
+	private void ensureCapacity(int capacity) {
+		if(capacity == size) {
+			int newCapacity = capacity * 2;
+			
+			E[] newArray = (E[]) new Object[newCapacity];
+			for (int i = 0; i < capacity; i++) {
+				newArray[i] = list[i];
+			}
 
+			list = newArray;
+		}
 	}
 
 }
