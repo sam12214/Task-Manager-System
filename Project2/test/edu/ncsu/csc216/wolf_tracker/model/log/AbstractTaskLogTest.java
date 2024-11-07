@@ -9,9 +9,12 @@ import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
+import edu.ncsu.csc216.wolf_tracker.model.util.ILogList;
+import edu.ncsu.csc216.wolf_tracker.model.util.LogList;
 
 /**
  * Test class for the AbstractTaskLog class
@@ -21,6 +24,9 @@ import edu.ncsu.csc216.wolf_tracker.model.task.Task;
  */
 class AbstractTaskLogTest {
 
+	/** Delta for use when comparing doubles */
+	private static final double DELTA = .001;
+	
 	/** valid task log name */
 	private static final String VALID_NAME = "Design";
 	/** the name that the AllTasksLog will be constructed with and have */
@@ -48,6 +54,26 @@ class AbstractTaskLogTest {
 	/** Tasks to test the add/get/set task methods with: Task5 duplicate */
 	private static Task t5Dupe = new Task("Task5", 25, "Description5");
 
+	
+	/** 
+	 * Freshly constructs the task variables between tests.
+	 */
+	@BeforeEach 
+	void setUp() {
+		t1 = new Task("Task1", 5, "Description1");
+		t2 = new Task("Task2", 10, "Description2");
+		t3 = new Task("Task3", 15, "Description3");
+		t4 = new Task("Task4", 20, "Description4");
+		t5 = new Task("Task5", 25, "Description5");
+		// now the duplicates:
+		t1Dupe = new Task("Task1", 5, "Description1");
+		t2Dupe = new Task("Task2", 10, "Description2");
+		t3Dupe = new Task("Task3", 15, "Description3");
+		t4Dupe = new Task("Task4", 20, "Description4");
+		t5Dupe = new Task("Task5", 25, "Description5");
+
+		
+	}
 	
 	
 	/**
@@ -278,6 +304,116 @@ class AbstractTaskLogTest {
 				() -> assertEquals("Description1", all.getTask(4).getTaskDetails()),
 				() -> assertEquals(t1, all.getTask(4))
 				);
+		
+		// now Testing for categoryLog:
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		assertAll(
+				// checking throws:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.setTask(-1, t1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.setTask(5, t1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.setTask(6, t1)),
+				() -> assertThrows(NullPointerException.class, () -> cat.setTask(0, null)),
+				() -> assertEquals(5, cat.getTasks().size()),
+				// setting each task to t5
+				// setting task at front:
+				// testing that index 0 was set to t5: 
+				() -> cat.setTask(0, t5Dupe),
+				() -> assertEquals(5, cat.getTasks().size()),
+				() -> assertEquals("Task5", cat.getTask(0).getTaskTitle()),
+				() -> assertEquals(25, cat.getTask(0).getTaskDuration()),
+				() -> assertEquals("Description5", cat.getTask(0).getTaskDetails()),
+				() -> assertEquals(t5Dupe, cat.getTask(0)),
+				// testing that the rest were unchanged:
+				// index 1:
+				() -> assertEquals("Task2", cat.getTask(1).getTaskTitle()),
+				() -> assertEquals(10, cat.getTask(1).getTaskDuration()),
+				() -> assertEquals("Description2", cat.getTask(1).getTaskDetails()),
+				() -> assertEquals(t2, cat.getTask(1)),
+				// index 2:
+				() -> assertEquals("Task3", cat.getTask(2).getTaskTitle()),
+				() -> assertEquals(15, cat.getTask(2).getTaskDuration()),
+				() -> assertEquals("Description3", cat.getTask(2).getTaskDetails()),
+				() -> assertEquals(t3, cat.getTask(2)),
+				// index 3:
+				() -> assertEquals("Task4", cat.getTask(3).getTaskTitle()),
+				() -> assertEquals(20, cat.getTask(3).getTaskDuration()),
+				() -> assertEquals("Description4", cat.getTask(3).getTaskDetails()),
+				() -> assertEquals(t4, cat.getTask(3)),
+				// index 4:
+				() -> assertEquals("Task5", cat.getTask(4).getTaskTitle()),
+				() -> assertEquals(25, cat.getTask(4).getTaskDuration()),
+				() -> assertEquals("Description5", cat.getTask(4).getTaskDetails()),
+				() -> assertEquals(t5, cat.getTask(4)),
+				
+				
+				// setting task at end:
+				() -> cat.setTask(4, t1Dupe),
+				// testing that the end was changed:
+				() -> assertEquals(5, cat.getTasks().size()),
+				() -> assertEquals("Task1", cat.getTask(4).getTaskTitle()),
+				() -> assertEquals(5, cat.getTask(4).getTaskDuration()),
+				() -> assertEquals("Description1", cat.getTask(4).getTaskDetails()),
+				() -> assertEquals(t1Dupe, cat.getTask(4)),
+				// testing that the rest were unchanged:
+				// index 0:
+				() -> assertEquals("Task5", cat.getTask(0).getTaskTitle()),
+				() -> assertEquals(25, cat.getTask(0).getTaskDuration()),
+				() -> assertEquals("Description5", cat.getTask(0).getTaskDetails()),
+				() -> assertEquals(t5Dupe, cat.getTask(0)),
+				// index 1:
+				() -> assertEquals("Task2", cat.getTask(1).getTaskTitle()),
+				() -> assertEquals(10, cat.getTask(1).getTaskDuration()),
+				() -> assertEquals("Description2", cat.getTask(1).getTaskDetails()),
+				() -> assertEquals(t2, cat.getTask(1)),
+				// index 2:
+				() -> assertEquals("Task3", cat.getTask(2).getTaskTitle()),
+				() -> assertEquals(15, cat.getTask(2).getTaskDuration()),
+				() -> assertEquals("Description3", cat.getTask(2).getTaskDetails()),
+				() -> assertEquals(t3, cat.getTask(2)),
+				// index 3:
+				() -> assertEquals("Task4", cat.getTask(3).getTaskTitle()),
+				() -> assertEquals(20, cat.getTask(3).getTaskDuration()),
+				() -> assertEquals("Description4", cat.getTask(3).getTaskDetails()),
+				() -> assertEquals(t4, cat.getTask(3)),
+				
+				
+				//setting task in the middle:
+				() -> cat.setTask(2, t2Dupe),
+				// checking that the middle was changed:
+				() -> assertEquals(5, cat.getTasks().size()),
+				() -> assertEquals("Task2", cat.getTask(2).getTaskTitle()),
+				() -> assertEquals(10, cat.getTask(2).getTaskDuration()),
+				() -> assertEquals("Description2", cat.getTask(2).getTaskDetails()),
+				() -> assertEquals(t2Dupe, cat.getTask(2)),
+				// checking that the rest are unchanged:
+				// index 0:
+				() -> assertEquals("Task5", cat.getTask(0).getTaskTitle()),
+				() -> assertEquals(25, cat.getTask(0).getTaskDuration()),
+				() -> assertEquals("Description5", cat.getTask(0).getTaskDetails()),
+				() -> assertEquals(t5Dupe, cat.getTask(0)),
+				// index 1:
+				() -> assertEquals("Task2", cat.getTask(1).getTaskTitle()),
+				() -> assertEquals(10, cat.getTask(1).getTaskDuration()),
+				() -> assertEquals("Description2", cat.getTask(1).getTaskDetails()),
+				() -> assertEquals(t2, cat.getTask(1)),
+				// index 3:
+				() -> assertEquals("Task4", cat.getTask(3).getTaskTitle()),
+				() -> assertEquals(20, cat.getTask(3).getTaskDuration()),
+				() -> assertEquals("Description4", cat.getTask(3).getTaskDetails()),
+				() -> assertEquals(t4, cat.getTask(3)),
+				// index 4:
+				() -> assertEquals("Task1", cat.getTask(4).getTaskTitle()),
+				() -> assertEquals(5, cat.getTask(4).getTaskDuration()),
+				() -> assertEquals("Description1", cat.getTask(4).getTaskDetails()),
+				() -> assertEquals(t1Dupe, cat.getTask(4))
+				);
+		
+		
 	}
 
 	/**
@@ -285,7 +421,111 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testRemoveTask() {
-		fail("Not yet implemented");
+		// For AllTasksLog first:
+		AbstractTaskLog all = new AllTasksLog();
+		// testing removing from empty
+		assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(-1));
+		assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(1));
+		// adding the the log
+		all.addTask(t1);
+		all.addTask(t2);
+		all.addTask(t3);
+		all.addTask(t4);
+		all.addTask(t5);
+		
+		assertAll(
+				// removing from the middle:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(5)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(6)),
+				() -> assertEquals(t3, all.removeTask(2)),
+				() -> assertEquals(4, all.getTasks().size()),
+				() -> assertEquals(t1, all.getTask(0)),
+				() -> assertEquals(t2, all.getTask(1)),
+				() -> assertEquals(t4, all.getTask(2)),
+				() -> assertEquals(t5, all.getTask(3)),
+
+				// removing from the back:
+				() -> assertEquals(t5, all.removeTask(3)),
+				() -> assertEquals(3, all.getTasks().size()),
+				() -> assertEquals(t1, all.getTask(0)),
+				() -> assertEquals(t2, all.getTask(1)),
+				() -> assertEquals(t4, all.getTask(2)),
+				// removing from the front:
+				() -> assertEquals(t1, all.removeTask(0)),
+				() -> assertEquals(2, all.getTasks().size()),
+				() -> assertEquals(t2, all.getTask(0)),
+				() -> assertEquals(t4, all.getTask(1)),
+				
+				// removing to empty:
+				() -> assertEquals(t2, all.removeTask(0)),
+				() -> assertEquals(1, all.getTasks().size()),
+				() -> assertEquals(t4, all.getTask(0)),
+				
+				() -> assertEquals(t4, all.removeTask(0)),
+				() -> assertEquals(0, all.getTasks().size()),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.getTask(0)),
+				
+				// retesting remove from empty:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(0)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.removeTask(1))
+				
+				);
+		
+		// testing for cat:
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// testing removing from empty
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(-1));
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(1));
+		// adding the the log
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		
+		assertAll(
+				// removing from the middle:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(5)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(6)),
+				() -> assertEquals(t3, cat.removeTask(2)),
+				() -> assertEquals(4, cat.getTasks().size()),
+				() -> assertEquals(t1, cat.getTask(0)),
+				() -> assertEquals(t2, cat.getTask(1)),
+				() -> assertEquals(t4, cat.getTask(2)),
+				() -> assertEquals(t5, cat.getTask(3)),
+
+				// removing from the back:
+				() -> assertEquals(t5, cat.removeTask(3)),
+				() -> assertEquals(3, cat.getTasks().size()),
+				() -> assertEquals(t1, cat.getTask(0)),
+				() -> assertEquals(t2, cat.getTask(1)),
+				() -> assertEquals(t4, cat.getTask(2)),
+				// removing from the front:
+				() -> assertEquals(t1, cat.removeTask(0)),
+				() -> assertEquals(2, cat.getTasks().size()),
+				() -> assertEquals(t2, cat.getTask(0)),
+				() -> assertEquals(t4, cat.getTask(1)),
+				
+				// removing to empty:
+				() -> assertEquals(t2, cat.removeTask(0)),
+				() -> assertEquals(1, cat.getTasks().size()),
+				() -> assertEquals(t4, cat.getTask(0)),
+				
+				() -> assertEquals(t4, cat.removeTask(0)),
+				() -> assertEquals(0, cat.getTasks().size()),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.getTask(0)),
+				
+				// retesting remove from empty:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(0)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> cat.removeTask(1))
+				
+				);
 	}
 
 	/**
@@ -293,7 +533,53 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetTask() {
-		fail("Not yet implemented");
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// testing removing from empty
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.getTask(-1));
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.getTask(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> cat.getTask(1));
+		// adding the the log
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		// testing that getting returns the correct task, and that the task is not moved:
+		assertAll(
+				() -> assertEquals(t1, cat.getTask(0)),
+				() -> assertEquals(5, cat.getTasks().size()),
+				// now just testing that it gets from the correct spot:
+				() -> assertEquals(t1, cat.getTask(0)),
+				() -> assertEquals(t2, cat.getTask(1)),
+				() -> assertEquals(t3, cat.getTask(2)),
+				() -> assertEquals(t4, cat.getTask(3)),
+				() -> assertEquals(t5, cat.getTask(4))
+				);
+		
+		
+		// testing for AllTasks:
+		AbstractTaskLog all = new AllTasksLog();
+		// testing removing from empty
+		assertThrows(IndexOutOfBoundsException.class, () -> all.getTask(-1));
+		assertThrows(IndexOutOfBoundsException.class, () -> all.getTask(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> all.getTask(1));
+		// adding the the log
+		all.addTask(t1);
+		all.addTask(t2);
+		all.addTask(t3);
+		all.addTask(t4);
+		all.addTask(t5);
+		// testing that getting returns the correct task, and that the task is not moved:
+		assertAll(
+				() -> assertEquals(t1, all.getTask(0)),
+				() -> assertEquals(5, all.getTasks().size()),
+				// now just testing that it gets from the correct spot:
+				() -> assertEquals(t1, all.getTask(0)),
+				() -> assertEquals(t2, all.getTask(1)),
+				() -> assertEquals(t3, all.getTask(2)),
+				() -> assertEquals(t4, all.getTask(3)),
+				() -> assertEquals(t5, all.getTask(4))
+				);
 	}
 
 	/**
@@ -301,7 +587,49 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetTasks() {
-		fail("Not yet implemented");
+		ILogList<Task> tExp = new LogList<Task>();
+		// adding to expected
+		tExp.addLog(t1);
+		tExp.addLog(t2);
+		tExp.addLog(t3);
+		tExp.addLog(t4);
+		tExp.addLog(t5);
+		
+		AbstractTaskLog all = new AllTasksLog();
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// adding to all
+		all.addTask(t1);
+		all.addTask(t2);
+		all.addTask(t3);
+		all.addTask(t4);
+		all.addTask(t5);
+		// adding to cat
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		
+		ILogList<Task> catActual = cat.getTasks();
+		ILogList<Task> allActual = all.getTasks();
+		
+		assertAll(
+				// for category
+				() -> assertEquals(tExp.size(), catActual.size()),
+				() -> assertEquals(tExp.getLog(0), catActual.getLog(0)),
+				() -> assertEquals(tExp.getLog(1), catActual.getLog(1)),
+				() -> assertEquals(tExp.getLog(2), catActual.getLog(2)),
+				() -> assertEquals(tExp.getLog(3), catActual.getLog(3)),
+				() -> assertEquals(tExp.getLog(4), catActual.getLog(4)),
+				// for all Tasks
+				() -> assertEquals(tExp.size(), allActual.size()),
+				() -> assertEquals(tExp.getLog(0), allActual.getLog(0)),
+				() -> assertEquals(tExp.getLog(1), allActual.getLog(1)),
+				() -> assertEquals(tExp.getLog(2), allActual.getLog(2)),
+				() -> assertEquals(tExp.getLog(3), allActual.getLog(3)),
+				() -> assertEquals(tExp.getLog(4), allActual.getLog(4))
+				);
+		
 	}
 
 	/**
@@ -317,7 +645,85 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetTaskCount() {
-		fail("Not yet implemented");
+		AbstractTaskLog all = new AllTasksLog();
+		// adding to all
+		assertAll(				
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(0, all.getTaskCount()),
+				() -> all.addTask(t1),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(1, all.getTaskCount()),
+				() -> all.addTask(t2),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(2, all.getTaskCount()),
+				() -> all.addTask(t3),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(3, all.getTaskCount()),
+				() -> all.addTask(t4),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(4, all.getTaskCount()),
+				() -> all.addTask(t5),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(5, all.getTaskCount()),
+				// now removing:
+				() -> all.removeTask(0),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(4, all.getTaskCount()),
+				() -> all.removeTask(0),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(3, all.getTaskCount()),
+				() -> all.removeTask(0),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(2, all.getTaskCount()),
+				() -> all.removeTask(0),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(1, all.getTaskCount()),
+				() -> all.removeTask(0),
+				() -> assertEquals(all.getTasks().size(), all.getTaskCount()),
+				() -> assertEquals(0, all.getTaskCount())
+				
+				
+				);
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// adding to cat
+		assertAll(				
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(0, cat.getTaskCount()),
+				() -> cat.addTask(t1),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(1, cat.getTaskCount()),
+				() -> cat.addTask(t2),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(2, cat.getTaskCount()),
+				() -> cat.addTask(t3),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(3, cat.getTaskCount()),
+				() -> cat.addTask(t4),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(4, cat.getTaskCount()),
+				() -> cat.addTask(t5),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(5, cat.getTaskCount()),
+				// now removing:
+				() -> cat.removeTask(0),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(4, cat.getTaskCount()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(3, cat.getTaskCount()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(2, cat.getTaskCount()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(1, cat.getTaskCount()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(cat.getTasks().size(), cat.getTaskCount()),
+				() -> assertEquals(0, cat.getTaskCount())
+				
+				
+				);
+		
 	}
 
 	/**
@@ -325,7 +731,73 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetMinDuration() {
-		fail("Not yet implemented");
+		AbstractTaskLog all = new AllTasksLog();
+		// adding to all and testing min with each addition:
+		assertAll(
+				() -> assertEquals(0, all.getMinDuration()),
+				() -> all.addTask(t5),
+				() -> assertEquals(25, all.getMinDuration()),
+				() -> all.addTask(t3),
+				() -> assertEquals(15, all.getMinDuration()),
+				() -> all.addTask(t4),
+				() -> assertEquals(15, all.getMinDuration()),
+				() -> all.addTask(t2),
+				() -> assertEquals(10, all.getMinDuration()),
+				() -> all.addTask(t1),
+				() -> assertEquals(5, all.getMinDuration()),
+				// Testing that it is updated on set:
+				() -> all.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(1, all.getMinDuration()),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> all.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(5, all.getMinDuration()),
+				// Testing remove:
+				() -> all.removeTask(4),
+				() -> assertEquals(10, all.getMinDuration()),
+				() -> all.removeTask(0),
+				() -> assertEquals(10, all.getMinDuration()),
+				() -> all.removeTask(2),
+				() -> assertEquals(15, all.getMinDuration()),
+				() -> all.removeTask(0),
+				() -> assertEquals(20, all.getMinDuration()),
+				() -> all.removeTask(0),
+				() -> assertEquals(0, all.getMinDuration())
+				);
+		
+		
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// adding to cat and testing min with each addition:
+		assertAll(
+				() -> assertEquals(0, cat.getMinDuration()),
+				() -> cat.addTask(t5),
+				() -> assertEquals(25, cat.getMinDuration()),
+				() -> cat.addTask(t3),
+				() -> assertEquals(15, cat.getMinDuration()),
+				() -> cat.addTask(t4),
+				() -> assertEquals(15, cat.getMinDuration()),
+				() -> cat.addTask(t2),
+				() -> assertEquals(10, cat.getMinDuration()),
+				() -> cat.addTask(t1),
+				() -> assertEquals(5, cat.getMinDuration()),
+				// Testing that it is updated on set:
+				() -> cat.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(1, cat.getMinDuration()),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> cat.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(5, cat.getMinDuration()),
+				// Testing remove:
+				() -> cat.removeTask(4),
+				() -> assertEquals(10, cat.getMinDuration()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(10, cat.getMinDuration()),
+				() -> cat.removeTask(2),
+				() -> assertEquals(15, cat.getMinDuration()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(20, cat.getMinDuration()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(0, cat.getMinDuration())
+				);
+		
 	}
 
 	/**
@@ -333,7 +805,71 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetMaxDuration() {
-		fail("Not yet implemented");
+		AbstractTaskLog all = new AllTasksLog();
+		// adding to all and testing max with each addition:
+		assertAll(
+				() -> assertEquals(0, all.getMaxDuration()),
+				() -> all.addTask(t2),
+				() -> assertEquals(10, all.getMaxDuration()),
+				() -> all.addTask(t1),
+				() -> assertEquals(10, all.getMaxDuration()),
+				() -> all.addTask(t4),
+				() -> assertEquals(20, all.getMaxDuration()),
+				() -> all.addTask(t3),
+				() -> assertEquals(20, all.getMaxDuration()),
+				() -> all.addTask(t5),
+				() -> assertEquals(25, all.getMaxDuration()),
+				// Testing that it is updated on set:
+				() -> all.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(100, all.getMaxDuration()),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> all.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(25, all.getMaxDuration()),
+				// Testing remove:
+				() -> all.removeTask(4),
+				() -> assertEquals(20, all.getMaxDuration()),
+				() -> all.removeTask(3),
+				() -> assertEquals(20, all.getMaxDuration()),
+				() -> all.removeTask(2),
+				() -> assertEquals(5, all.getMaxDuration()),
+				() -> all.removeTask(1),
+				() -> assertEquals(1, all.getMaxDuration()),
+				() -> all.removeTask(0),
+				() -> assertEquals(0, all.getMaxDuration())
+				);
+		
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// adding to cat and testing max with each addition:
+		assertAll(
+				() -> assertEquals(0, cat.getMaxDuration()),
+				() -> cat.addTask(t2),
+				() -> assertEquals(10, cat.getMaxDuration()),
+				() -> cat.addTask(t1),
+				() -> assertEquals(10, cat.getMaxDuration()),
+				() -> cat.addTask(t4),
+				() -> assertEquals(20, cat.getMaxDuration()),
+				() -> cat.addTask(t3),
+				() -> assertEquals(20, cat.getMaxDuration()),
+				() -> cat.addTask(t5),
+				() -> assertEquals(25, cat.getMaxDuration()),
+				// Testing that it is updated on set:
+				() -> cat.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(100, cat.getMaxDuration()),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> cat.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(25, cat.getMaxDuration()),
+				// Testing remove:
+				() -> cat.removeTask(4),
+				() -> assertEquals(20, cat.getMaxDuration()),
+				() -> cat.removeTask(3),
+				() -> assertEquals(20, cat.getMaxDuration()),
+				() -> cat.removeTask(2),
+				() -> assertEquals(5, cat.getMaxDuration()),
+				() -> cat.removeTask(1),
+				() -> assertEquals(1, cat.getMaxDuration()),
+				() -> cat.removeTask(0),
+				() -> assertEquals(0, cat.getMaxDuration())
+				);
 	}
 
 	/**
@@ -341,7 +877,72 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testGetAvgDuration() {
-		fail("Not yet implemented");
+		// Testing with AllTasksLog
+		AbstractTaskLog all = new AllTasksLog();
+		// adding to all and testing avg with each addition:
+		assertAll(
+				() -> assertEquals(0.0, all.getAvgDuration(), DELTA),
+				() -> all.addTask(t2),
+				() -> assertEquals(10.0, all.getAvgDuration(), DELTA),
+				() -> all.addTask(t1),
+				() -> assertEquals(7.5, all.getAvgDuration(), DELTA),
+				() -> all.addTask(t4),
+				() -> assertEquals(11.7, all.getAvgDuration(), DELTA),
+				() -> all.addTask(t3),
+				() -> assertEquals(12.5, all.getAvgDuration(), DELTA),
+				() -> all.addTask(t5),
+				() -> assertEquals(15.0, all.getAvgDuration(), DELTA),
+				// Testing that it is updated on set:
+				() -> all.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(33.0, all.getAvgDuration(), DELTA),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> all.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(13.2, all.getAvgDuration(), DELTA),
+				// Testing remove:
+				() -> all.removeTask(4),
+				() -> assertEquals(10.3, all.getAvgDuration(), DELTA),
+				() -> all.removeTask(3),
+				() -> assertEquals(8.7, all.getAvgDuration(), DELTA),
+				() -> all.removeTask(2),
+				() -> assertEquals(3.0, all.getAvgDuration(), DELTA),
+				() -> all.removeTask(1),
+				() -> assertEquals(1.0, all.getAvgDuration(), DELTA),
+				() -> all.removeTask(0),
+				() -> assertEquals(0, all.getAvgDuration(), DELTA)
+				);
+		// testing with categoryLog:
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		// adding to cat and testing avg with each addition:
+		assertAll(
+				() -> assertEquals(0.0, cat.getAvgDuration(), DELTA),
+				() -> cat.addTask(t2),
+				() -> assertEquals(10.0, cat.getAvgDuration(), DELTA),
+				() -> cat.addTask(t1),
+				() -> assertEquals(7.5, cat.getAvgDuration(), DELTA),
+				() -> cat.addTask(t4),
+				() -> assertEquals(11.7, cat.getAvgDuration(), DELTA),
+				() -> cat.addTask(t3),
+				() -> assertEquals(12.5, cat.getAvgDuration(), DELTA),
+				() -> cat.addTask(t5),
+				() -> assertEquals(15.0, cat.getAvgDuration(), DELTA),
+				// Testing that it is updated on set:
+				() -> cat.setTask(0, new Task("TaskNew", 100, "DescriptionNew")),
+				() -> assertEquals(33.0, cat.getAvgDuration(), DELTA),
+				// testing that setting it to a higher will cause it to pick diff min:
+				() -> cat.setTask(0, new Task("TaskNew", 1, "DescriptionNew")),
+				() -> assertEquals(13.2, cat.getAvgDuration(), DELTA),
+				// Testing remove:
+				() -> cat.removeTask(4),
+				() -> assertEquals(10.3, cat.getAvgDuration(), DELTA),
+				() -> cat.removeTask(3),
+				() -> assertEquals(8.7, cat.getAvgDuration(), DELTA),
+				() -> cat.removeTask(2),
+				() -> assertEquals(3.0, cat.getAvgDuration(), DELTA),
+				() -> cat.removeTask(1),
+				() -> assertEquals(1.0, cat.getAvgDuration(), DELTA),
+				() -> cat.removeTask(0),
+				() -> assertEquals(0, cat.getAvgDuration(), DELTA)
+				);
 	}
 
 	/**
@@ -349,7 +950,24 @@ class AbstractTaskLogTest {
 	 */
 	@Test
 	void testToString() {
-		fail("Not yet implemented");
+		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
+		AbstractTaskLog all = new AllTasksLog();
+		// adding to cate
+		cat.addTask(t1);
+		cat.addTask(t2);
+		cat.addTask(t3);
+		cat.addTask(t4);
+		cat.addTask(t5);
+		// adding to all
+		all.addTask(t1);
+		all.addTask(t2);
+		all.addTask(t3);
+		all.addTask(t4);
+		all.addTask(t5);
+		String catActual = cat.toString();
+		String allActual = all.toString();
+		String catExpected = "Category1,5,5,25,15.0";
+		String allExpected = "All Tasks,5,5,25,15.0";
 	}
 
 }

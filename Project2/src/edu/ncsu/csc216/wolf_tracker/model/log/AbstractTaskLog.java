@@ -148,7 +148,7 @@ public abstract class AbstractTaskLog {
 	 *                                   ILogList]
 	 */
 	public Task removeTask(int index) {
-		return tasks.removeLog(index);
+		return tasks.removeLog(index); // TODO do we need to set the category instance field of the removed task to null?
 	}
 
 	/**
