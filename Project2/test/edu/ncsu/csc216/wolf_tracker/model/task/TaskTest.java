@@ -5,7 +5,11 @@ package edu.ncsu.csc216.wolf_tracker.model.task;
 
 
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,13 +20,27 @@ import org.junit.jupiter.api.Test;
  * @author Sam Brown
  */
 class TaskTest {
+	
+	/** valid parameter for taskTitle */
+	private static final String T1 = "Task1";
+	/** valid parameter for taskDetails */
+	private static final String D1 = "details";
 
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.task.Task#Task(java.lang.String, int, java.lang.String)}.
 	 */
 	@Test
 	void testTask() {
-		fail("Not yet implemented");
+		assertAll(
+				() -> assertDoesNotThrow(() -> new Task(T1, 10, D1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task(T1, 10, null)),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task(T1, 10, "")),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task(T1, 0, D1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task(T1, -10, D1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task(null, 10, D1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> new Task("", 10, D1))
+				);
+	
 	}
 
 	/**
@@ -30,7 +48,8 @@ class TaskTest {
 	 */
 	@Test
 	void testGetTaskTitle() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(T1, t.getTaskTitle());
 	}
 
 	/**
@@ -38,7 +57,17 @@ class TaskTest {
 	 */
 	@Test
 	void testSetTaskTitle() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(T1, t.getTaskTitle());
+		assertAll(
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskTitle(null)),
+				() -> assertEquals(T1, t.getTaskTitle()),
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskTitle("")),
+				() -> assertEquals(T1, t.getTaskTitle()),
+				() -> assertDoesNotThrow(() -> t.setTaskTitle(T1 + " new title")),
+				() -> assertEquals(T1 + " new title", t.getTaskTitle())
+				);
+		
 	}
 
 	/**
@@ -46,7 +75,8 @@ class TaskTest {
 	 */
 	@Test
 	void testGetTaskDuration() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(10, t.getTaskDuration());
 	}
 
 	/**
@@ -54,7 +84,16 @@ class TaskTest {
 	 */
 	@Test
 	void testSetTaskDuration() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(10, t.getTaskDuration());
+		assertAll(
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskDuration(-10)),
+				() -> assertEquals(10, t.getTaskDuration()),
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskDuration(0)),
+				() -> assertEquals(10, t.getTaskDuration()),
+				() -> assertDoesNotThrow(() -> t.setTaskDuration(1)),
+				() -> assertEquals(1, t.getTaskDuration())
+				);
 	}
 
 	/**
@@ -62,7 +101,8 @@ class TaskTest {
 	 */
 	@Test
 	void testGetTaskDetails() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(D1, t.getTaskDetails());
 	}
 
 	/**
@@ -70,7 +110,16 @@ class TaskTest {
 	 */
 	@Test
 	void testSetTaskDetails() {
-		fail("Not yet implemented");
+		Task t = new Task(T1, 10, D1);
+		assertEquals(D1, t.getTaskDetails());
+		assertAll(
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskDetails("")),
+				() -> assertEquals(D1, t.getTaskDetails()),
+				() -> assertThrows(IllegalArgumentException.class, () -> t.setTaskDetails(null)),
+				() -> assertEquals(D1, t.getTaskDetails()),
+				() -> assertDoesNotThrow(() -> t.setTaskDetails(D1 + " new details")),
+				() -> assertEquals(D1 + " new details", t.getTaskDetails())
+				);
 	}
 
 	/**
