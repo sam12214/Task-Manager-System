@@ -17,31 +17,30 @@ public class LogList<E> implements ILogList<E> {
 
 	/** the initial length of the list */
 	private static final int INIT_CAP = 10;
-	
+
 	/** the array that contains the elements */
 	private E[] list;
-	
+
 	/** the current number of elements in the list */
 	private int size;
 
 	/**
-	 * TODO: javadoc
+	 * Creates a LogList object. Instantiates a new array that will serve as the
+	 * underlying data structure for the LogList. The initial capacity is set to 10
+	 * and size is set to 0.
 	 */
 	public LogList() {
 
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Adds a specified element to the end of the list. If the list is at capacity
+	 * it is "grown" using the ensureCapacity helper method. If the element is null
+	 * a NullPointerException is thrown.
 	 * 
-	 * @param element (E)
-	 * 
-	 * @throws NullPointerException     with message ("Cannot add null element.") if
-	 *                                  the element parameter is null.
-	 * @throws IllegalArgumentException [TODO Do we remove the @throws tag here?
-	 *                                  :"can throw IllegalArgumentExceptions, our
-	 *                                  implementation doesn't have a situation
-	 *                                  where an element would be rejected."]
+	 * @param element (E) the specified element to add to the LogList
+	 * @throws NullPointerException with message ("Cannot add null element.") if the
+	 *                              element parameter is null.
 	 */
 	@Override
 	public void addLog(E element) {
@@ -50,17 +49,14 @@ public class LogList<E> implements ILogList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Sets a log at a specified index to another specified element. If the element
+	 * is null a NullPointerException is thrown. If the specified index is out of
+	 * bounds for the list an IndexOutOfBoundsException is thrown.
 	 * 
-	 * @param idx     (int)
-	 * @param element (E)
-	 * 
+	 * @param idx     (int) the spot in the list to set
+	 * @param element (E) the element to set the specified index in the list to
 	 * @throws NullPointerException      with message ("Cannot add null element.")
 	 *                                   if the element parameter is null.
-	 * @throws IllegalArgumentException  [TODO Do we remove the @throws tag here?
-	 *                                   :"can throw IllegalArgumentExceptions, our
-	 *                                   implementation doesn’t have a situation
-	 *                                   where an element would be rejected."]
 	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the
 	 *                                   index is less than zero or greater
 	 *                                   than/equal to the current size instance
@@ -75,11 +71,12 @@ public class LogList<E> implements ILogList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Removes the log at the specified index. The element removed is returned. If
+	 * the specified index is out of bounds for the list an
+	 * IndexOutOfBoundsException is thrown.
 	 * 
-	 * @param idx (int)
-	 * @return element (E)
-	 * 
+	 * @param idx (int) the spot in the list to remove
+	 * @return element (E) the element that was removed from the list
 	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the
 	 *                                   index is less than zero or greater
 	 *                                   than/equal to the current size instance
@@ -92,11 +89,11 @@ public class LogList<E> implements ILogList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the log at the specified index. If the index is out of bounds for the
+	 * list an IndexOutOfBoundsException is thrown.
 	 * 
-	 * @param idx (int)
-	 * @return element (E)
-	 * 
+	 * @param idx (int) the spot in the list to get
+	 * @return element (E) the element at the specified index
 	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the
 	 *                                   index is less than zero or greater
 	 *                                   than/equal to the current size instance
@@ -109,9 +106,9 @@ public class LogList<E> implements ILogList<E> {
 	}
 
 	/**
-	 * TODO: javadoc
+	 * Returns the current size of the list (number of logged elements).
 	 * 
-	 * @return (int)
+	 * @return (int) the number of logged elements
 	 */
 	@Override
 	public int size() {
@@ -120,11 +117,14 @@ public class LogList<E> implements ILogList<E> {
 	}
 
 	/**
-	 * TODO: javadoc - not sure on the parameter name
+	 * Ensures that the current capacity of the list is not equal to the number of
+	 * logged elements. If the number of logged elements is equal to capacity the a
+	 * new list is created that is double the capacity of the initial one. All
+	 * elements in the previous list are copied in the order added.
 	 * 
-	 * @param listLength (int)
+	 * @param newCapacity (int) the capacity of the new list
 	 */
-	private void ensureCapacity(int listLength) {
+	private void ensureCapacity(int newCapacity) {
 
 	}
 
