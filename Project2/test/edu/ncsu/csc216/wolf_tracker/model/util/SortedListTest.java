@@ -116,7 +116,144 @@ class SortedListTest {
 	 */
 	@Test
 	void testRemove() {
-		fail("Not yet implemented");
+		// adding a bunch to the list:
+		SortedList<String> sorted = new SortedList<String>();
+		// removing from empty:
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.remove(0));
+		sorted.add(A);
+		sorted.add(J);
+		sorted.add(B);
+		sorted.add(I);
+		sorted.add(C);
+		sorted.add(H);
+		sorted.add(D);
+		sorted.add(G);
+		sorted.add(E);
+		sorted.add(F);
+		// ensuring they are in the proper order:
+		assertAll(
+				() -> assertEquals(10, sorted.size()),
+				() -> assertEquals(A, sorted.get(0)),
+				() -> assertEquals(B, sorted.get(1)),
+				() -> assertEquals(C, sorted.get(2)),
+				() -> assertEquals(D, sorted.get(3)),
+				() -> assertEquals(E, sorted.get(4)),
+				() -> assertEquals(F, sorted.get(5)),
+				() -> assertEquals(G, sorted.get(6)),
+				() -> assertEquals(H, sorted.get(7)),
+				() -> assertEquals(I, sorted.get(8)),
+				() -> assertEquals(J, sorted.get(9))
+				);
+		
+		// starting to remove:
+		// remove from back:
+		assertAll(
+				() -> assertEquals(J, sorted.remove(9)),
+				() -> assertEquals(9, sorted.size()),
+				() -> assertEquals(A, sorted.get(0)),
+				() -> assertEquals(B, sorted.get(1)),
+				() -> assertEquals(C, sorted.get(2)),
+				() -> assertEquals(D, sorted.get(3)),
+				() -> assertEquals(E, sorted.get(4)),
+				() -> assertEquals(F, sorted.get(5)),
+				() -> assertEquals(G, sorted.get(6)),
+				() -> assertEquals(H, sorted.get(7)),
+				() -> assertEquals(I, sorted.get(8)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(10))
+				);
+		
+		
+		// remove from middle:
+		assertAll(
+				() -> assertEquals(E, sorted.remove(4)),
+				() -> assertEquals(8, sorted.size()),
+				() -> assertEquals(A, sorted.get(0)),
+				() -> assertEquals(B, sorted.get(1)),
+				() -> assertEquals(C, sorted.get(2)),
+				() -> assertEquals(D, sorted.get(3)),
+				() -> assertEquals(F, sorted.get(4)),
+				() -> assertEquals(G, sorted.get(5)),
+				() -> assertEquals(H, sorted.get(6)),
+				() -> assertEquals(I, sorted.get(7)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(8))
+				);
+
+		
+		// removing from the front:
+		assertAll(
+				() -> assertEquals(A, sorted.remove(0)),
+				() -> assertEquals(7, sorted.size()),
+				() -> assertEquals(B, sorted.get(0)),
+				() -> assertEquals(C, sorted.get(1)),
+				() -> assertEquals(D, sorted.get(2)),
+				() -> assertEquals(F, sorted.get(3)),
+				() -> assertEquals(G, sorted.get(4)),
+				() -> assertEquals(H, sorted.get(5)),
+				() -> assertEquals(I, sorted.get(6)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(7))
+				);
+		
+		
+		// removing to empty, twice from rear. twice from middle, twice from front:
+		assertAll(
+				// from front 1:
+				() -> assertEquals(I, sorted.remove(6)),
+				() -> assertEquals(6, sorted.size()),
+				() -> assertEquals(B, sorted.get(0)),
+				() -> assertEquals(C, sorted.get(1)),
+				() -> assertEquals(D, sorted.get(2)),
+				() -> assertEquals(F, sorted.get(3)),
+				() -> assertEquals(G, sorted.get(4)),
+				() -> assertEquals(H, sorted.get(5)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(6)),
+				
+				// from front 2:
+				() -> assertEquals(H, sorted.remove(5)),
+				() -> assertEquals(5, sorted.size()),
+				() -> assertEquals(B, sorted.get(0)),
+				() -> assertEquals(C, sorted.get(1)),
+				() -> assertEquals(D, sorted.get(2)),
+				() -> assertEquals(F, sorted.get(3)),
+				() -> assertEquals(G, sorted.get(4)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(5)),
+				
+				// from middle 1:
+				() -> assertEquals(D, sorted.remove(2)),
+				() -> assertEquals(4, sorted.size()),
+				() -> assertEquals(B, sorted.get(0)),
+				() -> assertEquals(C, sorted.get(1)),
+				() -> assertEquals(F, sorted.get(2)),
+				() -> assertEquals(G, sorted.get(3)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(4)),
+				
+				// from middle 2:
+				() -> assertEquals(F, sorted.remove(2)),
+				() -> assertEquals(3, sorted.size()),
+				() -> assertEquals(B, sorted.get(0)),
+				() -> assertEquals(C, sorted.get(1)),
+				() -> assertEquals(G, sorted.get(2)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(3)),
+				
+				// from front 1:
+				() -> assertEquals(B, sorted.remove(0)),
+				() -> assertEquals(2, sorted.size()),
+				() -> assertEquals(C, sorted.get(0)),
+				() -> assertEquals(G, sorted.get(1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(2)),
+				
+				// from front 2:
+				() -> assertEquals(C, sorted.remove(0)),
+				() -> assertEquals(1, sorted.size()),
+				() -> assertEquals(G, sorted.get(0)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(1)),
+				
+				// removing to empty:
+				() -> assertEquals(G, sorted.remove(0)),
+				() -> assertEquals(0, sorted.size()),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(0))
+				
+				);
+		
 	}
 
 	/**
@@ -124,7 +261,9 @@ class SortedListTest {
 	 */
 	@Test
 	void testContains() {
-		fail("Not yet implemented");
+		SortedList<String> sorted = new SortedList<String>();
+		// adding several to the list:
+		
 	}
 
 	/**

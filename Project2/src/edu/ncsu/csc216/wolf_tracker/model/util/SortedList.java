@@ -65,7 +65,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		if (element == null) {
 			throw new NullPointerException("Cannot add null element.");
 		}
-		
+
 		if (front == null || element.compareTo(front.data) < 0) { // if the element should be added to the front.
 			front = new ListNode(element, front);
 //		} else if (element.compareTo(front.data) == 0) {
@@ -73,7 +73,8 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		} else {
 			ListNode currentNode = front;
 			while (currentNode.next != null && element.compareTo(currentNode.next.data) > 0) {
-				// while there are more nodes and our element compared to the current nodes is greater
+				// while there are more nodes and our element compared to the current nodes is
+				// greater
 				// than or equal to 0
 //				if (element.compareTo(currentNode.next.data) == 0) {
 //					throw new IllegalArgumentException("Cannot add duplicate element");
@@ -98,8 +99,9 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 //				// because compareTo == 0
 //				throw new IllegalArgumentException("Cannot add duplicate element");
 //			}
-			
-			if (element.compareTo(currentNode.data) == 0 || (currentNode.next != null && element.compareTo(currentNode.next.data) == 0)) {
+
+			if (element.compareTo(currentNode.data) == 0 || 
+					(currentNode.next != null && element.compareTo(currentNode.next.data) == 0)) {
 				throw new IllegalArgumentException("Cannot add duplicate element");
 			} else {
 				currentNode.next = new ListNode(element, currentNode.next);
@@ -137,8 +139,9 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 				currentNode = currentNode.next;
 			}
 			removed = currentNode.next.data; // get the data from the node before removing it
-			currentNode.next = currentNode.next.next; // set the next to next's next (bypassing/trimming the current .next node)
-				
+			currentNode.next = currentNode.next.next; // set the next to next's next (bypassing/trimming the current
+														// .next node)
+
 		}
 		size--; // decrement size
 		return removed; // return the removed element.
@@ -184,7 +187,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		if (idx < 0 || idx >= size) { // can get from max of size - 1 and min of 0
 			throw new IndexOutOfBoundsException();
 		}
-		
+
 		ListNode currentNode = front;
 		for (int i = 0; i < idx; i++) {
 			currentNode = currentNode.next;

@@ -203,7 +203,7 @@ public class Project {
 	 * 
 	 * @param t (Task) the Task to add
 	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO: thrown from CategoryLog which throws from
+	 *                              [TODO thrown from CategoryLog which throws from
 	 *                              ILogList]
 	 */
 	public void addTask(Task t) {
@@ -225,7 +225,7 @@ public class Project {
 	 * 
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO: thrown from
+	 *                                   size of the list [TODO thrown from
 	 *                                   ILogList]
 	 * @throws IllegalArgumentException  with message ("Incomplete task
 	 *                                   information.") if the taskName parameter is
@@ -254,7 +254,7 @@ public class Project {
 	 * @param index (int) the index of the Task to remove
 	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the categories list [TODO: thrown
+	 *                                   size of the categories list [TODO thrown
 	 *                                   from ISortedList]
 	 */
 	public void removeTask(int index) {
