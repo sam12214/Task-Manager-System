@@ -52,11 +52,13 @@ public class Task {
 	 *                                  is less than 1. Thrown from
 	 *                                  setTaskDuration()
 	 * @throws IllegalArgumentException with message ("Incomplete task
-	 *                                  information."). Thrown from
-	 *                                  setTaskDetails()
+	 *                                  information."). Thrown from setTaskDetails()
 	 */
 	public Task(String taskTitle, int taskDuration, String taskDetails) {
-		
+		setTaskTitle(taskTitle);
+		setTaskDuration(taskDuration);
+		setTaskDetails(taskDetails);
+		this.category = null;
 	}
 
 	///////////////////////////
@@ -82,7 +84,10 @@ public class Task {
 	 *                                  null or an empty String.
 	 */
 	public void setTaskTitle(String taskTitle) {
-
+		if (taskTitle == null || "".equals(taskTitle)) {
+			throw new IllegalArgumentException("Incomplete task information.");
+		}
+		this.taskTitle = taskTitle;
 	}
 
 	/**
@@ -104,7 +109,10 @@ public class Task {
 	 *                                  is less than 1.
 	 */
 	public void setTaskDuration(int taskDuration) {
-
+		if (taskDuration < 1) {
+			throw new IllegalArgumentException("Incomplete task information.");
+		}
+		this.taskDuration = taskDuration;
 	}
 
 	/**
@@ -126,7 +134,10 @@ public class Task {
 	 *                                  is null or an empty String.
 	 */
 	public void setTaskDetails(String taskDetails) {
-
+		if (taskDetails == null || "".equals(taskDetails)) {
+			throw new IllegalArgumentException("Incomplete task information.");
+		}
+		this.taskDetails = taskDetails;
 	}
 
 	/**
@@ -140,18 +151,26 @@ public class Task {
 	 *                                  null or this task already has a category.
 	 */
 	public void addCategory(CategoryLog category) {
+		if (category == null || this.category != null) {
+			throw new IllegalArgumentException("Incomplete task information.");
+		}
 
+		this.category = category;
 	}
 
 	/**
-	 * Returns the Task's category. If there is no category assigned, null is
-	 * returned.
+	 * Returns the Task's category. If there is no category assigned, an empty
+	 * String is returned.
 	 * 
-	 * @return String representing the Task's category or null if there is no
-	 *         category assigned.
+	 * @return String representing the Task's category or "" if there is no category
+	 *         assigned.
 	 */
 	public String getCategoryName() {
-		return null; // returns empty string if category is null
+		if (category == null) {
+			return "";
+		}
+
+		return category.getName(); // returns empty string if category is null
 	}
 
 	/**
@@ -161,7 +180,7 @@ public class Task {
 	 * @return String representation of a Task
 	 */
 	public String toString() {
-		return null;
+		return "* " + getTaskTitle() + "," + getTaskDuration() + "," + getCategoryName() + "\n" + getTaskDetails();
 	}
 
 }
