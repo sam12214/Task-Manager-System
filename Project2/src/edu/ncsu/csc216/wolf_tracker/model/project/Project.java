@@ -7,6 +7,7 @@ import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
 import edu.ncsu.csc216.wolf_tracker.model.log.CategoryLog;
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 import edu.ncsu.csc216.wolf_tracker.model.util.ISortedList;
+import edu.ncsu.csc216.wolf_tracker.model.util.SortedList;
 
 /**
  * Creates and manages Project objects. Holds information for the name of the
@@ -62,7 +63,14 @@ public class Project {
 	 *                                  (currently "All Tasks").
 	 */
 	public Project(String projectName) {
-
+		setProjectName(projectName);
+		// instantiate the lists
+		allTasksLog = new AllTasksLog();
+		categories = new SortedList<CategoryLog>();
+		// when loading in set current log to AllTasksLog
+		setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+//		currentLog = allTasksLog;
+		setChanged(false);
 	}
 
 	///////////////////////////
@@ -82,7 +90,7 @@ public class Project {
 	 *                                  ProjectWriter.writeProjectFile()]
 	 */
 	public void saveProject(File projectFile) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -98,7 +106,7 @@ public class Project {
 	 *                                  ProjectWriter.writeStatsFile()]
 	 */
 	public void saveStats(File statsFile) {
-
+		// TODO Implement method
 	}
 
 	/////////////////////////////
@@ -128,7 +136,7 @@ public class Project {
 	 *                                  field. The comparisons are case insensitive.
 	 */
 	public void addCategoryLog(String categoryName) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -150,7 +158,7 @@ public class Project {
 	 * @param logName (String) the name of the AbstractTaskLog to set to currentLog
 	 */
 	public void setCurrentTaskLog(String logName) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -174,7 +182,7 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -188,7 +196,7 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void removeCategoryLog() {
-
+		// TODO Implement method
 	}
 
 	////////////////////
@@ -207,7 +215,7 @@ public class Project {
 	 *                              ILogList]
 	 */
 	public void addTask(Task t) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -243,7 +251,7 @@ public class Project {
 	 * 
 	 */
 	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -258,7 +266,7 @@ public class Project {
 	 *                                   from ISortedList]
 	 */
 	public void removeTask(int index) {
-
+		// TODO Implement method
 	}
 
 	/**
@@ -286,8 +294,7 @@ public class Project {
 	 * @return (boolean) true is the Project has been changed, otherwise false.
 	 */
 	public boolean isChanged() {
-		// TODO Auto-generated method stub
-		return false;
+		return isChanged;
 	}
 
 	/**
@@ -296,7 +303,7 @@ public class Project {
 	 * @param isChanged (boolean) whether or not the Project has been changed
 	 */
 	public void setChanged(boolean isChanged) {
-
+		this.isChanged = isChanged;
 	}
 
 	/**
@@ -305,8 +312,7 @@ public class Project {
 	 * @return (String) the name of the Project.
 	 */
 	public String getProjectName() {
-		// TODO Auto-generated method stub
-		return null;
+		return projectName;
 	}
 
 	/**
@@ -320,7 +326,10 @@ public class Project {
 	 *                                  (currently "All Tasks").
 	 */
 	private void setProjectName(String projectName) {
-
+		if (projectName == null || "".equals(projectName) || AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(projectName)) {
+			throw new IllegalArgumentException("Invalid project name");
+		}
+		this.projectName = projectName;
 	}
 
 	/**
@@ -329,8 +338,7 @@ public class Project {
 	 * @return (AbstractTaskLog) the current category selected for the Project.
 	 */
 	public AbstractTaskLog getCurrentLog() {
-		// TODO Auto-generated method stub
-		return null;
+		return currentLog;
 	}
 
 }

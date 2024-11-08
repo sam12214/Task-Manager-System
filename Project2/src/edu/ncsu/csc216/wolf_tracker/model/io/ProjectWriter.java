@@ -31,7 +31,7 @@ public class ProjectWriter {
 	 *                                  encountered while saving.
 	 */
 	public void writeProjectFile(File projectFile, Project project) {
-
+		// TODO Implement method
 	}
 
 	////////////////////////////////
@@ -52,6 +52,6 @@ public class ProjectWriter {
 	 *                                  encountered while saving.
 	 */
 	public void writeStatsFile(File statsFile, Project project) {
-
+		// TODO Implement method
 	}
 }
