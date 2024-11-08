@@ -9,7 +9,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -306,20 +305,26 @@ class SortedListTest {
 		
 	}
 
-	/**
-	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#get(int)}.
-	 */
-	@Test
-	void testGet() {
-		fail("Not yet implemented");
-	}
+	
+	//////////////////////////////////////////////////
+	// Below methods tested extensively elsewhere: //
+	////////////////////////////////////////////////
+	
+	
+//	/**
+//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#get(int)}.
+//	 */
+//	@Test
+//	void testGet() {
+//		fail("Not yet implemented");
+//	}
 
-	/**
-	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#size()}.
-	 */
-	@Test
-	void testSize() {
-		fail("Not yet implemented");
-	}
+//	/**
+//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#size()}.
+//	 */
+//	@Test
+//	void testSize() {
+//		fail("Not yet implemented");
+//	}
 
 }
