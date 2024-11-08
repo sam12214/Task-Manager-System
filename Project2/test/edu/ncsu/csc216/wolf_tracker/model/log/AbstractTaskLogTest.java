@@ -5,7 +5,6 @@ package edu.ncsu.csc216.wolf_tracker.model.log;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -682,7 +681,7 @@ class AbstractTaskLogTest {
 				() -> assertEquals(expectedArrayPreCat[4][2], allArray[4][2])
 				);
 		
-		
+		// testing on cat
 		AbstractTaskLog cat = new CategoryLog(VALID_NAME);
 		cat.addTask(t1);
 		cat.addTask(t2);
@@ -690,11 +689,57 @@ class AbstractTaskLogTest {
 		cat.addTask(t4);
 		cat.addTask(t5);
 		
+		String[][] catArray = cat.getTasksAsArray();
+		assertAll(
+				// row 0
+				() -> assertEquals(expectedArray[0][0], catArray[0][0]),
+				() -> assertEquals(expectedArray[0][1], catArray[0][1]),
+				() -> assertEquals(expectedArray[0][2], catArray[0][2]),
+				// row 1
+				() -> assertEquals(expectedArray[1][0], catArray[1][0]),
+				() -> assertEquals(expectedArray[1][1], catArray[1][1]),
+				() -> assertEquals(expectedArray[1][2], catArray[1][2]),
+				// row 2
+				() -> assertEquals(expectedArray[2][0], catArray[2][0]),
+				() -> assertEquals(expectedArray[2][1], catArray[2][1]),
+				() -> assertEquals(expectedArray[2][2], catArray[2][2]),
+				// row 3
+				() -> assertEquals(expectedArray[3][0], catArray[3][0]),
+				() -> assertEquals(expectedArray[3][1], catArray[3][1]),
+				() -> assertEquals(expectedArray[3][2], catArray[3][2]),
+				// row 4
+				() -> assertEquals(expectedArray[4][0], catArray[4][0]),
+				() -> assertEquals(expectedArray[4][1], catArray[4][1]),
+				() -> assertEquals(expectedArray[4][2], catArray[4][2])
+				);
+		
 		
 		
 		
 		// getting allArray again and retesting:
-//		String[][] allArrayPostCat = all.getTasksAsArray();
+		String[][] allArrayPostCat = all.getTasksAsArray();
+		assertAll(
+				// row 0
+				() -> assertEquals(expectedArray[0][0], allArrayPostCat[0][0]),
+				() -> assertEquals(expectedArray[0][1], allArrayPostCat[0][1]),
+				() -> assertEquals(expectedArray[0][2], allArrayPostCat[0][2]),
+				// row 1
+				() -> assertEquals(expectedArray[1][0], allArrayPostCat[1][0]),
+				() -> assertEquals(expectedArray[1][1], allArrayPostCat[1][1]),
+				() -> assertEquals(expectedArray[1][2], allArrayPostCat[1][2]),
+				// row 2
+				() -> assertEquals(expectedArray[2][0], allArrayPostCat[2][0]),
+				() -> assertEquals(expectedArray[2][1], allArrayPostCat[2][1]),
+				() -> assertEquals(expectedArray[2][2], allArrayPostCat[2][2]),
+				// row 3
+				() -> assertEquals(expectedArray[3][0], allArrayPostCat[3][0]),
+				() -> assertEquals(expectedArray[3][1], allArrayPostCat[3][1]),
+				() -> assertEquals(expectedArray[3][2], allArrayPostCat[3][2]),
+				// row 4
+				() -> assertEquals(expectedArray[4][0], allArrayPostCat[4][0]),
+				() -> assertEquals(expectedArray[4][1], allArrayPostCat[4][1]),
+				() -> assertEquals(expectedArray[4][2], allArrayPostCat[4][2])
+				);
 		
 		
 	}
