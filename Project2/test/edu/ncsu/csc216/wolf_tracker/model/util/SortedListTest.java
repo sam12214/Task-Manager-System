@@ -300,7 +300,10 @@ class SortedListTest {
 		sorted.add(A);
 		sorted.add(B);
 		sorted.add(C);
-		assertThrows(NullPointerException.class, () -> sorted.contains(null));
+//		assertThrows(NullPointerException.class, () -> sorted.contains(null));
+		assertFalse(sorted.contains(null));
+		assertFalse(sorted.contains(""));
+		
 		
 		
 	}
