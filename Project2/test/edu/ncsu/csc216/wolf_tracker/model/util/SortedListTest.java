@@ -316,13 +316,43 @@ class SortedListTest {
 	////////////////////////////////////////////////
 	
 	
-//	/**
-//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#get(int)}.
-//	 */
-//	@Test
-//	void testGet() {
-//		fail("Not yet implemented");
-//	}
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#get(int)}.
+	 */
+	@Test
+	void testGet() { // get has been tested extensively elsewhere, other than its error cases of negative indexes and from empty list.
+		SortedList<String> sorted = new SortedList<String>();
+		// getting from empty:
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(-1));
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(1));
+		sorted.add(A);
+		sorted.add(J);
+		sorted.add(B);
+		sorted.add(I);
+		sorted.add(C);
+		sorted.add(H);
+		sorted.add(D);
+		sorted.add(G);
+		sorted.add(E);
+		sorted.add(F);
+		assertAll(
+				() -> assertEquals(10, sorted.size()),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> sorted.get(10)),
+				() -> assertEquals(A, sorted.get(0)),
+				() -> assertEquals(B, sorted.get(1)),
+				() -> assertEquals(C, sorted.get(2)),
+				() -> assertEquals(D, sorted.get(3)),
+				() -> assertEquals(E, sorted.get(4)),
+				() -> assertEquals(F, sorted.get(5)),
+				() -> assertEquals(G, sorted.get(6)),
+				() -> assertEquals(H, sorted.get(7)),
+				() -> assertEquals(I, sorted.get(8)),
+				() -> assertEquals(J, sorted.get(9))
+				);
+		
+	}
 
 //	/**
 //	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.util.SortedList#size()}.
