@@ -119,7 +119,9 @@ class SortedListTest {
 		// adding a bunch to the list:
 		SortedList<String> sorted = new SortedList<String>();
 		// removing from empty:
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.remove(-1));
 		assertThrows(IndexOutOfBoundsException.class, () -> sorted.remove(0));
+		assertThrows(IndexOutOfBoundsException.class, () -> sorted.remove(1));
 		sorted.add(A);
 		sorted.add(J);
 		sorted.add(B);
