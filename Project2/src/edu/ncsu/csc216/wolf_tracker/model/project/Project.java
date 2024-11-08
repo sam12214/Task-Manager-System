@@ -158,7 +158,18 @@ public class Project {
 	 * @param logName (String) the name of the AbstractTaskLog to set to currentLog
 	 */
 	public void setCurrentTaskLog(String logName) {
-		// TODO Implement method
+		// this is temporary implementation for if logName equals "All Tasks", since it sets to allTasksLog
+		// if the logName is not found in the categories.
+		if (AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(logName)) {
+			currentLog = allTasksLog;
+		}
+		// TODO Implement method TODO do we need throws for empty/null? - doesnt say we do in requirements.
+		if (!categories.contains(new CategoryLog(logName))) {
+			// ?? - I dont like tis version either since it throws IAE if the logName is "All Tasks", null or empty.
+			currentLog = allTasksLog;
+		} // else {
+//			
+//		}
 	}
 
 	/**
