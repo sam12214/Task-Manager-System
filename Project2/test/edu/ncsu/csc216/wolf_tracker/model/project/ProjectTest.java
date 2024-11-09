@@ -8,6 +8,7 @@ package edu.ncsu.csc216.wolf_tracker.model.project;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -115,19 +116,24 @@ class ProjectTest {
 	@Test
 	void testAddCategoryLog() {
 		Project p = new Project(VALID_NAME);
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS.toLowerCase()));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS.toUpperCase()));
-		// valid categories, then trying to re add a duplicate:
-		assertDoesNotThrow(() -> p.addCategoryLog(cat1Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name));
-		assertDoesNotThrow(() -> p.addCategoryLog(cat2Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name));
-		assertDoesNotThrow(() -> p.addCategoryLog(cat3Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name));
-		assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat3Name));
+		assertAll(
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS.toLowerCase())),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS.toUpperCase())),
+				// valid categories, then trying to re add a duplicate:
+				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat1Name)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name)),
+				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat2Name)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name.toLowerCase())),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name.toUpperCase())),
+				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat3Name)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name.toUpperCase())),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name.toLowerCase())),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat3Name.toUpperCase())),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(null))
+		);
+		// TODO not sure if the throws for case insensitive should only be for "All Tasks" or not. 
 
 	}
 
@@ -137,16 +143,76 @@ class ProjectTest {
 	@Test
 	void testGetCategoryNames() {
 		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		String[] expected = {
+							 ALL_TASKS,
+							 "Design",
+							 "Documentation",
+							 "Implementation"
+							 };
+		String[] actual = p.getCategoryNames();
+		assertAll(
+				() -> assertEquals(expected.length, actual.length),
+				() -> assertEquals(expected[0], actual[0]),
+				() -> assertEquals(expected[1], actual[1]),
+				() -> assertEquals(expected[2], actual[2]),
+				() -> assertEquals(expected[3], actual[3])
+				);
 
 		
 	}
 
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#getCurrentLog()}.
+	 */
+	@Test
+	void testGetCurrentLog() {
+		Project p = new Project(VALID_NAME);
+		
+		assertAll(
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName()),
+				() -> p.addCategoryLog(cat1Name),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getName()),
+				() -> p.addCategoryLog(cat2Name),
+				() -> assertEquals(cat2Name, p.getCurrentLog().getName()),
+				() -> p.addCategoryLog(cat3Name),
+				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
+				// removing set to All:
+				() -> p.removeCategoryLog(),
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName())
+				);
+	}
+	
+	
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#setCurrentTaskLog(java.lang.String)}.
 	 */
 	@Test
 	void testSetCurrentTaskLog() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		assertAll(
+				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog("Not in Category"),
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(cat1Name),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(cat2Name),
+				() -> assertEquals(cat2Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(cat3Name),
+				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(ALL_TASKS),
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName())
+				
+				);
+		
+
 	}
 
 	/**
@@ -154,7 +220,77 @@ class ProjectTest {
 	 */
 	@Test
 	void testEditCategoryLogName() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		assertAll(
+				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
+				() -> p.editCategoryLogName("  Abra    "),
+				() -> assertEquals("Abra", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				);
+		String[] expected1 = {"All Tasks", "Abra", cat1Name, cat2Name};
+		String[] actual1 = p.getCategoryNames();
+		assertAll(
+				() -> assertEquals(expected1.length, actual1.length),
+				() -> assertEquals(expected1[0], actual1[0]),
+				() -> assertEquals(expected1[1], actual1[1]),
+				() -> assertEquals(expected1[2], actual1[2]),
+				() -> assertEquals(expected1[3], actual1[3])
+				);
+		
+		
+		// setting another: 
+		assertAll(
+				() -> p.setCurrentTaskLog(cat1Name),
+				() -> assertEquals("cat1Name", p.getCurrentLog().getName()),
+				() -> p.editCategoryLogName(" Kadabra"),
+				() -> assertEquals("Kadabra", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				);
+		String[] expected2 = {"All Tasks", "Abra", cat2Name, "Kadabra"};
+		String[] actual2 = p.getCategoryNames();
+		assertAll(
+				() -> assertEquals(expected2.length, actual2.length),
+				() -> assertEquals(expected2[0], actual2[0]),
+				() -> assertEquals(expected2[1], actual2[1]),
+				() -> assertEquals(expected2[2], actual2[2]),
+				() -> assertEquals(expected2[3], actual2[3])
+				);
+		
+		// setting the last:
+		assertAll(
+				() -> p.setCurrentTaskLog(cat2Name),
+				() -> assertEquals("cat2Name", p.getCurrentLog().getName()),
+				() -> p.editCategoryLogName("Alakazam "),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				);
+		
+		String[] expected3 = {"All Tasks", "Abra", "Alakazam", "Kadabra"};
+		String[] actual3 = p.getCategoryNames();
+		assertAll(
+				() -> assertEquals(expected3.length, actual3.length),
+				() -> assertEquals(expected3[0], actual3[0]),
+				() -> assertEquals(expected3[1], actual3[1]),
+				() -> assertEquals(expected3[2], actual3[2]),
+				() -> assertEquals(expected3[3], actual3[3])
+				);
+		
+		// testing the throws: 
+		assertAll(
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(null)),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("   ")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertDoesNotThrow(() -> p.editCategoryLogName("Alakazam"), "Should only throw IAE if the param is the same as a category other than currentCat"),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("  kadabra  ")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName())
+				
+				);
+		
 	}
 
 	/**
@@ -221,12 +357,5 @@ class ProjectTest {
 		fail("Not yet implemented");
 	}
 
-	/**
-	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#getCurrentLog()}.
-	 */
-	@Test
-	void testGetCurrentLog() {
-		fail("Not yet implemented");
-	}
 
 }
