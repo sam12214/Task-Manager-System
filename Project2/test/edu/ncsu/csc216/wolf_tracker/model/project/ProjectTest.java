@@ -6,16 +6,20 @@ package edu.ncsu.csc216.wolf_tracker.model.project;
 
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
+import java.io.File;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import edu.ncsu.csc216.wolf_tracker.model.log.AbstractTaskLog;
 import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
-import edu.ncsu.csc216.wolf_tracker.model.log.CategoryLog;
 import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 
 /**
@@ -61,6 +65,12 @@ class ProjectTest {
 	/** Categories to test category based methods with */
 	private static String cat3Name = "Implementation";
 	
+	/** Output file name for saving */
+	private static String fileName = "test-files/project_out.txt";
+	/** Output file name for saving stats */
+	private static String fileNameStats = "test-files/project_stats_out.txt";
+
+	
 	
 	/** 
 	 * Freshly constructs the task variables and category variables between tasks.
@@ -87,11 +97,18 @@ class ProjectTest {
 	void testProject() {
 		assertThrows(IllegalArgumentException.class, () -> new Project(ALL_TASKS));
 		assertThrows(IllegalArgumentException.class, () -> new Project(""));
+		// TODO if we have to trim the project name or not, if so below is important, if not ignore.
+//		assertThrows(IllegalArgumentException.class, () -> new Project("          "));
 		assertThrows(IllegalArgumentException.class, () -> new Project(null));
 		
 		assertDoesNotThrow(() -> new Project(VALID_NAME));
 		Project p = new Project(VALID_NAME);
 		assertEquals(VALID_NAME, p.getProjectName());
+		assertEquals("I havent used this getClass() comparison before, so if its failing its okay, comment out and check the category name test below:",
+				     AllTasksLog.class, p.getCurrentLog().getClass());
+		assertEquals(ALL_TASKS, p.getCurrentLog().getName());
+		assertTrue(p.getCurrentLog() instanceof AllTasksLog);
+		assertTrue(p.isChanged());
 	}
 
 	/**
@@ -99,7 +116,16 @@ class ProjectTest {
 	 */
 	@Test
 	void testSaveProject() {
-		fail("Not yet implemented");
+		try {
+			File projectFile = new File(fileName);
+			Project p = new Project(VALID_NAME);
+			p.saveProject(projectFile);
+			assertFalse("isChanged should get changed to false when saving project", p.isChanged());
+		} catch (Exception e) {
+			fail("Should not throw.");
+		}
+		
+		// TODO try to test the "Throws an IAE if error through delegation to the ProjectWriter" part of design description
 	}
 
 	/**
@@ -107,7 +133,14 @@ class ProjectTest {
 	 */
 	@Test
 	void testSaveStats() {
-		fail("Not yet implemented");
+		try {
+			File projectFile = new File(fileNameStats);
+			Project p = new Project(VALID_NAME);
+			p.saveStats(projectFile);
+			assertTrue("isChanged should not get changed when saving stats", p.isChanged());
+		} catch (Exception e) {
+			fail("Should not throw.");
+		}
 	}
 
 	/**
@@ -122,18 +155,35 @@ class ProjectTest {
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS.toUpperCase())),
 				// valid categories, then trying to re add a duplicate:
 				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat1Name)),
+				() -> assertTrue(p.isChanged()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name)),
 				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat2Name)),
+				() -> assertTrue(p.isChanged()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name.toLowerCase())),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name.toUpperCase())),
 				() -> assertDoesNotThrow(() -> p.addCategoryLog(cat3Name)),
+				() -> assertTrue(p.isChanged()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name.toUpperCase())),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat2Name.toLowerCase())),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat3Name.toUpperCase())),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("")),
-				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(null))
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(null)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("  design")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("documentation   ")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("   IMPLEMENTATION  ")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("all tasks   ")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("   all tasks")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("   ALL TASKS  "))
 		);
 		// TODO not sure if the throws for case insensitive should only be for "All Tasks" or not. 
+		// based on the edit category rules, I am assuming it is.
+		
+		
+		// testing the throws messages:
+		Exception e = assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS));
+		assertEquals("Invalid name.", e.getMessage());
+		Exception f = assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat1Name));
+		assertEquals("Invalid name.", f.getMessage());
 
 	}
 
@@ -160,6 +210,27 @@ class ProjectTest {
 				() -> assertEquals(expected[2], actual[2]),
 				() -> assertEquals(expected[3], actual[3])
 				);
+		
+		String logBeforeAllTasks = "aaa";
+		p.addCategoryLog(logBeforeAllTasks);
+		
+		// testing with a category whose name comes before All Tasks alpha-numerically. 
+		String[] expected2 = {
+				 ALL_TASKS,
+				 "aaa",
+				 "Design",
+				 "Documentation",
+				 "Implementation"
+				 };
+		String[] actual2 = p.getCategoryNames();
+		assertAll(
+			() -> assertEquals(expected2.length, actual2.length),
+			() -> assertEquals(expected2[0], actual2[0]),
+			() -> assertEquals(expected2[1], actual2[1]),
+			() -> assertEquals(expected2[2], actual2[2]),
+			() -> assertEquals(expected2[3], actual2[3]),
+			() -> assertEquals(expected2[4], actual2[4])
+			);
 
 		
 	}
@@ -208,7 +279,17 @@ class ProjectTest {
 				() -> p.setCurrentTaskLog(cat3Name),
 				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
 				() -> p.setCurrentTaskLog(ALL_TASKS),
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName()),
+				// testing with null and empty, set to All Tasks?
+				() -> p.setCurrentTaskLog(cat1Name),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(null),
+				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(cat1Name),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getName()),
+				() -> p.setCurrentTaskLog(""),
 				() -> assertEquals(ALL_TASKS, p.getCurrentLog().getName())
+
 				
 				);
 		
@@ -291,6 +372,53 @@ class ProjectTest {
 				
 				);
 		
+		
+
+		Exception f = assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS));
+		assertEquals("Invalid name.", f.getMessage());
+		
+		Exception k = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("Aloha"));
+		assertEquals("The All Tasks log may not be edited.", k.getMessage());
+		
+		
+		// testing the throws for when current log is all tasks.  - I personally believe it is this version ****** but I might be wrong!
+		// TODO NOT SURE IF THE CANNOT EDIT ALL TASKS SHOULD SUPERSEDE THE INVALID NAME.
+		// the version below has the Cannnot edit all tasks rule supersede the checks on whether name param is valid or not. 
+		p.setCurrentTaskLog(ALL_TASKS);
+		Exception g = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(ALL_TASKS));
+		assertEquals("The All Tasks log may not be edited.", g.getMessage());
+		
+		Exception h = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(null));
+		assertEquals("The All Tasks log may not be edited.", h.getMessage());
+		
+		Exception i = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(""));
+		assertEquals("The All Tasks log may not be edited.", i.getMessage());
+		
+		Exception j = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("        "));
+		assertEquals("The All Tasks log may not be edited.", j.getMessage());
+		
+		Exception l = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("Alakazam"));
+		assertEquals("The All Tasks log may not be edited.", l.getMessage());
+		
+		
+		// TODO NOT SURE IF THE CANNOT EDIT ALL TASKS SHOULD SUPERSEDE THE INVALID NAME.
+		// the version below has whether name param is valid or not rule supersede All Tasks log as current log.
+//		p.setCurrentTaskLog(ALL_TASKS);
+//		Exception g = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(ALL_TASKS));
+//		assertEquals("Invalid name.", g.getMessage());
+//		
+//		Exception h = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(null));
+//		assertEquals("Invalid name.", h.getMessage());
+//		
+//		Exception i = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(""));
+//		assertEquals("Invalid name.", i.getMessage());
+//		
+//		Exception j = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("        "));
+//		assertEquals("Invalid name. ", j.getMessage());
+//		
+//		Exception l = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("Alakazam"));
+//		assertEquals("Invalid name.", l.getMessage());
+
 	}
 
 	/**
@@ -298,7 +426,63 @@ class ProjectTest {
 	 */
 	@Test
 	void testRemoveCategoryLog() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		// removing cat3
+		p.removeCategoryLog();
+		assertEquals(ALL_TASKS, p.getCurrentLog().getName());
+		String[] expected1 = {
+							 ALL_TASKS,
+							 "Design",
+							 "Documentation"
+			 				};
+		String[] actual1 = p.getCategoryNames();
+		assertAll(
+				() -> assertEquals(expected1.length, actual1.length),
+				() -> assertEquals(expected1[0], actual1[0]),
+				() -> assertEquals(expected1[1], actual1[1]),
+				() -> assertEquals(expected1[2], actual1[2])
+				);
+		
+		Exception e = assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
+		assertEquals("The All Tasks log may not be deleted.", e.getMessage());
+		
+		// removing cat1
+		p.setCurrentTaskLog(cat1Name);
+		String[] expected2 = {
+				 ALL_TASKS,
+				 "Documentation"
+				};
+		String[] actual2 = p.getCategoryNames();
+		assertAll(
+			() -> assertEquals(expected2.length, actual2.length),
+			() -> assertEquals(expected2[0], actual2[0]),
+			() -> assertEquals(expected2[1], actual2[1])
+			);
+		assertEquals(ALL_TASKS, p.getCurrentLog().getName());
+		Exception f = assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
+		assertEquals("The All Tasks log may not be deleted.", f.getMessage());
+		
+		// removing the to empty, cat2:
+		p.setCurrentTaskLog(cat1Name);
+		String[] expected3 = {
+				 ALL_TASKS
+				};
+		String[] actual3 = p.getCategoryNames();
+		assertAll(
+			() -> assertEquals(expected3.length, actual3.length),
+			() -> assertEquals(expected3[0], actual3[0])
+			);
+		assertEquals(ALL_TASKS, p.getCurrentLog().getName());
+		Exception g = assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
+		assertEquals("The All Tasks log may not be deleted.", g.getMessage());
+		
+
+		
+		
 	}
 
 	/**
@@ -306,7 +490,79 @@ class ProjectTest {
 	 */
 	@Test
 	void testAddTask() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		// adding all tasks to just 1 category first to make comparison with All Tasks easier:
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t1);
+		p.addTask(t2);
+		p.addTask(t3);
+		
+		// comparing all of AllTasks to all of cat3
+		AbstractTaskLog cat3Log = p.getCurrentLog();
+		p.setCurrentTaskLog(ALL_TASKS);
+		AbstractTaskLog allTasks = p.getCurrentLog();
+		assertAll(
+				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
+				() -> assertEquals(cat3Log.getTask(1), allTasks.getTask(1)),
+				() -> assertEquals(cat3Log.getTask(2), allTasks.getTask(2))
+				);
+		
+		// testing that nothing happens when adding to the AllTasks category:
+		p.addTask(t4);
+		p.addTask(t5);
+
+		AbstractTaskLog allTasks2 = p.getCurrentLog();
+		p.setCurrentTaskLog(cat3Name);
+		AbstractTaskLog cat3Log2 = p.getCurrentLog();
+		assertAll(
+				() -> assertEquals(cat3Log2.getTask(0), allTasks2.getTask(0)),
+				() -> assertEquals(cat3Log2.getTask(1), allTasks2.getTask(1)),
+				() -> assertEquals(cat3Log2.getTask(2), allTasks2.getTask(2)),
+				() -> assertEquals(3, cat3Log2.getTaskCount()),
+				() -> assertEquals(3, allTasks2.getTaskCount())
+				);
+		
+		// testing that the two tasks were not modified:
+		assertEquals("", t4.getCategoryName());
+		assertEquals("", t5.getCategoryName());
+		
+		// now adding t4 and t5 to cat2 and cat1 respectively:
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4);
+		p.setCurrentTaskLog(cat1Name);
+		p.addTask(t5);
+		// testing they were set correctly:
+		AbstractTaskLog cat1Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat2Name);
+		AbstractTaskLog cat2Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat3Name);
+		AbstractTaskLog cat3Log3 = p.getCurrentLog();
+		p.setCurrentTaskLog(ALL_TASKS);
+		AbstractTaskLog allTasks3 = p.getCurrentLog();
+
+		assertAll(
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(1, cat1Log.getTaskCount()),
+				() -> assertEquals(5, allTasks3.getTaskCount()),
+				() -> assertEquals(cat3Log3.getTask(0), allTasks3.getTask(0)),
+				() -> assertEquals(cat3Log3.getTask(1), allTasks3.getTask(1)),
+				() -> assertEquals(cat3Log3.getTask(2), allTasks3.getTask(2)),
+				() -> assertEquals(cat2Log.getTask(0), allTasks3.getTask(3)),
+				() -> assertEquals(cat1Log.getTask(0), allTasks3.getTask(4))
+
+				);
+		
+		// testing throws for adding a task thats already in another category:
+		assertDoesNotThrow(() -> p.addTask(t1)); // task log currently on AllTasks so adding shouldn't throw (also shouldn't do anything.)
+		p.setCurrentTaskLog(cat1Name);
+		assertThrows(IllegalArgumentException.class, () -> p.addTask(t1));
+
+		
+		
 	}
 
 	/**
@@ -314,7 +570,91 @@ class ProjectTest {
 	 */
 	@Test
 	void testEditTask() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		// adding 
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t1);
+		p.addTask(t2);
+		p.addTask(t3);	
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4);
+		p.setCurrentTaskLog(cat1Name);
+		p.addTask(t5);
+		
+		// editing a task:
+		// error throws first:
+		assertAll(
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.editTask(-1, "edited", 20, "task is edited")),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.editTask(1, "edited", 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "", 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, null, 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 0, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", -1, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, "")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, null)),
+				() -> p.editTask(0, "editedT5", 20, "task is edited"),
+				() -> assertEquals("editedT5", p.getCurrentLog().getTask(0).getTaskTitle()),
+				() -> assertEquals("task5 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
+				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(0).getCategoryName()),
+				// checking that the task was also changed in all tasks:
+				() -> p.setCurrentTaskLog(ALL_TASKS),
+				() -> assertEquals("editedT5", p.getCurrentLog().getTask(4).getTaskTitle()),
+				() -> assertEquals("task5 is edited", p.getCurrentLog().getTask(4).getTaskDetails()),
+				() -> assertEquals(20, p.getCurrentLog().getTask(4).getTaskDuration()),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(4).getCategoryName())
+				);
+		
+		// now editing a task in AllTasks and checking if the corresponding task was affected: 
+		assertAll(
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.editTask(-1, "edited", 20, "task is edited")),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.editTask(5, "edited", 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "", 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, null, 20, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 0, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", -1, "task is edited")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, "")),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, null)),
+				() -> p.editTask(0, "editedT1", 20, "task is edited"),
+				() -> assertEquals("editedT1", p.getCurrentLog().getTask(0).getTaskTitle()),
+				() -> assertEquals("task1 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
+				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(0).getCategoryName()),
+				// checking that the task was also changed in cat3Name tasks:
+				() -> p.setCurrentTaskLog(cat3Name),
+				() -> assertEquals("editedT1", p.getCurrentLog().getTask(0).getTaskTitle()),
+				() -> assertEquals("task1 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
+				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(0).getCategoryName())
+				);
+		
+		
+		// doing a final overall check on the tasks to ensure the reference semantics are working as expected:
+		p.setCurrentTaskLog(cat1Name);
+		AbstractTaskLog cat1Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat2Name);
+		AbstractTaskLog cat2Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat3Name);
+		AbstractTaskLog cat3Log = p.getCurrentLog();
+		p.setCurrentTaskLog(ALL_TASKS);
+		AbstractTaskLog allTasks = p.getCurrentLog();
+
+		assertAll(
+				() -> assertEquals(3, cat3Log.getTaskCount()),
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(1, cat1Log.getTaskCount()),
+				() -> assertEquals(5, allTasks.getTaskCount()),
+				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
+				() -> assertEquals(cat3Log.getTask(1), allTasks.getTask(1)),
+				() -> assertEquals(cat3Log.getTask(2), allTasks.getTask(2)),
+				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(3)),
+				() -> assertEquals(cat1Log.getTask(0), allTasks.getTask(4))
+
+				);
 	}
 
 	/**
@@ -349,13 +689,7 @@ class ProjectTest {
 		fail("Not yet implemented");
 	}
 
-	/**
-	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#getProjectName()}.
-	 */
-	@Test
-	void testGetProjectName() {
-		fail("Not yet implemented");
-	}
+
 
 
 }
