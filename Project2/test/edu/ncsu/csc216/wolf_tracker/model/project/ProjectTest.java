@@ -365,7 +365,13 @@ class ProjectTest {
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("   ")),
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
-				() -> assertDoesNotThrow(() -> p.editCategoryLogName("Alakazam"), "Should only throw IAE if the param is the same as a category other than currentCat"),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("  Alakazam  ")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("Alakazam  ")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("  Alakazam")),
+				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("aLAKAZAM")),
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("  kadabra  ")),
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName())
@@ -662,7 +668,110 @@ class ProjectTest {
 	 */
 	@Test
 	void testRemoveTask() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		// adding 
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t1);
+		p.addTask(t2);
+		p.addTask(t3);	
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4);
+		p.setCurrentTaskLog(cat1Name);
+		p.addTask(t5);
+		
+		p.setCurrentTaskLog(ALL_TASKS);
+		// testing that removing from All Tasks removes from the category. 
+		p.setCurrentTaskLog(cat1Name);
+		AbstractTaskLog cat1Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat2Name);
+		AbstractTaskLog cat2Log = p.getCurrentLog();
+		p.setCurrentTaskLog(cat3Name);
+		AbstractTaskLog cat3Log = p.getCurrentLog();
+		p.setCurrentTaskLog(ALL_TASKS);
+		AbstractTaskLog allTasks = p.getCurrentLog();
+		p.removeTask(0);
+
+		assertAll(
+				() -> assertEquals(2, cat3Log.getTaskCount()),
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(1, cat1Log.getTaskCount()),
+				() -> assertEquals(4, allTasks.getTaskCount()),
+				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
+				() -> assertEquals(cat3Log.getTask(1), allTasks.getTask(1)),
+				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(2)),
+				() -> assertEquals(cat1Log.getTask(0), allTasks.getTask(3))
+
+				);
+		
+		
+		// remove from end
+		p.removeTask(3);
+
+		assertAll(
+				() -> assertEquals(2, cat3Log.getTaskCount()),
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(0, cat1Log.getTaskCount()),
+				() -> assertEquals(3, allTasks.getTaskCount()),
+				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
+				() -> assertEquals(cat3Log.getTask(1), allTasks.getTask(1)),
+				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(2))
+
+				);
+		
+		// remove from middle
+		p.removeTask(1);
+
+		assertAll(
+				() -> assertEquals(1, cat3Log.getTaskCount()),
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(0, cat1Log.getTaskCount()),
+				() -> assertEquals(2, allTasks.getTaskCount()),
+				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
+				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.removeTask(-1)),
+				() -> assertThrows(IllegalArgumentException.class, () -> p.removeTask(2))
+				);
+		
+		// removing the rest of the tasks:
+		p.removeTask(0);
+
+		assertAll(
+				() -> assertEquals(0, cat3Log.getTaskCount()),
+				() -> assertEquals(1, cat2Log.getTaskCount()),
+				() -> assertEquals(0, cat1Log.getTaskCount()),
+				() -> assertEquals(1, allTasks.getTaskCount()),
+				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(0))
+				);
+		
+		p.removeTask(0);
+
+		assertAll(
+				() -> assertEquals(0, cat3Log.getTaskCount()),
+				() -> assertEquals(0, cat2Log.getTaskCount()),
+				() -> assertEquals(0, cat1Log.getTaskCount()),
+				() -> assertEquals(0, allTasks.getTaskCount())
+				);
+		
+		// re-populating the tasks
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t1Dupe);
+		p.addTask(t2Dupe);
+		p.addTask(t3Dupe);
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4Dupe);
+		p.setCurrentTaskLog(cat1Name);
+		p.addTask(t5Dupe);
+		// TODO add the tests for removing from category removes from all. 
+		
+		
+		
+		
+		
+		
 	}
 
 	/**
