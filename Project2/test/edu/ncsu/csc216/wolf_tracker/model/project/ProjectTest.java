@@ -779,7 +779,101 @@ class ProjectTest {
 	 */
 	@Test
 	void testGetMostRecentTasks() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		// adding 
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t1);
+//		p.addTask(t2);
+//		p.addTask(t3);	
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4);
+		p.setCurrentTaskLog(cat1Name);
+//		p.addTask(t5);
+		
+		
+		// getting the most recent tasks for each:
+		String[][] expected1 = { {"None", "", cat1Name},
+								{"Task4", "20", cat2Name},
+								{"Task1", "5", cat3Name} };
+		
+		String[][] actual1 = p.getMostRecentTasks();
+		assertAll(
+				// cat1 - currently empty
+				() -> assertEquals(expected1[0][0], actual1[0][0]),
+				() -> assertEquals(expected1[0][1], actual1[0][1]),
+				() -> assertEquals(expected1[0][2], actual1[0][2]),
+				// cat2 - one task
+				() -> assertEquals(expected1[1][0], actual1[1][0]),
+				() -> assertEquals(expected1[1][1], actual1[1][1]),
+				() -> assertEquals(expected1[1][2], actual1[1][2]),
+				// cat3 - one task
+				() -> assertEquals(expected1[2][0], actual1[2][0]),
+				() -> assertEquals(expected1[2][1], actual1[2][1]),
+				() -> assertEquals(expected1[2][2], actual1[2][2])
+
+				);
+		
+		p.addTask(t5); // adding task5 to cat1
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t2);
+		p.addTask(t3);
+		
+		String[][] expected2 = { {"Task5", "25", cat1Name},
+								 {"Task4", "20", cat2Name},
+								 {"Task3", "15", cat3Name} };
+
+		String[][] actual2 = p.getMostRecentTasks();
+		
+		assertAll(
+				// cat1 - currently empty
+				() -> assertEquals(expected2[0][0], actual2[0][0]),
+				() -> assertEquals(expected2[0][1], actual2[0][1]),
+				() -> assertEquals(expected2[0][2], actual2[0][2]),
+				// cat2 - one task
+				() -> assertEquals(expected2[1][0], actual2[1][0]),
+				() -> assertEquals(expected2[1][1], actual2[1][1]),
+				() -> assertEquals(expected2[1][2], actual2[1][2]),
+				// cat3 - one task
+				() -> assertEquals(expected2[2][0], actual2[2][0]),
+				() -> assertEquals(expected2[2][1], actual2[2][1]),
+				() -> assertEquals(expected2[2][2], actual2[2][2])
+
+				);
+		
+		p.setCurrentTaskLog(cat2Name);
+		// removing some tasks and rechecking
+		p.removeTask(0); // removing task 4
+		
+		p.setCurrentTaskLog(cat3Name);
+		p.removeTask(1); // removing task 2 // cat3 most recent should be unchanged. 
+		
+		String[][] expected3 = { {"Task5", "25", cat1Name},
+								 {"None", "", cat2Name},
+								 {"Task3", "15", cat3Name} };
+		
+		String[][] actual3 = p.getMostRecentTasks();
+		
+		assertAll(
+				// cat1 - currently empty
+				() -> assertEquals(expected3[0][0], actual3[0][0]),
+				() -> assertEquals(expected3[0][1], actual3[0][1]),
+				() -> assertEquals(expected3[0][2], actual3[0][2]),
+				// cat2 - one task
+				() -> assertEquals(expected3[1][0], actual3[1][0]),
+				() -> assertEquals(expected3[1][1], actual3[1][1]),
+				() -> assertEquals(expected3[1][2], actual3[1][2]),
+				// cat3 - one task
+				() -> assertEquals(expected3[2][0], actual3[2][0]),
+				() -> assertEquals(expected3[2][1], actual3[2][1]),
+				() -> assertEquals(expected3[2][2], actual3[2][2])
+		
+				);
+		
+	
 	}
 
 	/**
