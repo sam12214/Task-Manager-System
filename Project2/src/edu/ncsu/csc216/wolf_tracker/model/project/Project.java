@@ -109,7 +109,7 @@ public class Project {
 	 */
 	public void saveStats(File statsFile) {
 		ProjectWriter.writeStatsFile(statsFile, this);
-		
+
 	}
 
 	/////////////////////////////
@@ -121,8 +121,7 @@ public class Project {
 	//////////////////////
 
 	/**
-	 * TODO
-	 * Creates a CategoryLog with a specified name using the CategoryLog
+	 * TODO Creates a CategoryLog with a specified name using the CategoryLog
 	 * constructor. Adds the constructed CategoryLog to categories in sorted order.
 	 * The currentLog is updated to the new CategoryLog and the Project is marked as
 	 * changed. If the specified category name is null, empty, or "All Tasks" an
@@ -141,10 +140,10 @@ public class Project {
 	 */
 	public void addCategoryLog(String categoryName) {
 		try {
-			if(categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+			if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
 				throw new IllegalArgumentException();
 			}
-			
+
 			CategoryLog newCategoryLog = new CategoryLog(categoryName);
 			categories.add(newCategoryLog);
 			setCurrentTaskLog(newCategoryLog.getName());
@@ -152,7 +151,7 @@ public class Project {
 		} catch (Exception e) {
 			throw new IllegalArgumentException("Invalid name.");
 		}
-		
+
 	}
 
 	/**
@@ -164,16 +163,15 @@ public class Project {
 	 */
 	public String[] getCategoryNames() {
 		String[] names = new String[categories.size() + 1];
-				
-		
+
 		names[0] = allTasksLog.getName();
-		
-		for(int i = 0; i < categories.size(); i++) {
+
+		for (int i = 0; i < categories.size(); i++) {
 			CategoryLog l = categories.get(i);
-			
+
 			names[i + 1] = l.getName();
 		}
-		
+
 		return names;
 	}
 
@@ -185,20 +183,20 @@ public class Project {
 	 * @param logName (String) the name of the AbstractTaskLog to set to currentLog
 	 */
 	public void setCurrentTaskLog(String logName) {
-		
-		if(logName.equals(AllTasksLog.ALL_TASKS_NAME)) {
+
+		if (logName.equals(AllTasksLog.ALL_TASKS_NAME)) {
 			currentLog = allTasksLog;
 		} else {
 			boolean nameFound = false;
-			for(int i = 0; i < categories.size(); i++) {
+			for (int i = 0; i < categories.size(); i++) {
 				CategoryLog l = categories.get(i);
-				
-				if(logName.equals(l.getName())) {
+
+				if (logName.equals(l.getName())) {
 					currentLog = l;
 					nameFound = true;
 				}
 			}
-			if(!nameFound) {
+			if (!nameFound) {
 				currentLog = allTasksLog;
 			}
 		}
@@ -237,31 +235,31 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
-		if(currentLog instanceof AllTasksLog) {
+		if (currentLog instanceof AllTasksLog) {
 			throw new IllegalArgumentException("The All Tasks log may not be edited.");
 		}
 		try {
-			if(categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+			if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
 				throw new IllegalArgumentException();
 			}
-			
-			for(int i = 0; i < categories.size(); i++) {
+
+			for (int i = 0; i < categories.size(); i++) {
 				CategoryLog l = categories.get(i);
-				
-				if(l.getName().equalsIgnoreCase(currentLog.getName())) {
+
+				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
 					CategoryLog editedCategory = categories.remove(i);
 					editedCategory.setTaskLogName(categoryName);
 					categories.add(editedCategory);
-					
+
 					break;
 				}
 			}
-			
+
 			setChanged(true);
 		} catch (Exception e) {
 			throw new IllegalArgumentException("Invalid name.");
 		}
-		
+
 	}
 
 	/**
@@ -275,12 +273,23 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void removeCategoryLog() {
-		if(currentLog instanceof AllTasksLog) {
+		if (currentLog instanceof AllTasksLog) {
 			throw new IllegalArgumentException("The All Tasks log may not be deleted.");
 		}
-		
-		
-		
+
+		// TODO remove from alltaskslog
+
+		for (int i = 0; i < categories.size(); i++) {
+			CategoryLog l = categories.get(i);
+
+			if (l.getName().equalsIgnoreCase(currentLog.getName())) {
+				categories.remove(i);
+				setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+				break;
+			}
+		}
+
+		setChanged(true);
 	}
 
 	////////////////////
@@ -299,7 +308,7 @@ public class Project {
 	 *                              ILogList]
 	 */
 	public void addTask(Task t) {
-		if(currentLog instanceof CategoryLog) {
+		if (currentLog instanceof CategoryLog) {
 			currentLog.addTask(t);
 			allTasksLog.addTask(t);
 			setChanged(true);
@@ -339,9 +348,9 @@ public class Project {
 	 * 
 	 */
 	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
-		// Task newTask = new Task(taskName, taskDuration, taskDetails);
+		new Task(taskName, taskDuration, taskDetails);
 		// allTasksLog.setTask(index, newTask);
-		// TODO add check for if the parameters are valid. 
+		// TODO add check for if the parameters are valid.
 		currentLog.getTask(index).setTaskTitle(taskName);
 		currentLog.getTask(index).setTaskDuration(taskDuration);
 		currentLog.getTask(index).setTaskDetails(taskDetails);
@@ -360,7 +369,34 @@ public class Project {
 	 *                                   from ISortedList]
 	 */
 	public void removeTask(int index) {
-		
+		Task taskToBeRemoved = currentLog.removeTask(index);
+
+		if (currentLog instanceof AllTasksLog) {
+			String catLog = taskToBeRemoved.getCategoryName();
+			setCurrentTaskLog(catLog);
+			
+			for(int i = 0; i < currentLog.getTaskCount(); i++) {
+				Task t = currentLog.getTask(i);
+				if(t == taskToBeRemoved) {
+					currentLog.removeTask(i);
+				}
+			}
+			
+			setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+		} else {
+			String catLog = taskToBeRemoved.getCategoryName();
+			setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+			
+			for(int i = 0; i < currentLog.getTaskCount(); i++) {
+				Task t = currentLog.getTask(i);
+				if(t == taskToBeRemoved) {
+					currentLog.removeTask(i);
+				}
+			}
+	
+			setCurrentTaskLog(catLog);
+		}
+		setChanged(true);		
 	}
 
 	/**
