@@ -238,8 +238,13 @@ public class Project {
 		if (currentLog instanceof AllTasksLog) {
 			throw new IllegalArgumentException("The All Tasks log may not be edited.");
 		}
+		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
 		try {
 			if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+				throw new IllegalArgumentException();
+			}
+			
+			if (currentLog.getName().equalsIgnoreCase(categoryNameTrimmed)) {
 				throw new IllegalArgumentException();
 			}
 
@@ -248,10 +253,9 @@ public class Project {
 
 				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
 					CategoryLog editedCategory = categories.remove(i);
-					editedCategory.setTaskLogName(categoryName);
+					editedCategory.setTaskLogName(categoryNameTrimmed);
 					categories.add(editedCategory);
-					// adding a set current log to the newly added log:
-					// setCurrentTaskLog(categoryName);
+					// would this lead to the loss of the category if the name is a duplicate? TODO
 					break;
 				}
 			}
@@ -472,6 +476,24 @@ public class Project {
 	 */
 	public AbstractTaskLog getCurrentLog() {
 		return currentLog;
+	}
+	
+	
+	/**
+	 * Trimmer function for removing whitespace before and after a string. 
+	 * @param toBeTrimmed (String) the string to have its leading and trailing whitespace removed.
+	 * @return (String) a copy of the string with its leading and trailing whitespace removed. 
+	 */
+	private String trimmer(String toBeTrimmed) {
+		// trim from front
+		while(toBeTrimmed.length() > 0 && toBeTrimmed.charAt(0) == ' ' ) {
+			toBeTrimmed = toBeTrimmed.substring(1, toBeTrimmed.length());
+		}
+		// trim from back
+		while(toBeTrimmed.length() > 0 && toBeTrimmed.charAt(toBeTrimmed.length() - 1) == ' ') {
+			toBeTrimmed = toBeTrimmed.substring(0, toBeTrimmed.length() - 1);
+		}
+		return toBeTrimmed;
 	}
 
 }

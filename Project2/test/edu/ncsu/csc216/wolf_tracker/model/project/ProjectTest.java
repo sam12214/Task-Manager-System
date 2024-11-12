@@ -325,7 +325,7 @@ class ProjectTest {
 		// setting another: 
 		assertAll(
 				() -> p.setCurrentTaskLog(cat1Name),
-				() -> assertEquals("cat1Name", p.getCurrentLog().getName()),
+				() -> assertEquals(cat1Name, p.getCurrentLog().getName()),
 				() -> p.editCategoryLogName(" Kadabra"),
 				() -> assertEquals("Need to trim leading and trailing whitespace", "Kadabra", p.getCurrentLog().getName())
 				);
@@ -342,7 +342,7 @@ class ProjectTest {
 		// setting the last:
 		assertAll(
 				() -> p.setCurrentTaskLog(cat2Name),
-				() -> assertEquals("cat2Name", p.getCurrentLog().getName()),
+				() -> assertEquals(cat2Name, p.getCurrentLog().getName()),
 				() -> p.editCategoryLogName("Alakazam "),
 				() -> assertEquals("Need to trim leading and trailing whitespace", "Alakazam", p.getCurrentLog().getName())
 				);
@@ -358,6 +358,10 @@ class ProjectTest {
 				);
 		
 		// testing the throws: 
+		// editCategoryLogName(String categoryName). An IAE is thrown if the categoryName is null, 
+		// an empty string, matches ALL_TASKS_NAME, or is a duplicate of the name of another CategoryLog 
+		// (case insensitive and including if the name is the same as the list that will be renamed) 
+		// with a message of “Invalid name.”.
 		assertAll(
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("")),
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
@@ -375,7 +379,7 @@ class ProjectTest {
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName()),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("  kadabra  ")),
 				() -> assertEquals("Alakazam", p.getCurrentLog().getName())
-				
+				//  (case insensitive and including if the name is the same as the list that will be renamed)
 				);
 		
 		
