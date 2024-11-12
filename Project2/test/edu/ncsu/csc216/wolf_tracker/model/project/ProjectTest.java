@@ -602,7 +602,8 @@ class ProjectTest {
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", -1, "task is edited")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, "")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, null)),
-				() -> p.editTask(0, "editedT5", 20, "task is edited"),
+				// the above will cause changes to the task for fields that do not throw ()
+				() -> p.editTask(0, "editedT5", 20, "task5 is edited"),
 				() -> assertEquals("editedT5", p.getCurrentLog().getTask(0).getTaskTitle()),
 				() -> assertEquals("task5 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
 				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
@@ -625,16 +626,18 @@ class ProjectTest {
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", -1, "task is edited")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, "")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.editTask(0, "edited", 20, null)),
-				() -> p.editTask(0, "editedT1", 20, "task is edited"),
-				() -> assertEquals("editedT1", p.getCurrentLog().getTask(0).getTaskTitle()),
-				() -> assertEquals("task1 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
-				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
-				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(0).getCategoryName()),
-				// checking that the task was also changed in cat3Name tasks:
+				() -> p.editTask(0, "editedT1 again", 25, "task1 is edited again"),
+				() -> p.editTask(4, "editedT5 again", 30, "task5 is edited again"),
 				() -> p.setCurrentTaskLog(cat3Name),
-				() -> assertEquals("editedT1", p.getCurrentLog().getTask(0).getTaskTitle()),
-				() -> assertEquals("task1 is edited", p.getCurrentLog().getTask(0).getTaskDetails()),
-				() -> assertEquals(20, p.getCurrentLog().getTask(0).getTaskDuration()),
+				() -> assertEquals("editedT1 again", p.getCurrentLog().getTask(0).getTaskTitle()),
+				() -> assertEquals("task1 is edited again", p.getCurrentLog().getTask(0).getTaskDetails()),
+				() -> assertEquals(25, p.getCurrentLog().getTask(0).getTaskDuration()),
+				() -> assertEquals(cat3Name, p.getCurrentLog().getTask(0).getCategoryName()),
+				// checking that the task was also changed in cat3Name tasks:
+				() -> p.setCurrentTaskLog(cat1Name),
+				() -> assertEquals("editedT5 again", p.getCurrentLog().getTask(0).getTaskTitle()),
+				() -> assertEquals("task5 is edited again", p.getCurrentLog().getTask(0).getTaskDetails()),
+				() -> assertEquals(30, p.getCurrentLog().getTask(0).getTaskDuration()),
 				() -> assertEquals(cat1Name, p.getCurrentLog().getTask(0).getCategoryName())
 				);
 		

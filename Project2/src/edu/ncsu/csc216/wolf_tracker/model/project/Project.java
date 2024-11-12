@@ -306,8 +306,12 @@ public class Project {
 	 * 
 	 */
 	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
-		Task newTask = new Task(taskName, taskDuration, taskDetails);
-		allTasksLog.setTask(index, newTask);
+		// Task newTask = new Task(taskName, taskDuration, taskDetails);
+		// allTasksLog.setTask(index, newTask);
+		// TODO add check for if the parameters are valid. 
+		currentLog.getTask(index).setTaskTitle(taskName);
+		currentLog.getTask(index).setTaskDuration(taskDuration);
+		currentLog.getTask(index).setTaskDetails(taskDetails);
 		setChanged(true);
 	}
 
