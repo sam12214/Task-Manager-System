@@ -309,7 +309,7 @@ class ProjectTest {
 		assertAll(
 				() -> assertEquals(cat3Name, p.getCurrentLog().getName()),
 				() -> p.editCategoryLogName("  Abra    "),
-				() -> assertEquals("Abra", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				() -> assertEquals("Need to trim leading and trailing whitespace", "Abra", p.getCurrentLog().getName())
 				);
 		String[] expected1 = {"All Tasks", "Abra", cat1Name, cat2Name};
 		String[] actual1 = p.getCategoryNames();
@@ -327,7 +327,7 @@ class ProjectTest {
 				() -> p.setCurrentTaskLog(cat1Name),
 				() -> assertEquals("cat1Name", p.getCurrentLog().getName()),
 				() -> p.editCategoryLogName(" Kadabra"),
-				() -> assertEquals("Kadabra", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				() -> assertEquals("Need to trim leading and trailing whitespace", "Kadabra", p.getCurrentLog().getName())
 				);
 		String[] expected2 = {"All Tasks", "Abra", cat2Name, "Kadabra"};
 		String[] actual2 = p.getCategoryNames();
@@ -344,7 +344,7 @@ class ProjectTest {
 				() -> p.setCurrentTaskLog(cat2Name),
 				() -> assertEquals("cat2Name", p.getCurrentLog().getName()),
 				() -> p.editCategoryLogName("Alakazam "),
-				() -> assertEquals("Alakazam", p.getCurrentLog().getName(), "Need to trim leading and trailing whitespace")
+				() -> assertEquals("Need to trim leading and trailing whitespace", "Alakazam", p.getCurrentLog().getName())
 				);
 		
 		String[] expected3 = {"All Tasks", "Abra", "Alakazam", "Kadabra"};
@@ -735,8 +735,8 @@ class ProjectTest {
 				() -> assertEquals(2, allTasks.getTaskCount()),
 				() -> assertEquals(cat3Log.getTask(0), allTasks.getTask(0)),
 				() -> assertEquals(cat2Log.getTask(0), allTasks.getTask(1)),
-				() -> assertThrows(IllegalArgumentException.class, () -> p.removeTask(-1)),
-				() -> assertThrows(IllegalArgumentException.class, () -> p.removeTask(2))
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.removeTask(-1)),
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> p.removeTask(2))
 				);
 		
 		// removing the rest of the tasks:
@@ -878,22 +878,162 @@ class ProjectTest {
 		
 	
 	}
-
-	/**
-	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#isChanged()}.
-	 */
-	@Test
-	void testIsChanged() {
-		fail("Not yet implemented");
-	}
-
+	
+	
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#setChanged(boolean)}.
 	 */
 	@Test
 	void testSetChanged() {
-		fail("Not yet implemented");
+		Project p = new Project(VALID_NAME);
+		assertTrue(p.isChanged());
+		p.setChanged(false);
+		assertFalse(p.isChanged());
+		p.setChanged(true);
+		assertTrue(p.isChanged());
+		
+		// testing 
+		File projectFile = new File(fileName);
+		p.saveProject(projectFile);
+		assertFalse(p.isChanged());
+		
+		// now testing that saving the stats does not set is changed to false:
+		p.setChanged(true);
+		File statsFile = new File(fileNameStats);
+		p.saveStats(statsFile);
+		assertTrue(p.isChanged());
 	}
+
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#isChanged()}.
+	 */
+	@Test
+	void testIsChanged() {
+		// Save between changes: 
+		// list of things that modify isChanged:
+		// adding a categoryLog = true addCategoryLog()
+		// -- invalid cat log should not change to true
+		// editing categoryLog = true editCategoryLogName()
+		// -- invalid logname should not change to true
+		// removing category log = true removeCategoryLogName()
+		// -- calling on AllTasks should not change to true
+		// removing task = true 
+		// -- removing a task that doesnt exist should not change to true?
+		// modifying task = true
+		// -- modifying a task improperly should not change to true
+		// adding task = true
+		// -- adding a task improperly should not set to true
+		//\\//\\
+		// things that shouldn't modify is changed:
+		// getCategoryNames()
+		// setCurrentTaskLog()
+		// saveStats()
+		// getMostRecentTasks()
+		Project p = new Project(VALID_NAME);
+		assertTrue(p.isChanged());
+		
+		// testing adding and setting 
+		p.setChanged(false);
+		p.addCategoryLog(cat1Name);
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		p.addCategoryLog(cat2Name);
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		p.addCategoryLog(cat3Name);
+		assertTrue(p.isChanged());
+		
+		// adding 
+		p.setChanged(false);
+		p.setCurrentTaskLog(cat3Name);
+		assertFalse(p.isChanged());
+		
+		p.addTask(t1);
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		p.addTask(t2);
+		assertTrue(p.isChanged());
+		
+		
+		p.setChanged(false);
+		p.addTask(t3);
+		assertTrue(p.isChanged());
+		
+		
+		p.setChanged(false);
+		p.setCurrentTaskLog(cat2Name);
+		assertFalse(p.isChanged());
+		
+		p.addTask(t4);
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		p.setCurrentTaskLog(cat1Name);
+		assertFalse(p.isChanged());
+		
+		p.addTask(t5);
+		assertTrue(p.isChanged());
+		
+		
+		// testing editing
+		p.setChanged(false);
+		p.editCategoryLogName("new design");
+		assertTrue(p.isChanged());
+		p.editCategoryLogName(cat1Name);
+		
+		p.setChanged(false);
+		p.setCurrentTaskLog(ALL_TASKS);
+		assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(ALL_TASKS));
+		assertFalse(p.isChanged());
+		
+		p.setCurrentTaskLog(cat1Name);
+		assertEquals(cat1Name, p.getCurrentLog().getName());
+		assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName(ALL_TASKS));
+		assertEquals(cat1Name, p.getCurrentLog().getName());
+		assertFalse(p.isChanged());
+		
+		p.editTask(0, "Task5 edit", 30, "Task5 edited description");
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		assertThrows(IllegalArgumentException.class, () -> p.editTask(0, null, 0, ""));
+		assertFalse(p.isChanged());
+		
+		
+		// testing removing
+		p.removeTask(0);
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		assertEquals(cat1Name, p.getCurrentLog().getName());
+		assertThrows(IndexOutOfBoundsException.class, () -> p.removeTask(0));
+//		p.removeTask(0);
+		assertFalse(p.isChanged());
+		
+		p.removeCategoryLog();
+		assertTrue(p.isChanged());
+		
+		p.setChanged(false);
+		assertEquals(ALL_TASKS, p.getCurrentLog().getName());
+		assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
+		assertFalse(p.isChanged());
+		
+		// testing that the methods that should not modify do not modify. 
+		assertAll(
+				() -> p.getCategoryNames(),
+				() -> assertFalse(p.isChanged()),
+				() -> p.getCurrentLog(),
+				() -> assertFalse(p.isChanged()),
+				() -> p.getMostRecentTasks(),
+				() -> assertFalse(p.isChanged())
+				);
+	}
+
+
 
 
 

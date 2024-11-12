@@ -250,7 +250,8 @@ public class Project {
 					CategoryLog editedCategory = categories.remove(i);
 					editedCategory.setTaskLogName(categoryName);
 					categories.add(editedCategory);
-
+					// adding a set current log to the newly added log:
+					// setCurrentTaskLog(categoryName);
 					break;
 				}
 			}
@@ -379,6 +380,7 @@ public class Project {
 				Task t = currentLog.getTask(i);
 				if(t == taskToBeRemoved) {
 					currentLog.removeTask(i);
+					setChanged(true); // only setting true if something was removed
 				}
 			}
 			
@@ -391,12 +393,13 @@ public class Project {
 				Task t = currentLog.getTask(i);
 				if(t == taskToBeRemoved) {
 					currentLog.removeTask(i);
+					setChanged(true); // only setting true is something was removed
 				}
 			}
 	
 			setCurrentTaskLog(catLog);
 		}
-		setChanged(true);		
+		// setChanged(true);		
 	}
 
 	/**
