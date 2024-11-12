@@ -70,7 +70,7 @@ public class Project {
 		categories = new SortedList<CategoryLog>();
 		// when loading in set current log to AllTasksLog
 		setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
-//		currentLog = allTasksLog;
+//		currentLog = allTasksLog; 
 		setChanged(true);
 	}
 
@@ -140,10 +140,19 @@ public class Project {
 	 *                                  field. The comparisons are case insensitive.
 	 */
 	public void addCategoryLog(String categoryName) {
-		CategoryLog newCategoryLog = new CategoryLog(categoryName);
-		categories.add(newCategoryLog);
-		setCurrentTaskLog(newCategoryLog.getName());
-		setChanged(true);
+		try {
+			if(categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+				throw new IllegalArgumentException();
+			}
+			
+			CategoryLog newCategoryLog = new CategoryLog(categoryName);
+			categories.add(newCategoryLog);
+			setCurrentTaskLog(newCategoryLog.getName());
+			setChanged(true);
+		} catch (Exception e) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
+		
 	}
 
 	/**
@@ -160,7 +169,7 @@ public class Project {
 		names[0] = allTasksLog.getName();
 		
 		for(int i = 0; i < categories.size(); i++) {
-			AbstractTaskLog l = categories.get(i);
+			CategoryLog l = categories.get(i);
 			
 			names[i + 1] = l.getName();
 		}
@@ -223,11 +232,35 @@ public class Project {
 	 *                                  categoryName instance field of another
 	 *                                  category in the categories list instance
 	 *                                  field. The comparisons are case insensitive.
-	 * @throws IllegalArgumentException with message ("The All Tasks log my not be
+	 * @throws IllegalArgumentException with message ("The All Tasks log may not be
 	 *                                  edited.") if the currentLog instance field
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
+		if(currentLog instanceof AllTasksLog) {
+			throw new IllegalArgumentException("The All Tasks log may not be edited.");
+		}
+		try {
+			if(categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+				throw new IllegalArgumentException();
+			}
+			
+			for(int i = 0; i < categories.size(); i++) {
+				CategoryLog l = categories.get(i);
+				
+				if(l.getName().equalsIgnoreCase(currentLog.getName())) {
+					CategoryLog editedCategory = categories.remove(i);
+					editedCategory.setTaskLogName(categoryName);
+					categories.add(editedCategory);
+					
+					break;
+				}
+			}
+			
+			setChanged(true);
+		} catch (Exception e) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
 		
 	}
 
@@ -387,8 +420,8 @@ public class Project {
 	 *                                  (currently "All Tasks").
 	 */
 	private void setProjectName(String projectName) {
-		if (projectName == null || "".equals(projectName) || AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(projectName)) {
-			throw new IllegalArgumentException("Invalid project name");
+		if (projectName == null || "".equals(projectName) || projectName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+			throw new IllegalArgumentException();
 		}
 		this.projectName = projectName;
 	}
