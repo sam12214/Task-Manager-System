@@ -2,6 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.project;
 
 import java.io.File;
 
+import edu.ncsu.csc216.wolf_tracker.model.io.ProjectWriter;
 import edu.ncsu.csc216.wolf_tracker.model.log.AbstractTaskLog;
 import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
 import edu.ncsu.csc216.wolf_tracker.model.log.CategoryLog;
@@ -70,7 +71,7 @@ public class Project {
 		// when loading in set current log to AllTasksLog
 		setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
 //		currentLog = allTasksLog;
-		setChanged(false);
+		setChanged(true);
 	}
 
 	///////////////////////////
@@ -90,7 +91,8 @@ public class Project {
 	 *                                  ProjectWriter.writeProjectFile()]
 	 */
 	public void saveProject(File projectFile) {
-		// TODO Implement method
+		ProjectWriter.writeProjectFile(projectFile, this);
+		setChanged(false);
 	}
 
 	/**
@@ -106,7 +108,8 @@ public class Project {
 	 *                                  ProjectWriter.writeStatsFile()]
 	 */
 	public void saveStats(File statsFile) {
-		// TODO Implement method
+		ProjectWriter.writeStatsFile(statsFile, this);
+		
 	}
 
 	/////////////////////////////
@@ -118,6 +121,7 @@ public class Project {
 	//////////////////////
 
 	/**
+	 * TODO
 	 * Creates a CategoryLog with a specified name using the CategoryLog
 	 * constructor. Adds the constructed CategoryLog to categories in sorted order.
 	 * The currentLog is updated to the new CategoryLog and the Project is marked as
@@ -136,7 +140,10 @@ public class Project {
 	 *                                  field. The comparisons are case insensitive.
 	 */
 	public void addCategoryLog(String categoryName) {
-		// TODO Implement method
+		CategoryLog newCategoryLog = new CategoryLog(categoryName);
+		categories.add(newCategoryLog);
+		setCurrentTaskLog(newCategoryLog.getName());
+		setChanged(true);
 	}
 
 	/**
@@ -147,7 +154,18 @@ public class Project {
 	 *         categories in Project
 	 */
 	public String[] getCategoryNames() {
-		return null;
+		String[] names = new String[categories.size() + 1];
+				
+		
+		names[0] = allTasksLog.getName();
+		
+		for(int i = 0; i < categories.size(); i++) {
+			AbstractTaskLog l = categories.get(i);
+			
+			names[i + 1] = l.getName();
+		}
+		
+		return names;
 	}
 
 	/**
@@ -158,18 +176,35 @@ public class Project {
 	 * @param logName (String) the name of the AbstractTaskLog to set to currentLog
 	 */
 	public void setCurrentTaskLog(String logName) {
-		// this is temporary implementation for if logName equals "All Tasks", since it sets to allTasksLog
-		// if the logName is not found in the categories.
-		if (AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(logName)) {
+		
+		if(logName.equals(AllTasksLog.ALL_TASKS_NAME)) {
 			currentLog = allTasksLog;
+		} else {
+			boolean nameFound = false;
+			for(int i = 0; i < categories.size(); i++) {
+				CategoryLog l = categories.get(i);
+				
+				if(logName.equals(l.getName())) {
+					currentLog = l;
+					nameFound = true;
+				}
+			}
+			if(!nameFound) {
+				currentLog = allTasksLog;
+			}
 		}
-		// TODO Implement method TODO do we need throws for empty/null? - doesnt say we do in requirements.
-		if (!categories.contains(new CategoryLog(logName))) {
-			// ?? - I dont like tis version either since it throws IAE if the logName is "All Tasks", null or empty.
-			currentLog = allTasksLog;
-		} // else {
-//			
+//		// this is temporary implementation for if logName equals "All Tasks", since it sets to allTasksLog
+//		// if the logName is not found in the categories.
+//		if (AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(logName)) {
+//			currentLog = allTasksLog;
 //		}
+//		// TODO Implement method TODO do we need throws for empty/null? - doesnt say we do in requirements.
+//		if (!categories.contains(new CategoryLog(logName))) {
+//			// ?? - I dont like tis version either since it throws IAE if the logName is "All Tasks", null or empty.
+//			currentLog = allTasksLog;
+//		} // else {
+////			
+////		}
 	}
 
 	/**
@@ -193,7 +228,7 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
-		// TODO Implement method
+		
 	}
 
 	/**
@@ -207,7 +242,12 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void removeCategoryLog() {
-		// TODO Implement method
+		if(currentLog instanceof AllTasksLog) {
+			throw new IllegalArgumentException("The All Tasks log may not be deleted.");
+		}
+		
+		
+		
 	}
 
 	////////////////////
@@ -226,7 +266,11 @@ public class Project {
 	 *                              ILogList]
 	 */
 	public void addTask(Task t) {
-		// TODO Implement method
+		if(currentLog instanceof CategoryLog) {
+			currentLog.addTask(t);
+			allTasksLog.addTask(t);
+			setChanged(true);
+		}
 	}
 
 	/**
@@ -262,7 +306,9 @@ public class Project {
 	 * 
 	 */
 	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
-		// TODO Implement method
+		Task newTask = new Task(taskName, taskDuration, taskDetails);
+		allTasksLog.setTask(index, newTask);
+		setChanged(true);
 	}
 
 	/**
@@ -277,7 +323,7 @@ public class Project {
 	 *                                   from ISortedList]
 	 */
 	public void removeTask(int index) {
-		// TODO Implement method
+		
 	}
 
 	/**

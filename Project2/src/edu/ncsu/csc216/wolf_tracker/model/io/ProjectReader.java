@@ -1,8 +1,13 @@
 package edu.ncsu.csc216.wolf_tracker.model.io;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
 
+import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
 import edu.ncsu.csc216.wolf_tracker.model.project.Project;
+import edu.ncsu.csc216.wolf_tracker.model.task.Task;
 
 /**
  * Reads a Project from a text file and processes the Project by creating task
@@ -36,10 +41,49 @@ public class ProjectReader {
 	 *                                 line is not '!'.
 	 */
 	public static Project readProjectFile(File projectFile) {
-		// TODO Implement method - this skeleton is here to remove pmd notifications
-		Project returnProject = new Project("FirstStringInFile");
-		processTask(returnProject, "nextStringInFile");
-		return null;
+		try {
+			Scanner fileReader = new Scanner(new FileInputStream(projectFile));
+			String file = "";
+
+			while (fileReader.hasNextLine()) {
+				file += fileReader.nextLine() + "\n";
+			}
+
+			if (file.charAt(0) != '!') {
+				fileReader.close();
+				throw new IllegalArgumentException();
+			}
+
+			Scanner projectReader = new Scanner(file);
+			String projectName = projectReader.nextLine().substring(1).trim();
+			Project project = new Project(projectName);
+
+			while (projectReader.hasNextLine()) {
+				String line = projectReader.nextLine();
+				if (line.charAt(0) == '#') {
+					project.addCategoryLog(line.substring(1).trim());
+				}
+			}
+
+			Scanner taskReader = new Scanner(file);
+			taskReader.useDelimiter("\\r?\\n?[*]");
+
+			// skip project name and categories
+			taskReader.next();
+
+			while (taskReader.hasNext()) {
+				processTask(project, taskReader.next());
+			}
+			
+			project.setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+			
+			taskReader.close();
+			fileReader.close();
+			projectReader.close();
+			return project;
+		} catch (Exception e) {
+			throw new IllegalArgumentException("Unable to load file.");
+		}
 	}
 
 	/////////////////////
@@ -52,12 +96,48 @@ public class ProjectReader {
 	 * any fields for Tasks are invalid an IllegalArgumentException is thrown.
 	 * 
 	 * @param project Project the Tasks are going to be added to
-	 * @param line    String representing a line of file input that represents a
+	 * @param task    String representing a lines of file input that represents a
 	 *                Task to be added
 	 * @throws IllegalArgumentException if any fields for Task are invalid
 	 */
-	private static void processTask(Project project, String line) {
-		// TODO Implement method
+	private static void processTask(Project project, String task) {
+		try {
+			String taskInfo = "";
+			String taskDescription = "";
+
+			Scanner taskReader = new Scanner(task);
+			int line = 1;
+
+			while (taskReader.hasNextLine()) {
+				if (line == 1) {
+					taskInfo += taskReader.nextLine();
+					++line;
+				} else {
+					taskDescription += taskReader.nextLine();
+					if (taskReader.hasNextLine()) {
+						taskDescription += "\n";
+					}
+				}
+			}
+
+			Scanner infoReader = new Scanner(taskInfo);
+			infoReader.useDelimiter(",");
+
+			String taskTitle = infoReader.next();
+			int taskDuration = Integer.parseInt(infoReader.next());
+			String categoryName = infoReader.next();
+
+			Task t = new Task(taskTitle, taskDuration, taskDescription);
+
+			project.setCurrentTaskLog(categoryName);
+			project.addTask(t);
+
+			taskReader.close();
+			infoReader.close();
+		} catch (NoSuchElementException e) {
+			throw new IllegalArgumentException();
+		}
+
 	}
 
 }

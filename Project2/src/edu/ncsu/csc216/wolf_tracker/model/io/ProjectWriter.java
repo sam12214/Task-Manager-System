@@ -30,7 +30,7 @@ public class ProjectWriter {
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving.
 	 */
-	public void writeProjectFile(File projectFile, Project project) {
+	public static void writeProjectFile(File projectFile, Project project) {
 		// TODO Implement method
 	}
 
@@ -51,7 +51,7 @@ public class ProjectWriter {
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving.
 	 */
-	public void writeStatsFile(File statsFile, Project project) {
+	public static void writeStatsFile(File statsFile, Project project) {
 		// TODO Implement method
 	}
 }
