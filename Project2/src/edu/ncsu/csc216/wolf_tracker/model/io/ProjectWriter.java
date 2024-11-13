@@ -1,7 +1,6 @@
 package edu.ncsu.csc216.wolf_tracker.model.io;
 
 import java.io.File;
-import java.io.IOException;
 import java.io.PrintStream;
 
 import edu.ncsu.csc216.wolf_tracker.model.project.Project;
@@ -22,6 +21,8 @@ public class ProjectWriter {
 	private static final String CATEGORY_PREFIX = "# ";
 	/** the special character for the projects task lines of the save file */
 	private static final String TASK_PREFIX = "* ";
+	/** the header for a stats output file */
+	private static final String STATS_HEADER = "Category,Count,Min,Max,Average";
 	
 	
 	///////////////////////////
@@ -58,11 +59,12 @@ public class ProjectWriter {
 			// loop through the tasks in AllTasks
 			for (int i = 0; i < project.getCurrentLog().getTaskCount(); i++) {
 				// get the task at index i of the currentLog (AllTasksLog) and print the tasks toString() method
-				fileWriter.print(TASK_PREFIX + project.getCurrentLog().getTask(i).toString()); 
+//				fileWriter.print(TASK_PREFIX + project.getCurrentLog().getTask(i).toString()); // "* " currently added in Task.toString()
+				fileWriter.println(project.getCurrentLog().getTask(i).toString()); 
 			} // print since Task.toString() includes a \n TODO this may change.
 			
 			fileWriter.close(); // close file writer
-		} catch (IOException io) {
+		} catch (Exception e) {
 			throw new IllegalArgumentException("Unable to save file.");
 		}
 	}
@@ -87,14 +89,15 @@ public class ProjectWriter {
 	public static void writeStatsFile(File statsFile, Project project) {
 		try {
 			PrintStream fileWriter = new PrintStream(statsFile);
+			fileWriter.println(STATS_HEADER); // print the stats header
 			for (int i = 1; i < project.getCategoryNames().length; i++) { //start at i = 1 to skip AllTasksLog
 				project.setCurrentTaskLog(project.getCategoryNames()[i]); // set the currentLog to each of the category names
-				fileWriter.print(project.getCurrentLog().toString()); // print the to string of that AbstractTaskLog
+				fileWriter.println(project.getCurrentLog().toString()); // print the to string of that AbstractTaskLog
 			}
 			project.setCurrentTaskLog(project.getCategoryNames()[0]); // set currentLog to AllTasksLog at index 0 of category names
-			fileWriter.print(project.getCurrentLog().toString()); // get the current logs toString and print
+			fileWriter.println(project.getCurrentLog().toString()); // get the current logs toString and print
 			fileWriter.close(); // close file writer
-		} catch (IOException io) {
+		} catch (Exception e) {
 			throw new IllegalArgumentException("Unable to save file.");
 		}
 	}

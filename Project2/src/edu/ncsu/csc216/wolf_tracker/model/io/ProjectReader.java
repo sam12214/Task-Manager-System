@@ -123,9 +123,9 @@ public class ProjectReader {
 			Scanner infoReader = new Scanner(taskInfo);
 			infoReader.useDelimiter(",");
 
-			String taskTitle = infoReader.next();
+			String taskTitle = infoReader.next().trim();
 			int taskDuration = Integer.parseInt(infoReader.next());
-			String categoryName = infoReader.next();
+			String categoryName = infoReader.next().trim();
 
 			Task t = new Task(taskTitle, taskDuration, taskDescription);
 

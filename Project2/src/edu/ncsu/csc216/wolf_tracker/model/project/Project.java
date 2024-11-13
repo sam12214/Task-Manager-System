@@ -121,7 +121,7 @@ public class Project {
 	//////////////////////
 
 	/**
-	 * TODO Creates a CategoryLog with a specified name using the CategoryLog
+	 * Creates a CategoryLog with a specified name using the CategoryLog
 	 * constructor. Adds the constructed CategoryLog to categories in sorted order.
 	 * The currentLog is updated to the new CategoryLog and the Project is marked as
 	 * changed. If the specified category name is null, empty, or "All Tasks" an
@@ -140,11 +140,12 @@ public class Project {
 	 */
 	public void addCategoryLog(String categoryName) {
 		try {
-			if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+			String categoryNameTrimmed = trimmer(categoryName);
+			if (categoryNameTrimmed.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
 				throw new IllegalArgumentException();
 			}
 
-			CategoryLog newCategoryLog = new CategoryLog(categoryName);
+			CategoryLog newCategoryLog = new CategoryLog(categoryNameTrimmed);
 			categories.add(newCategoryLog);
 			setCurrentTaskLog(newCategoryLog.getName());
 			setChanged(true);
@@ -184,14 +185,14 @@ public class Project {
 	 */
 	public void setCurrentTaskLog(String logName) {
 
-		if (logName.equals(AllTasksLog.ALL_TASKS_NAME)) {
+		if (AllTasksLog.ALL_TASKS_NAME.equals(logName)) {
 			currentLog = allTasksLog;
 		} else {
 			boolean nameFound = false;
 			for (int i = 0; i < categories.size(); i++) {
 				CategoryLog l = categories.get(i);
 
-				if (logName.equals(l.getName())) {
+				if (l.getName().equals(logName)) {
 					currentLog = l;
 					nameFound = true;
 				}
@@ -242,6 +243,7 @@ public class Project {
 		if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
 			throw new IllegalArgumentException("Invalid name.");
 		}
+
 		
 		CategoryLog original = null;
 		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
@@ -269,7 +271,38 @@ public class Project {
 			categories.add(original);
 			throw new IllegalArgumentException("Invalid name.");
 		}
-
+		
+		// TODO: I have an implementation below if you want to use it that passes all of the unit tests:
+		// Not sure it is the most efficient though!
+//		try {
+//			String categoryNameTrimmed = trimmer(categoryName);
+//			new CategoryLog(categoryNameTrimmed); // constructing this ensures that the log can be created. 
+//			if (categoryNameTrimmed.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+//				throw new IllegalArgumentException("Invalid name.");
+//			}
+//		} catch (Exception e) {
+//			throw new IllegalArgumentException("Invalid name.");
+//		}
+//		
+//		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
+//		for (int i = 0; i < categories.size(); i++) {
+//			if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) == 0) {
+//				throw new IllegalArgumentException("Invalid name.");
+//			} else if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) > 0) {
+//				break; // can stop looping since it is sorted
+//			}
+//		} // checking for throws first with this loop. // now with slight optimization using the compareTo() - if new catname is less than current, then we only need to loop to current
+//		
+//		for (int i = 0; i < categories.size(); i++) {
+//			if (categories.get(i) == currentLog) {
+////				categories.add(categories.remove(i).setTaskLogName(categoryNameTrimmed));
+//				CategoryLog edited = categories.remove(i);
+//				edited.setTaskLogName(categoryNameTrimmed);
+//				categories.add(edited);
+//				setChanged(true);
+//				setCurrentTaskLog(categoryNameTrimmed); // not sure this line is needed
+//			}
+//		}
 	}
 
 	/**
@@ -517,11 +550,12 @@ public class Project {
 	
 	/**
 	 * Trimmer function for removing whitespace before and after a string. 
-	 * @param toBeTrimmed (String) the string to have its leading and trailing whitespace removed.
+	 * @param toBeTrimmedParam (String) the string to have its leading and trailing whitespace removed.
 	 * @return (String) a copy of the string with its leading and trailing whitespace removed. 
 	 */
-	private String trimmer(String toBeTrimmed) {
+	private String trimmer(String toBeTrimmedParam) {
 		// trim from front
+		String toBeTrimmed = toBeTrimmedParam;
 		while(toBeTrimmed.length() > 0 && toBeTrimmed.charAt(0) == ' ' ) {
 			toBeTrimmed = toBeTrimmed.substring(1, toBeTrimmed.length());
 		}

@@ -168,6 +168,7 @@ class ProjectTest {
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(cat3Name.toUpperCase())),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(null)),
+				() -> assertEquals(4, p.getCategoryNames().length),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("  design")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("documentation   ")),
 				() -> assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog("   IMPLEMENTATION  ")),
@@ -387,6 +388,7 @@ class ProjectTest {
 		Exception f = assertThrows(IllegalArgumentException.class, () -> p.addCategoryLog(ALL_TASKS));
 		assertEquals("Invalid name.", f.getMessage());
 		
+		p.setCurrentTaskLog(ALL_TASKS);
 		Exception k = assertThrows(IllegalArgumentException.class, () -> p.editCategoryLogName("Aloha"));
 		assertEquals("The All Tasks log may not be edited.", k.getMessage());
 		
@@ -462,6 +464,7 @@ class ProjectTest {
 		
 		// removing cat1
 		p.setCurrentTaskLog(cat1Name);
+		p.removeCategoryLog();
 		String[] expected2 = {
 				 ALL_TASKS,
 				 "Documentation"
@@ -477,7 +480,8 @@ class ProjectTest {
 		assertEquals("The All Tasks log may not be deleted.", f.getMessage());
 		
 		// removing the to empty, cat2:
-		p.setCurrentTaskLog(cat1Name);
+		p.setCurrentTaskLog(cat2Name);
+		p.removeCategoryLog();
 		String[] expected3 = {
 				 ALL_TASKS
 				};
@@ -490,7 +494,7 @@ class ProjectTest {
 		Exception g = assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
 		assertEquals("The All Tasks log may not be deleted.", g.getMessage());
 		
-
+		// TODO add tests to check that the tasks in a log are removed from AllTasks
 		
 		
 	}
