@@ -358,53 +358,82 @@ class ProjectReaderTest {
 		assertEquals("Unable to load file.", e.getMessage());
 	}
 	
-//	/**
-//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
-//	 */
-//	@Test
-//	void testReadProjectFileP4() {
-//		File projectFile = new File(project4File);
-//		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
-//		Project p = ProjectReader.readProjectFile(projectFile);
-//		assertEquals("CSC 216 Project 2", p.getProjectName());
-//
-//	}
-//	
-//	/**
-//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
-//	 */
-//	@Test
-//	void testReadProjectFileP5() {
-//		File projectFile = new File(project5File);
-//		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
-//		Project p = ProjectReader.readProjectFile(projectFile);
-//		assertEquals("CSC 216 Project 2", p.getProjectName());
-//
-//	}
-//	
-//	/**
-//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
-//	 */
-//	@Test
-//	void testReadProjectFileP6() {
-//		File projectFile = new File(project6File);
-//		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
-//		Project p = ProjectReader.readProjectFile(projectFile);
-//		assertEquals("CSC 216 Project 2", p.getProjectName());
-//
-//	}
-//	
-//	/**
-//	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
-//	 */
-//	@Test
-//	void testReadProjectFileP7() {
-//		File projectFile = new File(project7File);
-//		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
-//		Project p = ProjectReader.readProjectFile(projectFile);
-//		assertEquals("CSC 216 Project 2", p.getProjectName());
-//
-//	}
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
+	 */
+	@Test
+	void testReadProjectFileP4() {
+		File projectFile = new File(project4File);
+		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
+		Project p = ProjectReader.readProjectFile(projectFile);
+		assertAll(
+				() -> assertEquals("CSC 216 Task Log", p.getProjectName()),
+				() -> assertEquals(2, p.getCategoryNames().length),
+				() -> assertEquals(AllTasksLog.ALL_TASKS_NAME, p.getCategoryNames()[0]),
+				() -> assertEquals("Design", p.getCategoryNames()[1]),
+				() -> p.setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME),
+				() -> assertEquals(0, p.getCurrentLog().getTaskCount())
+				);
+		
+
+	}
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
+	 */
+	@Test
+	void testReadProjectFileP5() {
+		File projectFile = new File(project5File);
+		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
+		Project p = ProjectReader.readProjectFile(projectFile);
+		assertAll(
+				() -> assertEquals("CSC 216 Task Log", p.getProjectName()),
+				() -> assertEquals(2, p.getCategoryNames().length),
+				() -> assertEquals(AllTasksLog.ALL_TASKS_NAME, p.getCategoryNames()[0]),
+				() -> assertEquals("Design", p.getCategoryNames()[1]),
+				() -> p.setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME),
+				() -> assertEquals(0, p.getCurrentLog().getTaskCount())
+				);
+
+	}
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
+	 */
+	@Test
+	void testReadProjectFileP6() {
+		File projectFile = new File(project6File);
+		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
+		Project p = ProjectReader.readProjectFile(projectFile);
+		assertAll(
+				() -> assertEquals("CSC 216 Task Log", p.getProjectName()),
+				() -> assertEquals(2, p.getCategoryNames().length),
+				() -> assertEquals(AllTasksLog.ALL_TASKS_NAME, p.getCategoryNames()[0]),
+				() -> assertEquals("Design", p.getCategoryNames()[1]),
+				() -> p.setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME),
+				() -> assertEquals(0, p.getCurrentLog().getTaskCount())
+				);
+
+	}
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
+	 */
+	@Test
+	void testReadProjectFileP7() {
+		File projectFile = new File(project7File);
+		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
+		Project p = ProjectReader.readProjectFile(projectFile);
+		assertAll(
+				() -> assertEquals("CSC 216 Task Log", p.getProjectName()),
+				() -> assertEquals(2, p.getCategoryNames().length),
+				() -> assertEquals(AllTasksLog.ALL_TASKS_NAME, p.getCategoryNames()[0]),
+				() -> assertEquals("Requirements", p.getCategoryNames()[1]),
+				() -> p.setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME),
+				() -> assertEquals(0, p.getCurrentLog().getTaskCount())
+				);
+
+	}
 	
 
 	
