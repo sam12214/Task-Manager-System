@@ -315,6 +315,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP0() {
 		File projectFile = new File(project0File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
@@ -329,6 +330,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP2() {
 		File projectFile = new File(project2File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
@@ -349,6 +351,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP3() {
 		File projectFile = new File(project3File);
 		Exception e = assertThrows(IllegalArgumentException.class, () -> ProjectReader.readProjectFile(projectFile));
@@ -358,6 +361,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP4() {
 		File projectFile = new File(project4File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
@@ -369,6 +373,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP5() {
 		File projectFile = new File(project5File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
@@ -380,6 +385,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP6() {
 		File projectFile = new File(project6File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
@@ -391,6 +397,7 @@ class ProjectReaderTest {
 	/**
 	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.io.ProjectReader#readProjectFile(java.io.File)}. 
 	 */
+	@Test
 	void testReadProjectFileP7() {
 		File projectFile = new File(project7File);
 		assertDoesNotThrow(() -> ProjectReader.readProjectFile(projectFile));
