@@ -237,75 +237,77 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
-		if (currentLog instanceof AllTasksLog) {
-			throw new IllegalArgumentException("The All Tasks log may not be edited.");
-		}
-		if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
-			throw new IllegalArgumentException("Invalid name.");
-		}
-
-		
-		CategoryLog original = null;
-		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
-		try {
-			
-			if (currentLog.getName().equalsIgnoreCase(categoryNameTrimmed)) {
-				throw new IllegalArgumentException();
-			}
-
-			for (int i = 0; i < categories.size(); i++) {
-				CategoryLog l = categories.get(i);
-
-				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
-					original = categories.remove(i);
-					
-					CategoryLog editedCategory = categories.remove(i);
-					editedCategory.setTaskLogName(categoryNameTrimmed);
-					categories.add(editedCategory);
-					break;
-				}
-			}
-
-			setChanged(true);
-		} catch (Exception e) {
-			categories.add(original);
-			throw new IllegalArgumentException("Invalid name.");
-		}
-		
-		// TODO I have an implementation below if you want to use it that passes all of the unit tests:
-		// Not sure it is the most efficient though!
 //		if (currentLog instanceof AllTasksLog) {
 //			throw new IllegalArgumentException("The All Tasks log may not be edited.");
 //		}
-//		try {
-//			String categoryNameTrimmed = trimmer(categoryName);
-//			new CategoryLog(categoryNameTrimmed); // constructing this ensures that the log can be created. 
-//			if (categoryNameTrimmed.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
-//				throw new IllegalArgumentException("Invalid name.");
-//			}
-//		} catch (Exception e) {
+//		if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
 //			throw new IllegalArgumentException("Invalid name.");
 //		}
+//
 //		
+//		CategoryLog original = null;
 //		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
-//		for (int i = 0; i < categories.size(); i++) {
-//			if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) == 0) {
-//				throw new IllegalArgumentException("Invalid name.");
-//			} else if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) > 0) {
-//				break; // can stop looping since it is sorted
+//		try {
+//			
+//			if (currentLog.getName().equalsIgnoreCase(categoryNameTrimmed)) {
+//				throw new IllegalArgumentException();
 //			}
-//		} // checking for throws first with this loop. // now with slight optimization using the compareTo() - if new catname is less than current, then we only need to loop to current
-//		
-//		for (int i = 0; i < categories.size(); i++) {
-//			if (categories.get(i) == currentLog) {
-////				categories.add(categories.remove(i).setTaskLogName(categoryNameTrimmed));
-//				CategoryLog edited = categories.remove(i);
-//				edited.setTaskLogName(categoryNameTrimmed);
-//				categories.add(edited);
-//				setChanged(true);
-//				setCurrentTaskLog(categoryNameTrimmed); // not sure this line is needed
+//
+//			for (int i = 0; i < categories.size(); i++) {
+//				CategoryLog l = categories.get(i);
+//
+//				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
+//					original = categories.remove(i);
+//					
+//					CategoryLog editedCategory = categories.remove(i);
+//					editedCategory.setTaskLogName(categoryNameTrimmed);
+//					categories.add(editedCategory);
+//					break;
+//				}
 //			}
+//
+//			setChanged(true);
+//		} catch (Exception e) {
+//			categories.add(original);
+//			throw new IllegalArgumentException("Invalid name.");
 //		}
+		
+		// TODO I have an implementation below if you want to use it that passes all of the unit tests:
+		// Not sure it is the most efficient though!
+		if (currentLog instanceof AllTasksLog) {
+			throw new IllegalArgumentException("The All Tasks log may not be edited.");
+		}
+		
+		try {
+			String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
+
+			new CategoryLog(categoryNameTrimmed); // constructing this ensures that the log can be created. 
+			if (categoryNameTrimmed.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+				throw new IllegalArgumentException("Invalid name.");
+			}
+		} catch (Exception e) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
+		
+		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
+		for (int i = 0; i < categories.size(); i++) {
+			if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) == 0) {
+				throw new IllegalArgumentException("Invalid name.");
+			} else if (categories.get(i).getName().compareToIgnoreCase(categoryNameTrimmed) > 0) {
+				break; // can stop looping since it is sorted
+			}
+		} // checking for throws first with this loop. // now with slight optimization using the compareTo() - if new catname is less than current, then we only need to loop to current
+		
+		for (int i = 0; i < categories.size(); i++) {
+			if (categories.get(i) == currentLog) {
+//				categories.add(categories.remove(i).setTaskLogName(categoryNameTrimmed));
+				CategoryLog edited = categories.remove(i);
+				edited.setTaskLogName(categoryNameTrimmed);
+				categories.add(edited);
+				setChanged(true);
+				setCurrentTaskLog(categoryNameTrimmed); // not sure this line is needed
+			}
+		}
 	}
 
 	/**

@@ -2,7 +2,7 @@ package edu.ncsu.csc216.wolf_tracker.model.io;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.util.NoSuchElementException;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import edu.ncsu.csc216.wolf_tracker.model.log.AllTasksLog;
@@ -51,7 +51,7 @@ public class ProjectReader {
 
 			if (file.charAt(0) != '!') {
 				fileReader.close();
-				throw new IllegalArgumentException();
+				throw new IllegalArgumentException("Unable to load file.");
 			}
 
 			Scanner projectReader = new Scanner(file);
@@ -81,7 +81,7 @@ public class ProjectReader {
 			fileReader.close();
 			projectReader.close();
 			return project;
-		} catch (Exception e) {
+		} catch (FileNotFoundException e) {
 			throw new IllegalArgumentException("Unable to load file.");
 		}
 	}
@@ -134,8 +134,8 @@ public class ProjectReader {
 
 			taskReader.close();
 			infoReader.close();
-		} catch (NoSuchElementException e) {
-			throw new IllegalArgumentException();
+		} catch (Exception e) {
+			//throw new IllegalArgumentException();
 		}
 
 	}
