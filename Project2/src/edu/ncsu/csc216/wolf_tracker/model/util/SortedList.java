@@ -101,7 +101,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 //			}
 
 			if (element.compareTo(currentNode.data) == 0 || 
-					(currentNode.next != null && element.compareTo(currentNode.next.data) == 0)) {
+					currentNode.next != null && element.compareTo(currentNode.next.data) == 0) {
 				throw new IllegalArgumentException("Cannot add duplicate element.");
 			} else {
 				currentNode.next = new ListNode(element, currentNode.next);
