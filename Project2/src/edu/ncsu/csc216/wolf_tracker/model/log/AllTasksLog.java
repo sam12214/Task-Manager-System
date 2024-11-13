@@ -51,7 +51,7 @@ public class AllTasksLog extends AbstractTaskLog {
 	@Override
 	public void setTaskLogName(String taskLogName) {
 		if (taskLogName == null || !taskLogName.equals(ALL_TASKS_NAME)) {
-			throw new IllegalArgumentException("The All Tasks list may not be edited.");
+			throw new IllegalArgumentException("The All Tasks log may not be edited.");
 		}
 		
 		super.setTaskLogName(taskLogName);

@@ -536,7 +536,7 @@ public class Project {
 	 */
 	private void setProjectName(String projectName) {
 		if (projectName == null || "".equals(projectName) || projectName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
-			throw new IllegalArgumentException();
+			throw new IllegalArgumentException("Invalid name.");
 		}
 		this.projectName = projectName;
 	}

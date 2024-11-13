@@ -102,7 +102,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 
 			if (element.compareTo(currentNode.data) == 0 || 
 					(currentNode.next != null && element.compareTo(currentNode.next.data) == 0)) {
-				throw new IllegalArgumentException("Cannot add duplicate element");
+				throw new IllegalArgumentException("Cannot add duplicate element.");
 			} else {
 				currentNode.next = new ListNode(element, currentNode.next);
 			}
@@ -127,7 +127,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	@Override
 	public E remove(int idx) {
 		if (idx < 0 || idx >= size) { // can get from max of size - 1 and min of 0
-			throw new IndexOutOfBoundsException();
+			throw new IndexOutOfBoundsException("Invalid index.");
 		}
 		E removed = null;
 		if (idx == 0) { // special case of removing at the front
@@ -186,7 +186,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	@Override
 	public E get(int idx) {
 		if (idx < 0 || idx >= size) { // can get from max of size - 1 and min of 0
-			throw new IndexOutOfBoundsException();
+			throw new IndexOutOfBoundsException("Invalid index.");
 		}
 
 		ListNode currentNode = front;
