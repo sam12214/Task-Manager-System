@@ -49,11 +49,12 @@ public class LogList<E> implements ILogList<E> {
 		if(element == null) {
 			throw new NullPointerException("Cannot add null element.");
 		}
-		
-		ensureCapacity(list.length);
-		
+				
 		list[size] = element;
 		size++;
+		
+		ensureCapacity(list.length);
+
 	}
 
 	/**

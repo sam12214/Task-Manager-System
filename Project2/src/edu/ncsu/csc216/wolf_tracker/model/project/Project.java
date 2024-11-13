@@ -215,6 +215,7 @@ public class Project {
 	}
 
 	/**
+	 * TODO need to fix weird replacement bug issue
 	 * Edits the name of a CategoryLog to a specified name. The CategoryLog is
 	 * removed from categories, updated, and then added back to categories in sorted
 	 * order. If the specified name is null, empty, matches "All Tasks, or is a
@@ -238,11 +239,13 @@ public class Project {
 		if (currentLog instanceof AllTasksLog) {
 			throw new IllegalArgumentException("The All Tasks log may not be edited.");
 		}
+		if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
+			throw new IllegalArgumentException("Invalid name.");
+		}
+		
+		CategoryLog original = null;
 		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
 		try {
-			if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
-				throw new IllegalArgumentException();
-			}
 			
 			if (currentLog.getName().equalsIgnoreCase(categoryNameTrimmed)) {
 				throw new IllegalArgumentException();
@@ -252,16 +255,18 @@ public class Project {
 				CategoryLog l = categories.get(i);
 
 				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
+					original = categories.remove(i);
+					
 					CategoryLog editedCategory = categories.remove(i);
 					editedCategory.setTaskLogName(categoryNameTrimmed);
 					categories.add(editedCategory);
-					// would this lead to the loss of the category if the name is a duplicate? TODO
 					break;
 				}
 			}
 
 			setChanged(true);
 		} catch (Exception e) {
+			categories.add(original);
 			throw new IllegalArgumentException("Invalid name.");
 		}
 
@@ -283,16 +288,29 @@ public class Project {
 		}
 
 		// TODO remove from alltaskslog
+		
+		String categoryToBeRemoved = currentLog.getName();
 
 		for (int i = 0; i < categories.size(); i++) {
 			CategoryLog l = categories.get(i);
 
-			if (l.getName().equalsIgnoreCase(currentLog.getName())) {
+			if (l.getName().equalsIgnoreCase(categoryToBeRemoved)) {
 				categories.remove(i);
 				setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+
 				break;
 			}
 		}
+		
+		for(int i = 0; i < currentLog.getTaskCount(); i++) {
+			Task t = currentLog.getTask(i);
+			
+			if(t.getCategoryName().trim().equals(categoryToBeRemoved)) {
+				currentLog.removeTask(i);
+				i--;
+			}
+		}
+		
 
 		setChanged(true);
 	}
@@ -417,7 +435,25 @@ public class Project {
 	 *         logged tasks for the Project.
 	 */
 	public String[][] getMostRecentTasks() {
-		return null;
+		String[][] mostRecentTasks = new String[categories.size()][3];
+		
+		for(int i = 0; i < categories.size(); i++) {
+			CategoryLog l = categories.get(i);
+			if(l.getTaskCount() == 0) {
+				mostRecentTasks[i][0] = "None";
+				mostRecentTasks[i][1] = "";
+				mostRecentTasks[i][2] = l.getName();
+				
+			} else {
+				Task t = l.getTask(l.getTaskCount() - 1);
+				
+				mostRecentTasks[i][0] = t.getTaskTitle();
+				mostRecentTasks[i][1] = t.getTaskDuration() + "";
+				mostRecentTasks[i][2] = t.getCategoryName();
+			}
+		}
+		
+		return mostRecentTasks;
 	}
 
 	///////////////////////
