@@ -19,8 +19,8 @@ public class ProjectWriter {
 	private static final String NAME_PREFIX = "! ";
 	/** the special character for the projects category lines of the save file */
 	private static final String CATEGORY_PREFIX = "# ";
-	/** the special character for the projects task lines of the save file */
-	private static final String TASK_PREFIX = "* ";
+//	/** the special character for the projects task lines of the save file */
+//	private static final String TASK_PREFIX = "* ";
 	/** the header for a stats output file */
 	private static final String STATS_HEADER = "Category,Count,Min,Max,Average";
 	
