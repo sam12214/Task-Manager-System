@@ -181,7 +181,7 @@ public abstract class AbstractTaskLog {
 	 * 
 	 * @return (ILogList) the tasks stored in this task log.
 	 */
-	public ILogList<Task> getTasks() { // TODO this method is only listed in the UML class diagram
+	public ILogList<Task> getTasks() { 
 		return tasks;
 	}
 

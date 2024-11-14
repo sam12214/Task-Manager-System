@@ -117,7 +117,7 @@ class ProjectWriterTest {
 	@Test
 	void testThrowConditions() {
 //		File dneFile = new File("test-files/doesnt_exist.txt"); // TODO use for print reader throws
-
+		assertDoesNotThrow(() -> new ProjectWriter()); // TODO remove
 		File nullProject = new File("test-files/null_project.txt");
 		assertThrows(IllegalArgumentException.class, () -> ProjectWriter.writeProjectFile(nullProject, null)); // project file
 		assertThrows(IllegalArgumentException.class, () -> ProjectWriter.writeStatsFile(nullProject, null)); // stats file
@@ -145,6 +145,8 @@ class ProjectWriterTest {
 		} catch (IOException e) {
 			fail("Error reading files.");
 		}
+		
+		
 	}
 
 }

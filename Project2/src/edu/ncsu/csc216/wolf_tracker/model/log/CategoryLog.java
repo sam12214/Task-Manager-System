@@ -53,8 +53,16 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 	 *               a 0 if this CategoryLog and the parameter CategoryLog have equal taskNameInstance fields. 
 	 */
 	public int compareTo(CategoryLog s) {
-		return (int) Math.signum(getName().compareToIgnoreCase(s.getName())); // TODO ask if we can use the string.compareTo() method
+		/* CITATION: Math.signum() method comes from the Java api webpage for the Comparable interface:
+		 * In the method detail for compare to: 
+		 * "In the foregoing description, the notation sgn(expression) designates the mathematical signum function, 
+		 *  which is defined to return one of -1, 0, or 1 according to whether the value of expression is negative,
+		 *  zero or positive."
+		 *  https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html
+		 */
+		return (int) Math.signum(getName().compareToIgnoreCase(s.getName())); 
 	}
+
 
 	
 	

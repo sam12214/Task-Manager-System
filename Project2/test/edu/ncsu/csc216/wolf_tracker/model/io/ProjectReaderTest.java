@@ -440,6 +440,7 @@ class ProjectReaderTest {
 	 */
 	@Test
 	void testFileNotFound() {
+		assertDoesNotThrow(() -> new ProjectReader()); // TODO remove
 		File projectFile = new File("test-files/hotdog.txt");
 		assertThrows(IllegalArgumentException.class, () -> ProjectReader.readProjectFile(projectFile));
 	}

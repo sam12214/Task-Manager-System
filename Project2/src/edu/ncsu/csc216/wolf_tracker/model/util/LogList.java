@@ -6,7 +6,7 @@ package edu.ncsu.csc216.wolf_tracker.model.util;
  * adding elements to the end of the log, editing elements (set), removing
  * elements, retrieving elements, retrieving the size of the log. Maintains the
  * size of the log. Duplicate elements are allowed for logs. Implements ILogList
- * interface.
+ * interface. Initial capacity of 10 that doubles each time the capacity is reached. 
  * 
  * @param <E> type of the LogList (intended to be Task)
  * 

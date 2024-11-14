@@ -21,19 +21,18 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	// instance fields //
 	////////////////////
 
-	/**
-	 * the current size of the list (the number of elements/nodes contained within
-	 * the list)
-	 */
+	/** the current size of the list (the number of elements/nodes contained within the list) */
 	private int size;
 
 	/** the ListNode that represents the front of the list (the 0th index) */
 	private ListNode front;
 
+	
 	///////////////////
 	// constructor: //
 	/////////////////
 
+	
 	/**
 	 * Creates a SortedList object. Initializes size to zero and front to null.
 	 */
@@ -42,10 +41,12 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		size = 0;
 	}
 
+	
 	///////////////
 	// methods: //
 	/////////////
 
+	
 	/**
 	 * Adds a specified element to the list in sorted order based off the clients
 	 * implementation of Comparable. If the specified element is null a
@@ -61,7 +62,6 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 */
 	@Override
 	public void add(E element) {
-		// TODO Auto-generated method stub
 		if (element == null) {
 			throw new NullPointerException("Cannot add null element.");
 		}
@@ -112,6 +112,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 
 	}
 
+	
 	/**
 	 * Removes an element from the list based on a specified index. The removed
 	 * element is returned. If the specified index is out of bounds for the list an
@@ -147,7 +148,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		return removed; // return the removed element.
 	}
 
-	// @throws NullPointerException if the element parameter is null. TODO add back if the we throw
+	
 	/**
 	 * Determines whether or not the list contains a specified element. If the list
 	 * does contain specified element true is returned, otherwise false.
@@ -157,10 +158,10 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 	 */
 	@Override
 	public boolean contains(E element) {
-		// If null NPE? TODO ?
+		// If null will return false since a null element cannot be stored in SortedList
 		if (element == null) {
 			return false;
-//			throw new NullPointerException();
+
 		}
 		ListNode currentNode = front;
 		while (currentNode != null) { // while the currentNode has data, do the compareTo
@@ -172,6 +173,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		return false;
 	}
 
+	
 	/**
 	 * Returns the element at a specified index. If the specified index is out of
 	 * bounds for the list an IndexOutOfBoundsException is thrown.
@@ -196,6 +198,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		return currentNode.data;
 	}
 
+	
 	/**
 	 * Getter for the size instance field, returns the number of elements in the
 	 * list (the number of nodes in this linked list).
@@ -207,6 +210,7 @@ public class SortedList<E extends Comparable<E>> implements ISortedList<E> {
 		return size;
 	}
 
+	
 	////////////////////////////////
 	// inner class for the nodes //
 	//////////////////////////////
