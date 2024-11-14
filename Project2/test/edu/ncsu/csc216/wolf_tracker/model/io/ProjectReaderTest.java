@@ -435,6 +435,15 @@ class ProjectReaderTest {
 
 	}
 	
+	/**
+	 * Testing file not found:
+	 */
+	@Test
+	void testFileNotFound() {
+		File projectFile = new File("test-files/hotdog.txt");
+		assertThrows(IllegalArgumentException.class, () -> ProjectReader.readProjectFile(projectFile));
+	}
+	
 
 	
 

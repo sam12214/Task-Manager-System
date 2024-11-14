@@ -329,16 +329,23 @@ public class Project {
 		
 		String categoryToBeRemoved = currentLog.getName();
 
-		for (int i = 0; i < categories.size(); i++) {
-			CategoryLog l = categories.get(i);
-
-			if (l.getName().equalsIgnoreCase(categoryToBeRemoved)) {
-				categories.remove(i);
-				setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
-
-				break;
-			}
+//		for (int i = 0; i < categories.size(); i++) {
+//			CategoryLog l = categories.get(i);
+//
+//			if (l.getName().equalsIgnoreCase(categoryToBeRemoved)) {
+//				categories.remove(i);
+//				setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
+//
+//				break;
+//			}
+//		}
+		int j = 0;
+		while (!categories.get(j).getName().equalsIgnoreCase(categoryToBeRemoved)) {
+			j++;
 		}
+
+		categories.remove(j);
+		setCurrentTaskLog(AllTasksLog.ALL_TASKS_NAME);
 		
 		for(int i = 0; i < currentLog.getTaskCount(); i++) {
 			Task t = currentLog.getTask(i);

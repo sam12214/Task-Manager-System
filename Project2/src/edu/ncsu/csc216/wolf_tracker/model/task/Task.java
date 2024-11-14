@@ -167,10 +167,10 @@ public class Task {
 	 */
 	public String getCategoryName() {
 		if (category == null) {
-			return "";
+			return ""; // returns empty string if category is null
 		}
 
-		return category.getName(); // returns empty string if category is null
+		return category.getName(); 
 	}
 
 	/**

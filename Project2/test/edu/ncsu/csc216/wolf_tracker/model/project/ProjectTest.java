@@ -9,7 +9,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -116,14 +115,11 @@ class ProjectTest {
 	 */
 	@Test
 	void testSaveProject() {
-		try {
-			File projectFile = new File(fileName);
-			Project p = new Project(VALID_NAME);
-			p.saveProject(projectFile);
-			assertFalse("isChanged should get changed to false when saving project", p.isChanged());
-		} catch (Exception e) {
-			fail("Should not throw.");
-		}
+
+		File projectFile = new File(fileName);
+		Project p = new Project(VALID_NAME);
+		assertDoesNotThrow(() -> p.saveProject(projectFile));
+		assertFalse("isChanged should get changed to false when saving project", p.isChanged());
 		
 		// TODO try to test the "Throws an IAE if error through delegation to the ProjectWriter" part of design description
 	}
@@ -133,14 +129,11 @@ class ProjectTest {
 	 */
 	@Test
 	void testSaveStats() {
-		try {
-			File projectFile = new File(fileNameStats);
-			Project p = new Project(VALID_NAME);
-			p.saveStats(projectFile);
-			assertTrue("isChanged should not get changed when saving stats", p.isChanged());
-		} catch (Exception e) {
-			fail("Should not throw.");
-		}
+		File projectFile = new File(fileNameStats);
+		Project p = new Project(VALID_NAME);
+		assertDoesNotThrow(() -> p.saveStats(projectFile));
+		assertTrue("isChanged should not get changed when saving stats", p.isChanged());
+
 	}
 
 	/**
@@ -494,7 +487,109 @@ class ProjectTest {
 		Exception g = assertThrows(IllegalArgumentException.class, () -> p.removeCategoryLog());
 		assertEquals("The All Tasks log may not be deleted.", g.getMessage());
 		
-		// TODO add tests to check that the tasks in a log are removed from AllTasks
+
+		
+		
+	}
+	
+	
+	/**
+	 * Test method for {@link edu.ncsu.csc216.wolf_tracker.model.project.Project#removeCategoryLog()}.
+	 * Specifically tests removing a populated task log also removes its tasks from the AllTasksLog.
+	 */
+	@Test
+	void testRemovePopulatedCategoryLog() {
+		Project p = new Project(VALID_NAME);
+		p.addCategoryLog(cat1Name);
+		p.addCategoryLog(cat2Name);
+		p.addCategoryLog(cat3Name);
+		
+		
+		// populating categories
+		p.setCurrentTaskLog(cat1Name);
+		p.addTask(t1);
+		p.addTask(t2);
+		p.addTask(t3);
+		p.setCurrentTaskLog(cat2Name);
+		p.addTask(t4);
+		p.setCurrentTaskLog(cat3Name);
+		p.addTask(t5);
+		
+		// getting references to the category logs
+		p.setCurrentTaskLog(cat1Name);
+		AbstractTaskLog cat1 = p.getCurrentLog();
+		p.setCurrentTaskLog(cat2Name);
+		AbstractTaskLog cat2 = p.getCurrentLog();
+		p.setCurrentTaskLog(cat3Name);
+		AbstractTaskLog cat3 = p.getCurrentLog();
+		p.setCurrentTaskLog(ALL_TASKS);
+		AbstractTaskLog all = p.getCurrentLog();
+		
+		// testing all is as expected:
+		assertAll(
+				() -> assertEquals(5, all.getTaskCount()),
+				() -> assertEquals(3, cat1.getTaskCount()),
+				() -> assertEquals(1, cat2.getTaskCount()),
+				() -> assertEquals(1, cat3.getTaskCount()),
+				// now testing the tasks in each:
+				() -> assertEquals(all.getTask(0), cat1.getTask(0)),
+				() -> assertEquals(all.getTask(1), cat1.getTask(1)),
+				() -> assertEquals(all.getTask(2), cat1.getTask(2)),
+				() -> assertEquals(all.getTask(3), cat2.getTask(0)),
+				() -> assertEquals(all.getTask(4), cat3.getTask(0))
+				);
+		
+		// now removing the category logs and rechecking:
+		p.setCurrentTaskLog(cat1Name);
+		p.removeCategoryLog();
+		assertAll(
+				() -> assertEquals(2, all.getTaskCount()),
+				() -> assertEquals(3, cat1.getTaskCount()), // still exists because we have a variable in this test preventing garbage collection
+				() -> assertEquals(1, cat2.getTaskCount()),
+				() -> assertEquals(1, cat3.getTaskCount()),
+				// now testing the tasks in each:
+				() -> assertEquals(t1, cat1.getTask(0)),
+				() -> assertEquals(t2, cat1.getTask(1)),
+				() -> assertEquals(t3, cat1.getTask(2)),
+				() -> assertEquals(all.getTask(0), cat2.getTask(0)),
+				() -> assertEquals(all.getTask(1), cat3.getTask(0))
+				);
+		
+		p.setCurrentTaskLog(cat3Name);
+		p.removeCategoryLog();
+		assertAll(
+				() -> assertEquals(1, all.getTaskCount()),
+				() -> assertEquals(3, cat1.getTaskCount()), // still exists because we have a variable in this test preventing garbage collection
+				() -> assertEquals(1, cat2.getTaskCount()),
+				() -> assertEquals(1, cat3.getTaskCount()), // still exists because we have a variable in this test preventing garbage collection
+				// now testing the tasks in each:
+				() -> assertEquals(t1, cat1.getTask(0)),
+				() -> assertEquals(t2, cat1.getTask(1)),
+				() -> assertEquals(t3, cat1.getTask(2)),
+				() -> assertEquals(all.getTask(0), cat2.getTask(0)),
+				() -> assertEquals(t5, cat3.getTask(0))
+				
+				);
+		
+		p.setCurrentTaskLog(cat2Name);
+		p.removeCategoryLog();
+		assertAll(
+				() -> assertEquals(0, all.getTaskCount()),
+				() -> assertEquals(3, cat1.getTaskCount()), // still exists because we have a variable in this test preventing garbage collection
+				() -> assertEquals(1, cat2.getTaskCount()),
+				() -> assertEquals(1, cat3.getTaskCount()), // still exists because we have a variable in this test preventing garbage collection
+				// now testing the tasks in each:
+				() -> assertEquals(t1, cat1.getTask(0)),
+				() -> assertEquals(t2, cat1.getTask(1)),
+				() -> assertEquals(t3, cat1.getTask(2)),
+				() -> assertEquals(t4, cat2.getTask(0)),
+				() -> assertEquals(t5, cat3.getTask(0)),
+				// checking that all is truly empty:
+				() -> assertThrows(IndexOutOfBoundsException.class, () -> all.getTask(0))
+				
+				);
+
+
 		
 		
 	}
