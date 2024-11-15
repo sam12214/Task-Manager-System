@@ -3,6 +3,9 @@ package edu.ncsu.csc216.wolf_tracker.model.util;
 /**
  * Interface for logged items.  Items are added to the end of the list.
  * Items may be edited (set) and removed.
+ * 
+ * @author Dr. Sarah Heckman (sarah_heckman@ncsu.edu)
+ * 
  * @param <E> type for ILogList
  */
 public interface ILogList<E> {

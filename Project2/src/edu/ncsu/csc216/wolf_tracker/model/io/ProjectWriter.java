@@ -37,6 +37,7 @@ public class ProjectWriter {
 	 * 
 	 * @param projectFile the specified file to write the Project to
 	 * @param project     the specified Project to write
+	 * 
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
 	 *                                  encountered while saving.
@@ -61,7 +62,7 @@ public class ProjectWriter {
 				// get the task at index i of the currentLog (AllTasksLog) and print the tasks toString() method
 //				fileWriter.print(TASK_PREFIX + project.getCurrentLog().getTask(i).toString()); // "* " currently added in Task.toString()
 				fileWriter.println(project.getCurrentLog().getTask(i).toString()); 
-			} // print since Task.toString() includes a \n TODO this may change.
+			} 
 			
 			fileWriter.close(); // close file writer
 		} catch (Exception e) {

@@ -90,6 +90,7 @@ public class ProjectReader {
 	// Helper method: //
 	///////////////////
 
+	 // * @throws IllegalArgumentException if any fields for Task are invalid // removed this due to the try catch
 	/**
 	 * Processes input file lines and creates Task objects based on specification in
 	 * file. Tasks are then added to the Project in the appropriate categories. If
@@ -98,7 +99,6 @@ public class ProjectReader {
 	 * @param project Project the Tasks are going to be added to
 	 * @param task    String representing a lines of file input that represents a
 	 *                Task to be added
-	 * @throws IllegalArgumentException if any fields for Task are invalid
 	 */
 	private static void processTask(Project project, String task) {
 		try {

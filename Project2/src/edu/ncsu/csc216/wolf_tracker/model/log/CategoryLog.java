@@ -81,8 +81,8 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 	 * 
 	 * @param t (Task) the task to be added to the end this CategoryLog's collection of Tasks.
 	 * 
-	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO thrown from ILogList]
+	 * @throws NullPointerException with message ("Cannot add null element.") if the t parameter is null
+	 *                              thrown from LogList
 	 */
 	@Override
 	public void addTask(Task t) {
@@ -105,12 +105,12 @@ public class CategoryLog extends AbstractTaskLog implements Comparable<CategoryL
 	 * @param t     (Task) the Task t that the element at index of LogList should be set to, and have this
 	 * 					   CategoryLog added to its category instance field.  
 	 * 
-	 * @throws NullPointerException      with message (TODO) if the t parameter is
-	 *                                   null [TODO thrown from ILogList]
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * @throws NullPointerException      with message ("Cannot add null element.") if the t parameter is
+	 *                                   null thrown from LogList
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO thrown from
-	 *                                   ILogList]
+	 *                                   size of the list thrown from
+	 *                                   LogList
 	 */
 	@Override
 	public void setTask(int index, Task t) {

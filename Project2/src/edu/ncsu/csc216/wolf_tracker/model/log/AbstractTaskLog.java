@@ -44,9 +44,7 @@ public abstract class AbstractTaskLog {
 	 * 
 	 * @throws IllegalArgumentException with message ("Invalid name.") if the
 	 *                                  taskListName is a null or empty String.
-	 *                                  [TODO or "All Tasks" - no since that would
-	 *                                  affect the call to super() int AllTasksLog?]
-	 *                                  TODO throws from setName()
+	 *                                  throws from setName()
 	 */
 	public AbstractTaskLog(String taskListName) {
 		setTaskLogName(taskListName);
@@ -97,8 +95,8 @@ public abstract class AbstractTaskLog {
 	 * @param t (Task) the task to be added to the end of the collection of tasks
 	 *          that TaskLog contains.
 	 * 
-	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO thrown from ILogList]
+	 * @throws NullPointerException with message ("Cannot add null element.") if the t parameter is null
+	 *                              thrown from LogList
 	 */
 	public void addTask(Task t) {
 		tasks.addLog(t);
@@ -117,12 +115,12 @@ public abstract class AbstractTaskLog {
 	 * @param t     (Task) the Task t that the element at index of LogList should be
 	 *              set to.
 	 * 
-	 * @throws NullPointerException      with message (TODO) if the t parameter is
-	 *                                   null [TODO thrown from ILogList]
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * @throws NullPointerException      with message ("Cannot add null element.") if the t parameter is
+	 *                                   null thrown from LogList
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO thrown from
-	 *                                   ILogList]
+	 *                                   size of the list thrown from
+	 *                                   LogList
 	 */
 	public void setTask(int index, Task t) {
 		tasks.setLog(index, t);
@@ -142,13 +140,14 @@ public abstract class AbstractTaskLog {
 	 * 
 	 * @return (Task) the task that was removed from the specified index.
 	 *
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO thrown from
-	 *                                   ILogList]
+	 *                                   size of the list thrown from
+	 *                                   LogList
 	 */
 	public Task removeTask(int index) {
-		return tasks.removeLog(index); // TODO do we need to set the category instance field of the removed task to null?
+		return tasks.removeLog(index); 
+		// TODO do we need to set the category instance field of the removed task to null?
 	}
 
 	/**
@@ -165,10 +164,10 @@ public abstract class AbstractTaskLog {
 	 * @return (Task) the task that was stored at the parameter index of the
 	 *         ILogList of Tasks.
 	 * 
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO thrown from
-	 *                                   ILogList]
+	 *                                   size of the list thrown from
+	 *                                   LogList
 	 */
 	public Task getTask(int index) {
 		return tasks.getLog(index);

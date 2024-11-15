@@ -59,6 +59,7 @@ public class Project {
 	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param projectName (String) the name of the Project to set
+	 * 
 	 * @throws IllegalArgumentException if the projectName is null, an empty string,
 	 *                                  or is equal to AllTasksLog.ALL_TASKS_NAME
 	 *                                  (currently "All Tasks").
@@ -85,9 +86,10 @@ public class Project {
 	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param projectFile (File) the specified file to write the Project to
+	 * 
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
-	 *                                  encountered while saving. [TODO thrown from
+	 *                                  encountered while saving. [thrown from
 	 *                                  ProjectWriter.writeProjectFile()]
 	 */
 	public void saveProject(File projectFile) {
@@ -102,9 +104,10 @@ public class Project {
 	 * IllegalArgumentException is thrown.
 	 * 
 	 * @param statsFile (File) the specified file to write the Project stats to
+	 * 
 	 * @throws IllegalArgumentException with message ("Unable to save file.") if
 	 *                                  there are any errors or exceptions
-	 *                                  encountered while saving. [TODO thrown from
+	 *                                  encountered while saving. [thrown from
 	 *                                  ProjectWriter.writeStatsFile()]
 	 */
 	public void saveStats(File statsFile) {
@@ -215,8 +218,8 @@ public class Project {
 ////		}
 	}
 
+	// TODO need to fix weird replacement bug issue
 	/**
-	 * TODO need to fix weird replacement bug issue
 	 * Edits the name of a CategoryLog to a specified name. The CategoryLog is
 	 * removed from categories, updated, and then added back to categories in sorted
 	 * order. If the specified name is null, empty, matches "All Tasks, or is a
@@ -225,6 +228,7 @@ public class Project {
 	 * thrown because that name cannot be changed. The Project is marked as changed.
 	 * 
 	 * @param categoryName (String) the name to change to CategoryLog name to
+	 * 
 	 * @throws IllegalArgumentException with message ("Invalid name.") if the
 	 *                                  categoryName parameter is null, an an empty
 	 *                                  String, equal to AllTasksLog.ALL_TASKS_NAME
@@ -371,8 +375,9 @@ public class Project {
 	 * is null a NullPointerException is thrown.
 	 * 
 	 * @param t (Task) the Task to add
-	 * @throws NullPointerException with message (TODO) if the t parameter is null
-	 *                              [TODO thrown from CategoryLog which throws from
+	 * 
+	 * @throws NullPointerException with message ("Cannot add null element.") if the t parameter is null
+	 *                              [thrown from CategoryLog which throws from
 	 *                              ILogList]
 	 */
 	public void addTask(Task t) {
@@ -396,22 +401,21 @@ public class Project {
 	 * @param taskDuration (int) the new duration of the Task
 	 * @param taskDetails  (String) the new details of the Task
 	 * 
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the list [TODO thrown from
+	 *                                   size of the list [thrown from
 	 *                                   ILogList]
 	 * @throws IllegalArgumentException  with message ("Incomplete task
 	 *                                   information.") if the taskName parameter is
-	 *                                   null or an empty String. [TODO or "All
-	 *                                   Tasks"?] [TODO Thrown from
+	 *                                   null or an empty String. [Thrown from
 	 *                                   Task.setTaskTitle()]
 	 * @throws IllegalArgumentException  with message ("Incomplete task
 	 *                                   information.") if the taskDuration
-	 *                                   parameter is negative or 0. [TODO thrown
+	 *                                   parameter is negative or 0. [thrown
 	 *                                   from Task.setTaskDuration()]
 	 * @throws IllegalArgumentException  with message ("Incomplete task
 	 *                                   information.") if the taskDetails parameter
-	 *                                   is null or an empty String. [TODO thrown
+	 *                                   is null or an empty String. [thrown
 	 *                                   from Task.setTaskDetails()]
 	 * 
 	 */
@@ -431,9 +435,10 @@ public class Project {
 	 * IndexOutOfBoundsException is thrown. The Project is marked as changed.
 	 * 
 	 * @param index (int) the index of the Task to remove
-	 * @throws IndexOutOfBoundsException with message (TODO) if the index parameter
+	 * 
+	 * @throws IndexOutOfBoundsException with message ("Invalid index.") if the index parameter
 	 *                                   is negative or greater than/ equal to the
-	 *                                   size of the categories list [TODO thrown
+	 *                                   size of the categories list [thrown
 	 *                                   from ISortedList]
 	 */
 	public void removeTask(int index) {
@@ -538,7 +543,8 @@ public class Project {
 	 * matches "All Tasks" an IllegalArgumentException is thrown.
 	 * 
 	 * @param projectName (String) the name of the Project to set
-	 * @throws IllegalArgumentException with message ("[TODO unsure of message].")
+	 * 
+	 * @throws IllegalArgumentException with message ("Invalid name.")
 	 *                                  if the projectName is null, an empty string,
 	 *                                  or is equal to AllTasksLog.ALL_TASKS_NAME
 	 *                                  (currently "All Tasks").
@@ -562,6 +568,7 @@ public class Project {
 	
 	/**
 	 * Trimmer function for removing whitespace before and after a string. 
+	 * 
 	 * @param toBeTrimmedParam (String) the string to have its leading and trailing whitespace removed.
 	 * @return (String) a copy of the string with its leading and trailing whitespace removed. 
 	 */
