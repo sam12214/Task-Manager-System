@@ -90,7 +90,6 @@ public class ProjectReader {
 	// Helper method: //
 	///////////////////
 
-	 // * @throws IllegalArgumentException if any fields for Task are invalid // removed this due to the try catch
 	/**
 	 * Processes input file lines and creates Task objects based on specification in
 	 * file. Tasks are then added to the Project in the appropriate categories. If

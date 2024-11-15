@@ -204,18 +204,6 @@ public class Project {
 				currentLog = allTasksLog;
 			}
 		}
-//		// this is temporary implementation for if logName equals "All Tasks", since it sets to allTasksLog
-//		// if the logName is not found in the categories.
-//		if (AllTasksLog.ALL_TASKS_NAME.equalsIgnoreCase(logName)) {
-//			currentLog = allTasksLog;
-//		}
-//		// TODO Implement method TODO do we need throws for empty/null? - doesnt say we do in requirements.
-//		if (!categories.contains(new CategoryLog(logName))) {
-//			// ?? - I dont like tis version either since it throws IAE if the logName is "All Tasks", null or empty.
-//			currentLog = allTasksLog;
-//		} // else {
-////			
-////		}
 	}
 
 	// TODO need to fix weird replacement bug issue
@@ -241,42 +229,7 @@ public class Project {
 	 *                                  is the allTasksLog.
 	 */
 	public void editCategoryLogName(String categoryName) {
-//		if (currentLog instanceof AllTasksLog) {
-//			throw new IllegalArgumentException("The All Tasks log may not be edited.");
-//		}
-//		if (categoryName.equalsIgnoreCase(AllTasksLog.ALL_TASKS_NAME)) {
-//			throw new IllegalArgumentException("Invalid name.");
-//		}
-//
-//		
-//		CategoryLog original = null;
-//		String categoryNameTrimmed = trimmer(categoryName); // using the custom trimmer
-//		try {
-//			
-//			if (currentLog.getName().equalsIgnoreCase(categoryNameTrimmed)) {
-//				throw new IllegalArgumentException();
-//			}
-//
-//			for (int i = 0; i < categories.size(); i++) {
-//				CategoryLog l = categories.get(i);
-//
-//				if (l.getName().equalsIgnoreCase(currentLog.getName())) {
-//					original = categories.remove(i);
-//					
-//					CategoryLog editedCategory = categories.remove(i);
-//					editedCategory.setTaskLogName(categoryNameTrimmed);
-//					categories.add(editedCategory);
-//					break;
-//				}
-//			}
-//
-//			setChanged(true);
-//		} catch (Exception e) {
-//			categories.add(original);
-//			throw new IllegalArgumentException("Invalid name.");
-//		}
-		
-		// TODO I have an implementation below if you want to use it that passes all of the unit tests:
+        // implementation below if you want to use it that passes all of the unit tests:
 		// Not sure it is the most efficient though!
 		if (currentLog instanceof AllTasksLog) {
 			throw new IllegalArgumentException("The All Tasks log may not be edited.");
@@ -329,7 +282,7 @@ public class Project {
 			throw new IllegalArgumentException("The All Tasks log may not be deleted.");
 		}
 
-		// TODO remove from alltaskslog
+		// remove from alltaskslog
 		
 		String categoryToBeRemoved = currentLog.getName();
 
@@ -420,9 +373,9 @@ public class Project {
 	 * 
 	 */
 	public void editTask(int index, String taskName, int taskDuration, String taskDetails) {
+		// creating a new task as a way to test for valid inputs:
 		new Task(taskName, taskDuration, taskDetails);
 		// allTasksLog.setTask(index, newTask);
-		// TODO add check for if the parameters are valid.
 		currentLog.getTask(index).setTaskTitle(taskName);
 		currentLog.getTask(index).setTaskDuration(taskDuration);
 		currentLog.getTask(index).setTaskDetails(taskDetails);
