@@ -206,7 +206,6 @@ public class Project {
 		}
 	}
 
-	// TODO need to fix weird replacement bug issue
 	/**
 	 * Edits the name of a CategoryLog to a specified name. The CategoryLog is
 	 * removed from categories, updated, and then added back to categories in sorted
